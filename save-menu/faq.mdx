@@ -1,0 +1,68 @@
+---
+title: "FAQ"
+description: "Common questions and fixes."
+---
+
+**Where are the saves?**
+In Unreal's usual save folder (`Saved/SaveGames` in the editor, the user's save folder in a packaged game), one file per
+slot, through Unreal's SaveGame system.
+
+**Does it save my Blueprint variables?**
+Yes, the ones ticked **SaveGame**: on any actor with a **Loto Saveable** component (and on its components), and on any
+Game Instance or World subsystem (no component needed).
+
+**What happens on New Game?**
+Every SaveGame variable of every subsystem goes back to its default value, then each subsystem with a function named
+`OnNewGame` is called, so your systems set up the starting state.
+
+**Can I use my own menu widgets?**
+Yes. The menus are built in C++ and styled from Project Settings; for another look subclass `ULotoMenuWidget`. The
+save subsystem works without any menu.
+
+**Do the settings (resolution, volume, sensitivity) save?**
+Yes, per player, apart from the game saves. Your game applies mouse sensitivity and invert-Y from
+`ULotoUserSettings::OnChanged`.
+
+**Does the gamepad work in the menus?**
+Yes: the focused button is lit, A chooses, left / right change a setting, B goes back. The keys line names the buttons of
+the device in use.
+
+**What if a save gets damaged (a crash while saving)?**
+The previous save of that slot is kept as `<Slot>_Backup`: the damaged save loads from it and is repaired. Every save is
+read back right after writing.
+
+**I updated my game and changed what it saves. Do old saves still work?**
+Raise *Save Game Version* in Project Settings. Loading an older save calls `OnMigrateSave(int32 FromVersion)` on your
+subsystems and fires **On Migrate**, so you can fix the old data. For a renamed SaveGame variable, add the old and new
+names to *Renamed Save Variables*. Variables that no longer exist are ignored.
+
+**A coin I picked up comes back after loading.**
+Give the coin a **Loto Saveable** component and place it in the level: when it is destroyed it stays gone after loading.
+A coin spawned during play (dropped by an enemy) is saved too: on load it is spawned again where it was. Once picked up
+(destroyed) it is simply not in the next save.
+
+**Does saving freeze the game?**
+No: the game's state is taken in the same frame, the file is written in the background. Use **On Save Written** to know
+the file is on disk, **On Save Failed** if the disk refused it. *Save In Background* off writes in the same frame.
+
+**Can the player save, overwrite and delete from the menu?**
+Yes. The pause page has *Save game* and *Load*; overwriting and deleting ask a second press. Each save shows a picture of
+the game. Turn off *Save From Pause Menu* for games that save only at save points.
+
+**Is it multiplayer / replicated?**
+No. It is made for single-player games; nothing in it replicates.
+
+**Which platforms?**
+Windows (Win64) is the tested and supported platform. The code is plain UE C++ with no platform-specific calls, but
+other platforms are not tested and are not listed as supported.
+
+**Does it need another Loto plugin?**
+No. It works on its own and depends only on engine modules. The Loto Action RPG Kit (Complete) contains every Loto
+system in one plugin, already wired together.
+
+**How do I translate the texts?**
+Every word on screen is in its Project Settings page with English defaults. Override them in your `DefaultGame.ini`
+(`INVTEXT("...")`) or gather them with Unreal's Localization Dashboard.
+
+**Where do I get help?**
+See the Support link on the Fab page of the product.

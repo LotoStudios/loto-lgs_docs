@@ -1,0 +1,24 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "LGS - Loto Gameplay Systems",
+  "colors": { "primary": "#2FA36B", "light": "#4CC38A", "dark": "#1E7A4E" },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "LGS",
+        "groups": [
+          { "group": "Start here", "pages": ["index", "installation", "support"] }
+        ]
+      },
+      {
+        "tab": "Save & Menu",
+        "groups": [
+          { "group": "Get started", "pages": ["save-menu/overview", "save-menu/quick-start"] },
+          { "group": "Guides", "pages": ["save-menu/manual", "save-menu/faq"] },
+          { "group": "Reference", "pages": ["save-menu/reference", "save-menu/changelog"] }
+        ]
+      }
+    ]
+  }
+}

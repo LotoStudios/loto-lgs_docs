@@ -1,0 +1,64 @@
+---
+title: "Quick Start"
+description: "From install to a working save and menu in 10 minutes."
+---
+
+Unreal Engine 5.8, Windows. No C++ and no widget assets needed.
+
+## 1. Install (1 minute)
+
+1. Epic Games Launcher: **Fab Library > Loto Save & Menu > Install to Engine** (5.8).
+2. **Edit > Plugins**, search **Loto**, tick **Loto Save & Menu**, restart the editor.
+
+## 2. Main menu over your scene (2 minutes)
+
+1. Open your start level and drag a **Loto Main Menu Director** into it (Place Actors, search "Loto").
+2. Aim it at something worth looking at: the menu (Continue, New Game, Load, Settings, Quit) shows over a slow camera
+   shot of that view. New Game flies the camera back to the player.
+3. Press Play. Continue stays greyed out until a save exists.
+
+## 3. Pause and game over (2 minutes)
+
+1. Open your player character Blueprint and add the **Loto Pause Menu** component.
+2. Play and press **Esc** (gamepad **Start**): Resume, Save game, Load, Settings, Main menu, Quit. (*Load Last Save In Pause Menu* in Project Settings adds a one-press "Load last save".)
+3. On your death event, call **Show Game Over** on the Loto Pause Menu component: Load last save or Main menu.
+
+## 4. A save point (2 minutes)
+
+1. Drag a **Loto Save Point** where the player should rest (a bed, a bonfire, a shrine). Give it a mesh and a
+   *Place Name*: the load list shows it.
+2. Play, walk up to it and press **E**: the game is saved. Restore health and stamina (or pass the night) in its
+   **On Rested** event. After a game over the player loads from there.
+
+## 5. Save what matters (3 minutes)
+
+- **Actors**: add **Loto Saveable** to any actor. Every variable ticked **SaveGame** (variable details > Advanced) on the
+  actor and its components is saved and restored; optionally its position too.
+- **Systems without actors** (quests, money, story flags): keep them in a Game Instance or World subsystem as `SaveGame`
+  variables and they are saved with no setup. Functions named `OnNewGame`, `OnBeforeSave` and `OnGameLoaded` are called
+  on them by name.
+- **From Blueprint**: `Save Game`, `Load Game`, `Continue Latest`, `Start New Game`, `Get Save Slots`, `Delete Save`
+  on the Loto Save subsystem.
+
+## 6. Make it yours
+
+To see everything working first, choose **Tools > Loto Save & Menu: Open Demo Map**: it opens the example room and shows the plugin's folder in the Content Browser.
+
+Five ready looks come with the plugin (Loto Menu Theme assets in the plugin's *Themes* folder): Modern Minimal, Fantasy RPG, Sci-Fi Survival and two drawn with pictures, **Fantasy Parchment** and **Sci-Fi Hologram**. Their pictures are in *Themes/Textures*: swap them for your own in *Panel Image* and *Button Image* (the *Image Margin* values keep the frame sharp at any size).
+
+Open **Tools > Loto Menu Styler**: change colours, fonts, sizes and words and watch every page change beside them, then press *Save To Project*. To change the layout itself, copy `WBP_LotoMenu` (plugin content, UI folder), edit it in the Designer and pick it in *Project Settings > Loto Save & Menu > Menu Widget Class*.
+
+The menu is three Widget Blueprints, each with a commented graph that says what to wire where:
+
+| Widget Blueprint | What you change there | Events in its graph |
+| --- | --- | --- |
+| `WBP_LotoMenu` | The layout of the pages (title, panel, list, preview, bar). *Class Defaults > Look > Designer Page* picks the page the Designer shows | On Page Shown, On Menu Action, On Menu Closed |
+| `WBP_LotoMenuButton` | Every button of every page, drawn once | On Entry Setup, On Focus Changed |
+| `WBP_LotoMenuSaveRow` | One save in the load and save lists | On Entry Setup, On Focus Changed, On Chosen Changed |
+
+Buttons and rows follow the menu's style and themes. To draw one entirely yourself, untick *Use Menu Style* in its Class Defaults and show the focus from *On Focus Changed*. Keep the names `EntryButton`, `EntryLabel`, `EntryDetail`, `EntryPicture`: the menu finds them by name.
+
+**Project Settings > Game > Loto Save & Menu**: title, every word of every menu (any language), colours, keys, level
+names for the load list. `-LotoSkipTitle` on the command line skips the main menu (handy for tests).
+
+Next: `../README.md` (the manual), `Reference.md` (every node and setting), `FAQ.md`.
