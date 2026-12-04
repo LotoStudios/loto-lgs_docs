@@ -66,5 +66,16 @@ system in one plugin, already wired together.
 Every word on screen is in its Project Settings page with English defaults. Override them in your `DefaultGame.ini`
 (`INVTEXT("...")`) or gather them with Unreal's Localization Dashboard.
 
+**One key, one action: my own interaction also uses E.**
+Save points give way instead of firing together with it. Three ways, from the simplest:
+- *Project Settings > Loto Save & Menu > Use Priority*: a number. Whoever has the higher number wins the key;
+  equal numbers go to the nearest target.
+- Give any object of yours (Blueprint or C++) a function named **Get Loto Use Claim** with the outputs
+  `bHasTarget` (bool), `Priority` (int), `Distance` (float), `bExclusive` (bool), then call **Add Use Claimant** on the
+  *Loto Save Use Subsystem*. While your object reports a target with a higher priority (or a nearer one at the same
+  priority, or `bExclusive`), the save point shows no prompt and ignores the key.
+- **Set Enabled (false)** on the same subsystem switches save points' key off while you handle everything yourself
+  (a cutscene, a dialogue). **Get Use Target** tells you which save point would answer right now.
+
 **Where do I get help?**
-See the Support link on the Fab page of the product.
+https://loto-studios.mintlify.app/support
