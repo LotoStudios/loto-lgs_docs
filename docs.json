@@ -1,12 +1,12 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "LGS - Loto Gameplay Systems",
+  "name": "Loto Studios Docs",
   "colors": { "primary": "#2FA36B", "light": "#4CC38A", "dark": "#1E7A4E" },
   "navigation": {
     "tabs": [
       {
-        "tab": "LGS",
+        "tab": "Loto",
         "groups": [
           { "group": "Start here", "pages": ["index", "installation", "support"] }
         ]

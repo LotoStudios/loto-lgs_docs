@@ -16,8 +16,10 @@ Every SaveGame variable of every subsystem goes back to its default value, then 
 `OnNewGame` is called, so your systems set up the starting state.
 
 **Can I use my own menu widgets?**
-Yes. The menus are built in C++ and styled from Project Settings; for another look subclass `ULotoMenuWidget`. The
-save subsystem works without any menu.
+Yes, without C++. Copy `WBP_LotoMenu` (plugin content, UI folder) into your Content, edit it in the Designer and pick
+it in *Project Settings > Loto Save & Menu > Menu Widget Class*; the button and the save row are Widget Blueprints too
+(`WBP_LotoMenuButton`, `WBP_LotoMenuSaveRow`). For colours, fonts and sizes alone use *Tools > Loto Menu Styler*. In
+C++ you can subclass `ULotoMenuWidget`. The save subsystem works without any menu.
 
 **Do the settings (resolution, volume, sensitivity) save?**
 Yes, per player, apart from the game saves. Your game applies mouse sensitivity and invert-Y from
