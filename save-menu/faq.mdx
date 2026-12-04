@@ -21,6 +21,12 @@ it in *Project Settings > Loto Save & Menu > Menu Widget Class*; the button and 
 (`WBP_LotoMenuButton`, `WBP_LotoMenuSaveRow`). For colours, fonts and sizes alone use *Tools > Loto Menu Styler*. In
 C++ you can subclass `ULotoMenuWidget`. The save subsystem works without any menu.
 
+**Can I add a button, or change what one does, in Blueprint?**
+Yes. In your copy of `WBP_LotoMenu` the graph has *Build Page Buttons* (Add Page Button, Remove Page Button) and
+*Run Menu Action* (a switch on the action's name; *Parent* runs the menu's own). The button and the save row have
+*Fill Entry* and *Paint Entry*. Each comes wired and commented: see *Make it yours* in the Quick Start. The load and
+save pages list the saves themselves; their Load / Save / Delete / Back bar is not built by *Build Page Buttons*.
+
 **Do the settings (resolution, volume, sensitivity) save?**
 Yes, per player, apart from the game saves. Your game applies mouse sensitivity and invert-Y from
 `ULotoUserSettings::OnChanged`.

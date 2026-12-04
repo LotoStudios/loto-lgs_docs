@@ -26,9 +26,11 @@ Unreal Engine 5.8, Windows. No C++ and no widget assets needed.
 ## 4. A save point (2 minutes)
 
 1. Drag a **Loto Save Point** where the player should rest (a bed, a bonfire, a shrine). Give it a mesh and a
-   *Place Name*: the load list shows it.
-2. Play, walk up to it and press **E**: the game is saved. Restore health and stamina (or pass the night) in its
-   **On Rested** event. After a game over the player loads from there.
+   *Place Name*: the load list shows it. Or start from the example: `BP_LotoSave_DemoBed` (plugin content,
+   *Demo/Blueprints*) is one Blueprint with mattress, frame and headboard; copy it into your Content, swap the meshes.
+2. Play, walk up to it and press **E**: the game is saved. In a Blueprint made from Loto Save Point the **Rested**
+   event is in its graph (the example plays a sound there); from outside, bind **On Rested**. Restore health and
+   stamina, pass the night. After a game over the player loads from there.
 3. Another system of yours answers the same key (a door, a pickup, a talk)? Nothing to do if it is far from the
    save point. If they can overlap, see *One key, one action* in the FAQ.
 
@@ -54,11 +56,17 @@ The menu is three Widget Blueprints, each with a commented graph that says what 
 
 | Widget Blueprint | What you change there | Events in its graph |
 | --- | --- | --- |
-| `WBP_LotoMenu` | The layout of the pages (title, panel, list, preview, bar). *Class Defaults > Look > Designer Page* picks the page the Designer shows | On Page Shown, On Menu Action, On Menu Closed |
-| `WBP_LotoMenuButton` | Every button of every page, drawn once | On Entry Setup, On Focus Changed |
-| `WBP_LotoMenuSaveRow` | One save in the load and save lists | On Entry Setup, On Focus Changed, On Chosen Changed |
+| `WBP_LotoMenu` | The layout of the pages (title, panel, list, preview, bar). *Class Defaults > Look > Designer Page* picks the page the Designer shows | **Build Page Buttons** (which buttons a page has), **Run Menu Action** (what a button does), On Page Shown, On Menu Action, On Menu Closed |
+| `WBP_LotoMenuButton` | Every button of every page, drawn once | **Fill Entry** (its text), **Paint Entry** (its look when focused or not), On Focus Changed |
+| `WBP_LotoMenuSaveRow` | One save in the load and save lists | **Fill Entry** (name, date, picture), **Paint Entry** (focused, chosen), On Focus Changed |
 
-Buttons and rows follow the menu's style and themes. To draw one entirely yourself, untick *Use Menu Style* in its Class Defaults and show the focus from *On Focus Changed*. Keep the names `EntryButton`, `EntryLabel`, `EntryDetail`, `EntryPicture`: the menu finds them by name.
+The events in bold are already wired with working nodes: change the nodes, the menu changes.
+
+- **A button of your own.** In *Build Page Buttons*, wire *Parent* to the *Add Page Button* node beside it (Label "Credits", Action "credits"). In *Run Menu Action* the switch has a "credits" exit: wire it to what the button opens. *Remove Page Button* takes a standard one away ("quit", "settings"...).
+- **Another behaviour for a standard button.** Add its action to the switch (select it, *Details > Pin Names*) and wire that exit instead of *Parent*. The actions: new, continue, load, restart, resume, mainmenu, quit, loadpage, savepage, savenew, overwrite, delete, settings, back, apply.
+- **Another look for buttons or rows.** Untick *Use Menu Style* in the entry's Class Defaults and wire your look to the *False* exit of *Paint Entry* (Now Focused and Now Chosen say what to draw). Left ticked, buttons and rows follow the menu's style and every theme.
+
+Saving, loading, gamepad navigation and the settings themselves stay in the plugin's code: a Blueprint decides what is shown and what a press does, not how a save is written. Keep the names `EntryButton`, `EntryLabel`, `EntryDetail`, `EntryPicture`: the menu finds them by name.
 
 **Project Settings > Game > Loto Save & Menu**: title, every word of every menu (any language), colours, keys, level
 names for the load list. `-LotoSkipTitle` on the command line skips the main menu (handy for tests).

@@ -11,7 +11,7 @@ Project Settings field and console command of the plugin, with the description w
 | Code modules | LotoSave (Runtime, Default), LotoSaveDemoBase (Runtime, Default), LotoSaveDemo (Runtime, Default), LotoSaveEditor (Editor, Default) |
 | C++ classes (UCLASS) | 35 |
 | Structs / enums | 4 / 3 |
-| Blueprint nodes (callable, pure, events to override) | 41 |
+| Blueprint nodes (callable, pure, events to override) | 53 |
 | Blueprint event dispatchers | 12 |
 | Project Settings pages | 1 |
 | Console commands and variables | 11 |
@@ -84,6 +84,11 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 
 | Node | Type | Category | What it does |
 |---|---|---|---|
+| `FillEntry` | event (override in Blueprint) | Loto\|Menu | The menu has set Label, Detail, Action, Primary, Danger and Picture: put them on screen. The class does it with Show Entry Texts and Show Entry Picture. |
+| `PaintEntry` | event (override in Blueprint) | Loto\|Menu | The entry's state changed (first shown, focus moved on or off it, chosen or not in a list): draw it. The class does it with Paint Button With Menu Style when Use Menu Style is on, and leaves the entry as drawn when it is off. |
+| `ShowEntryTexts` | callable | Loto\|Menu | Writes the two lines on EntryLabel and EntryDetail (a missing widget is skipped; an empty detail hides its line). |
+| `ShowEntryPicture` | callable | Loto\|Menu | Shows a picture in EntryPicture, or hides it when there is none. |
+| `PaintButtonWithMenuStyle` | callable | Loto\|Menu | Draws EntryButton from the menu's style (Project Settings, themes, the Loto Menu Styler) for the entry's state: lit when focused, marked when chosen, red for a dangerous choice, stronger frame for the main one. |
 | `OnEntrySetup` | event (override in Blueprint) | Loto\|Menu | The entry has its label, detail, action and picture: set up anything else it shows. |
 | `OnFocusChanged` | event (override in Blueprint) | Loto\|Menu | The keyboard, gamepad or mouse moved onto (or away from) this entry: animate it, play a sound. |
 | `OnChosenChanged` | event (override in Blueprint) | Loto\|Menu | In a list of saves: this save became (or stopped being) the one the preview shows. |
@@ -96,6 +101,12 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `Close` | callable | Loto\|Menu | Removes the menu and gives the controls back to the game. |
 | `ShowPage` | callable | Loto\|Menu |  |
 | `GetPage` | pure | Loto\|Menu |  |
+| `HandleAction` | callable | Loto\|Menu | Presses a button of the menu by its action, as a click would: On Menu Action, then Run Menu Action. |
+| `RunMenuAction` | event (override in Blueprint) | Loto\|Menu | What a pressed button does. Override it in a Widget Blueprint to add actions of your own ("credits") or to replace one; call the parent for every action you leave to the menu. The menu's own actions: new, continue, load, restart, resume, mainmenu, quit, loadpage, savepage, savenew, overwrite, delete |
+| `BuildPageButtons` | event (override in Blueprint) | Loto\|Menu | Puts the buttons on the Main, Pause and Game Over pages and the Apply / Back of Settings (the load and save pages list the saves themselves). Override it in a Widget Blueprint: call the parent for the standard buttons, then Add Page Button and Remove Page Button; or leave the parent out and add only |
+| `AddPageButton` | callable | Loto\|Menu | One more button at the end of the page being built (inside Build Page Buttons). Its Action reaches Run Menu Action. |
+| `RemovePageButton` | callable | Loto\|Menu | Takes a button off the page being built (inside Build Page Buttons, after the parent): "quit", "settings"... |
+| `HasAnySave` | pure | Loto\|Menu | At least one save exists: Continue and Load are worth showing. |
 | `OnPageShown` | event (override in Blueprint) | Loto\|Menu | A page has just been put on screen (also after a setting changed): start its music, animate the panel. |
 | `OnMenuAction` | event (override in Blueprint) | Loto\|Menu | A button was pressed, before the menu acts on it: "new", "continue", "load", "save", "delete", "back", "quit"... |
 | `OnMenuClosed` | event (override in Blueprint) | Loto\|Menu | The menu is leaving the screen. |
@@ -112,6 +123,7 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 
 | Node | Type | Category | What it does |
 |---|---|---|---|
+| `ReceiveRested` | event (override in Blueprint) | Loto\|Save | The same moment as On Rested, for a Blueprint made from this class: its own graph answers here (a sound, a fade, health back) without binding the dispatcher. |
 | `CanUse` | callable | Loto\|Save |  |
 | `Use` | callable | Loto\|Save | Rests here: saves the game and broadcasts OnRested. |
 | `GetUsePrompt` | pure | Loto\|Save |  |
