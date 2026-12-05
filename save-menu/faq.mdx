@@ -15,6 +15,15 @@ Game Instance or World subsystem (no component needed).
 Every SaveGame variable of every subsystem goes back to its default value, then each subsystem with a function named
 `OnNewGame` is called, so your systems set up the starting state.
 
+**New Game does nothing (or shows a black screen) in Standalone or in a packaged game, but works in the editor.**
+Two things to check:
+- *New Game Level* (*Project Settings > Loto Save & Menu > Saving*) must be the level the game is played in, not the
+  level of the main menu. Left on the menu's own level, New Game stays there.
+- A value changed in the **Loto Menu Styler** is kept only once you press **Save To Project**. Saving a theme asset keeps
+  the look alone (colours, fonts, pictures): not the texts, the buttons or *New Game Level*. Play in the editor uses the
+  values on the panel; Standalone and packaged games read the saved file (`Config/DefaultGame.ini`), so an unsaved
+  change works in one and not in the other.
+
 **Can I use my own menu widgets?**
 Yes, without C++. Copy `WBP_LotoMenu` (plugin content, UI folder) into your Content, edit it in the Designer and pick
 it in *Project Settings > Loto Save & Menu > Menu Widget Class*; the button and the save row are Widget Blueprints too
