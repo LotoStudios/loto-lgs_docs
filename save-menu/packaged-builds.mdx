@@ -41,14 +41,21 @@ Shipping configuration and other platforms were not tested.
   </Step>
 </Steps>
 
-## Assets that are not packaged automatically
+## What goes into the package
 
-Unreal packages an asset only when something that is packaged refers to it. Two cases need your attention:
+Unreal packages an asset only when something that is packaged refers to it. Two settings in *Project Settings > Game > Loto Save & Menu > Packaging* cover the plugin's own content:
+
+| Setting | Default | What it does |
+|---|---|---|
+| *Package Plugin Themes* | On | The nine theme assets and their pictures are packaged (about 12 MB), so a style chosen at run time with `loto.Menu.Theme` keeps its pictures. Untick it when your game only uses the theme set in *Theme*, or its own. |
+| *Package Plugin Demo* | Off | The demo map and what it uses (its Blueprints, materials and player) are packaged. Leave it off for a release. |
+
+What still needs your attention:
 
 | Case | What happens | Fix |
 |---|---|---|
-| Styles switched at run time with `loto.Menu.Theme` (or theme assets you load by path in your own code) | Their pictures are missing in the packaged game: the style shows with plain colours. | Add the folder to *Project Settings > Packaging > Additional Asset Directories to Cook* (the plugin's `Themes` folder, or your own themes folder). |
-| The plugin's demo map | It is not packaged unless you add it to the maps list, and its mannequin is not included even then. | The demo is meant for the editor. Do not ship it. |
+| Theme assets of your own that you load by path in your code | Their pictures are missing in the packaged game: the style shows with plain colours. | Set the theme in *Theme*, refer to it from one of your Blueprints, or add its folder to *Project Settings > Packaging > Additional Asset Directories to Cook*. |
+| The plugin's demo map with *Package Plugin Demo* off | It is not packaged; if you add only the map to the maps list, its mannequin is missing. | The demo is meant for the editor. To try it in a package, tick *Package Plugin Demo*. |
 
 ## Where saves are in a packaged game
 

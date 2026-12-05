@@ -113,6 +113,9 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `GetGameSaveVersion` | pure | Loto\|Save | Your game's Save Game Version (Project Settings): the one new saves are written with. |
 | `GetSaveVersionOfSlot` | callable | Loto\|Save | The Save Game Version a slot was written with. -1 when the slot cannot be read. |
 | `IsSaveFromOlderVersion` | callable | Loto\|Save | True when the slot was written by an older version of your game: loading it runs On Migrate. |
+| `GetMouseSensitivity` | pure | Loto\|Settings | The mouse sensitivity the player chose in the settings page (0.1 to 3, 1 by default): multiply your look input by it. |
+| `IsLookYInverted` | pure | Loto\|Settings | True when the player ticked Invert Y in the settings page: flip the sign of your vertical look input. |
+| `GetMasterVolume` | pure | Loto\|Settings | The volume the player chose in the settings page, 0 to 1. The plugin already applies it to the sound engine. |
 | `IsRestoring` | pure | Loto\|Save | True from a LoadGame until the saved state has been applied to the new level. |
 | `ConsumeMenuSkip` | callable | Loto\|Save | True once right after New Game or Load reopened the level: a start menu should not show again. |
 | `GetPlayTime` | pure | Loto\|Save | Seconds played, across sessions of the loaded game. |

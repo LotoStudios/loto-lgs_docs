@@ -28,8 +28,9 @@ Yes. In your copy of `WBP_LotoMenu` the graph has *Build Page Buttons* (Add Page
 save pages list the saves themselves; their Load / Save / Delete / Back bar is not built by *Build Page Buttons*.
 
 **Do the settings (resolution, volume, sensitivity) save?**
-Yes, per player, apart from the game saves. Your game applies mouse sensitivity and invert-Y from
-`ULotoUserSettings::OnChanged`.
+Yes, per player, apart from the game saves. Your game applies mouse sensitivity and invert-Y to its own look
+input: read them with **Get Mouse Sensitivity** and **Is Look Y Inverted**, and again when **On Player Settings Changed**
+fires (Loto Save Subsystem). In C++: `ULotoUserSettings::OnChanged`.
 
 **Does the gamepad work in the menus?**
 Yes: the focused button is lit, A chooses, left / right change a setting, B goes back. The keys line names the buttons of
@@ -74,8 +75,9 @@ components in the level are not restored: keep an id or a name instead.
 
 **Pictures of a menu style are missing in my packaged game.**
 Unreal packages an asset only when something packaged refers to it. A theme picked in *Project Settings > Loto Save &
-Menu > Theme* is packaged with its pictures. Styles you switch to at run time (`loto.Menu.Theme`, or themes loaded by
-path in your own code) are not: add their folder to *Project Settings > Packaging > Additional Asset Directories to Cook*.
+Menu > Theme* is packaged with its pictures, and so are the plugin's nine themes while *Packaging > Package Plugin Themes*
+is ticked (it is by default). Themes of your own that you load by path in your code are not: add their folder to
+*Project Settings > Packaging > Additional Asset Directories to Cook*.
 
 **Which platforms?**
 Windows (Win64) is the tested and supported platform. The code is plain UE C++ with no platform-specific calls, but

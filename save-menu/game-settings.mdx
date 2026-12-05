@@ -25,6 +25,15 @@ The values are saved **per player**, apart from the game saves, in `GameUserSett
 
 The plugin stores these two values but cannot know how your camera input works, so your game applies them.
 
+In Blueprint, on the **Loto Save Subsystem**:
+
+| Node | Use |
+|---|---|
+| **Get Mouse Sensitivity** | 0.1 to 3, 1 by default. Multiply your look input by it. |
+| **Is Look Y Inverted** | True when the player ticked Invert Y: flip the sign of your vertical look input. |
+| **Get Master Volume** | 0 to 1. For display only: the plugin already applies it. |
+| **On Player Settings Changed** (event) | Fires when the player presses *Apply*: read the values again. |
+
 In C++:
 
 ```cpp
@@ -40,10 +49,6 @@ void AMyCharacter::ApplyLookSettings()
     bInvertY = User->bInvertLookY;
 }
 ```
-
-<Warning>
-  In version 1.0.0 these two values are reachable from **C++ only**: there is no Blueprint node to read them or to be told when they change. A Blueprint-only project can hide the two rows by using its own settings screen, or apply them through a small C++ class.
-</Warning>
 
 ## Texts and translation
 

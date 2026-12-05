@@ -11,7 +11,7 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 |---|---|---|---|---|
 | `Texts` | Menus | `FLotoMenu` | - |  |
 | `Style` | Menus | `FLotoMenu` | - |  |
-| `Theme` | Menus | `TSoftObjectPtr<UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes). |
+| `Theme` | Menus | `TSoftObjectPtr<UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes): five panel looks, three full screen looks and one console look with tabs. |
 | `MenuWidgetClass` | Menus | `TSoftClassPtr<UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
 | `bShowSavedNotice` | Saving | `bool` | `true` | "Game saved" on screen for a moment after resting at a save point. |
 | `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points. |
@@ -25,8 +25,10 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `SaveGameVersion` | Saving | `int32` | `1` | Raise it when an update of your game changes what it saves. Loading an older save then calls OnMigrateSave(FromVersion) on your subsystems and the save subsystem's OnMigrate event, so old saves keep working. |
 | `RenamedSaveVariables` | Saving | `TMap<FName, FName>` | - | A SaveGame variable was renamed: old name -> new name, and saves written before the rename still load into it. |
 | `bKeepBackup` | Saving | `bool` | `true` | Before overwriting a save, the previous one is kept as a backup; a damaged save loads from it instead. |
-| `bSaveInBackground` | Saving | `bool` | `true` | Files are written on a background thread (the state itself is captured on the game thread when you save). On Save Written fires once the file is on disk. |
+| `bSaveInBackground` | Saving | `bool` | `true` | The state is captured on the game thread, then the file is written in the background. On Save Written fires once the file is on disk. |
 | `bSaveThumbnails` | Saving | `bool` | `true` | Each save keeps a small picture of the game, shown in the load and save lists. |
 | `ThumbnailWidth` | Saving | `int32` | `640` | Width in pixels of the picture kept with each save (its height follows the screen's shape). |
 | `bSaveFromPauseMenu` | Saving | `bool` | `true` | The pause menu offers Save (new save, overwrite, delete) and Load. Untick to save only at save points. |
 | `bLoadLastSaveInPauseMenu` | Menus | `bool` | `false` | The pause menu also has "Load last save", one press back to the newest save. Off: Load alone, with its list. |
+| `bPackagePluginThemes` | Packaging | `bool` | `true` | The plugin's nine theme assets and their pictures go into the packaged game even when nothing of yours refers to them, so a look chosen while the game runs (loto.Menu.Theme, or a theme you load by path) keeps its pictures. About 12 MB. Untick when your game only uses the theme set above, or its own. |
+| `bPackagePluginDemo` | Packaging | `bool` | `false` | The plugin's demo map and what it uses (its Blueprints, materials and player) go into the packaged game. Leave it off for a release. |
