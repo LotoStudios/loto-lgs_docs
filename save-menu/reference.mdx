@@ -9,12 +9,12 @@ Project Settings field and console command of the plugin, with the description w
 | | Count |
 |---|---|
 | Code modules | LotoSave (Runtime, Default), LotoSaveDemoBase (Runtime, Default), LotoSaveDemo (Runtime, Default), LotoSaveEditor (Editor, Default) |
-| C++ classes (UCLASS) | 35 |
+| C++ classes (UCLASS) | 36 |
 | Structs / enums | 4 / 3 |
-| Blueprint nodes (callable, pure, events to override) | 53 |
-| Blueprint event dispatchers | 12 |
+| Blueprint nodes (callable, pure, events to override) | 81 |
+| Blueprint event dispatchers | 14 |
 | Project Settings pages | 1 |
-| Console commands and variables | 11 |
+| Console commands and variables | 12 |
 
 ## 1. C++ classes
 
@@ -24,8 +24,9 @@ Project Settings field and console command of the plugin, with the description w
 | `ALotoSavePoint` | Actor | LotoSave | yes | A place to rest: using it saves the game, and after a game over the player starts again from the last rest. Put it on a bed, a bonfire, a shrine. Walk up and press the Use key (built in), or call Use from any interaction system. Restore health, pass the night or play a sound from OnRested. |
 | `ULotoPauseMenuComponent` | Component | LotoSave | add in Blueprint | Add to the player's pawn: Esc (or Start on a gamepad) pauses with the pause menu, and ShowGameOver offers to load the last save, start over or go back to the main menu. Brings its own input; the project's input assets stay untouched. |
 | `ULotoSaveableComponent` | Component | LotoSave | add in Blueprint | Makes an actor persist in saves: every property marked "SaveGame" on the actor and on its components is written into the save and restored on load (in Blueprint: tick "SaveGame" in the variable's advanced details). Placed actors are matched by name; give spawned actors a fixed SaveId. |
-| `ULotoMenuTheme` | Data asset | LotoSave | yes | One look for the menus, kept in an asset: colours, font, layout, buttons, backgrounds, sounds, picture sizes. Pick it in Project Settings > Loto Save & Menu > Theme, or in a menu Widget Blueprint. Choose a Preset to start from one of the three built-in looks, then change what you like. One save syst |
+| `ULotoMenuTheme` | Data asset | LotoSave | yes | One look for the menus, kept in an asset: colours, font, layout, buttons, backgrounds, sounds, picture sizes. Pick it in Project Settings > Loto Save & Menu > Theme, or in a menu Widget Blueprint. Choose a Preset to start from one of the built-in looks, then change what you like: every picture (back |
 | `ULotoMenuClick` | Object | LotoSave | - | Routes one button's click to its menu with the action it stands for. |
+| `ULotoSaveAsyncAction` | Object | LotoSave | - | Save Game Async / Load Game Async: one node with On Completed and On Failed exits, instead of binding the events of the save subsystem by hand. |
 | `ULotoSaveGame` | Object | LotoSave | yes | One saved game. |
 | `ULotoSaveIndex` | Object | LotoSave | - | The list of slots, kept apart so menus can show it without loading every save. |
 | `ULotoUserSettings` | Object | LotoSave | - | Player preferences the engine's own settings do not cover. Saved per player in GameUserSettings.ini. |
@@ -74,6 +75,31 @@ Project Settings field and console command of the plugin, with the description w
 
 Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = a function you can override in a Blueprint child.
 
+### ALotoSaveDemoCoin
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceiveCollected` | event (override in Blueprint) | Loto\|Save Demo | The player walked into the coin: it is counted, and gone right after this event. |
+
+### ALotoSaveDemoGate
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceiveToggled` | event (override in Blueprint) | Loto\|Save Demo | The lever was pulled. Now Open is the door's new state; it is saved with the game by itself. |
+
+### ALotoSaveDemoCrate
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `Refresh` | callable | Loto\|Save Demo | Shows the crate from its saved variables: colour, and physics unless it is a wall piece. |
+| `ReceiveRestored` | event (override in Blueprint) | Loto\|Save Demo | A game was loaded and this crate is back, with its saved variables already set. |
+
+### ALotoSaveDemoSpawner
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceivePressed` | event (override in Blueprint) | Loto\|Save Demo | The button was pressed, after the crate (or the wall) was spawned or cleared. |
+
 ### ALotoMainMenuDirector
 
 | Node | Type | Category | What it does |
@@ -119,6 +145,13 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `ShowGameOver` | callable | Loto\|Menu | The death screen. The world keeps running behind it. |
 | `IsMenuOpen` | pure | Loto\|Menu |  |
 
+### ULotoSaveAsyncAction
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SaveGameAsync` | callable | Loto\|Save | Saves the game. On Completed runs once the file is on the disk (the game goes on meanwhile), On Failed when it could not be written. |
+| `LoadGameAsync` | callable | Loto\|Save | Loads a save. Loading reopens the level, so On Completed runs only in a graph that outlives the level (the Game Instance, a subsystem): from an actor use the save subsystem's On Game Loaded instead. On Failed runs at once when the slot cannot be read. |
+
 ### ALotoSavePoint
 
 | Node | Type | Category | What it does |
@@ -140,11 +173,32 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `HasAnySave` | pure | Loto\|Save |  |
 | `GetSaveSlots` | callable | Loto\|Save | Newest first. |
 | `DeleteSave` | callable | Loto\|Save |  |
+| `DoesSaveExist` | pure | Loto\|Save | True when SlotName holds a save that can be loaded. |
+| `GetSaveInfo` | callable | Loto\|Save | What the load list shows of one slot (name, date, play time, level). Found is false when the slot is empty. |
+| `GetCurrentSlot` | pure | Loto\|Save | The slot of the game being played: the last one loaded or saved. Empty in a new game not saved yet. |
+| `GetLatestSlot` | pure | Loto\|Save | The slot of the most recent save. Empty when there is none. |
+| `SaveCurrentSlot` | callable | Loto\|Save | Saves over the slot of the game being played (Fallback Slot when it has none yet). |
+| `CopySave` | callable | Loto\|Save | Copies a save to another slot (a manual backup, "save as"). False when From Slot is empty or To Slot cannot be written. |
+| `DeleteAllSaves` | callable | Loto\|Save | Deletes every save of this game (those with the project's Slot Prefix). Returns how many. |
+| `GetGameSaveVersion` | pure | Loto\|Save | Your game's Save Game Version (Project Settings): the one new saves are written with. |
+| `GetSaveVersionOfSlot` | callable | Loto\|Save | The Save Game Version a slot was written with. -1 when the slot cannot be read. |
+| `IsSaveFromOlderVersion` | callable | Loto\|Save | True when the slot was written by an older version of your game: loading it runs On Migrate. |
 | `IsRestoring` | pure | Loto\|Save | True from a LoadGame until the saved state has been applied to the new level. |
 | `ConsumeMenuSkip` | callable | Loto\|Save | True once right after New Game or Load reopened the level: a start menu should not show again. |
 | `GetPlayTime` | pure | Loto\|Save | Seconds played, across sessions of the loaded game. |
 | `SetSystemData` | callable | Loto\|Save | Data for systems without an actor (quests, money...): stored in the save under Key. |
 | `GetSystemData` | pure | Loto\|Save |  |
+| `HasSystemData` | pure | Loto\|Save |  |
+| `RemoveSystemData` | callable | Loto\|Save |  |
+| `GetSystemDataKeys` | pure | Loto\|Save |  |
+| `SetSystemInt` | callable | Loto\|Save | System data as a number, a switch or a place, so a Blueprint needs no text conversion. Default is returned when Key is not there. |
+| `GetSystemInt` | pure | Loto\|Save |  |
+| `SetSystemFloat` | callable | Loto\|Save |  |
+| `GetSystemFloat` | pure | Loto\|Save |  |
+| `SetSystemBool` | callable | Loto\|Save |  |
+| `GetSystemBool` | pure | Loto\|Save |  |
+| `SetSystemVector` | callable | Loto\|Save |  |
+| `GetSystemVector` | pure | Loto\|Save |  |
 | `IsSaving` | pure | Loto\|Save | True while a save is being written in the background. |
 | `CaptureThumbnail` | callable | Loto\|Save | Takes the picture the next save keeps, from what is on screen now (menus are not in it). The pause menu calls it just before it opens, so a save made from the menu shows the game, not the menu. Saves made while the game runs take their own. |
 | `LoadThumbnail` | callable | Loto\|Save | The picture kept with a save, or null. |
@@ -179,6 +233,8 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `ALotoMainMenuDirector` | `OnNewGameStarted` | The game starts: hide your HUD until now, start the first quest, and so on. |
 | `ULotoMenuWidget` | `OnNewGame` | New Game pressed on the main page: whoever opened the menu starts play (camera, input, first quest). |
 | `ULotoMenuWidget` | `OnResume` | Resume pressed on the pause page. |
+| `ULotoSaveAsyncAction` | `OnCompleted` |  |
+| `ULotoSaveAsyncAction` | `OnFailed` |  |
 | `ALotoSavePoint` | `OnRested` | After a rest and its save: restore health, show a message, play a sound, advance time... |
 | `ULotoSaveSubsystem` | `OnGameSaved` | The game has been saved (its state is taken; the file is written in the background, see On Save Written). |
 | `ULotoSaveSubsystem` | `OnSaveWritten` | The save's file reached the disk and the slot is in the load list. |
@@ -228,9 +284,10 @@ Open the console in Play (the ` key) and type the command. *First player* = the 
 | `loto.Menu.DesignerProbe` | command | LotoSaveEditor | Opens a Widget Blueprint in its editor and photographs it (the plugin's own check). |
 | `loto.Menu.Do` | command | LotoSave | Presses a button of the menu on screen by its action: loto.Menu.Do new \| continue \| resume \| loadpage \| settings \| back \| quit ... |
 | `loto.Menu.GameOver` | command | LotoSave | Shows the game over screen of the first player. |
+| `loto.Menu.Key` | command | LotoSave | Presses a key or a pad button as the player would: loto.Menu.Key Gamepad_RightShoulder \| Gamepad_DPad_Down \| Gamepad_FaceButton_Bottom \| Q \| Escape ... |
 | `loto.Menu.Page` | command | LotoSave | Opens a menu page: loto.Menu.Page Main\|Load\|Settings\|Pause\|GameOver\|Save |
 | `loto.Menu.Pause` | command | LotoSave | Opens or closes the pause menu of the first player. |
-| `loto.Menu.Theme` | command | LotoSave | Gives the menus a built-in look until the game closes: loto.Menu.Theme ModernMinimal \| FantasyRPG \| SciFiSurvival \| FantasyParchment \| SciFiHologram \| Default \| next |
+| `loto.Menu.Theme` | command | LotoSave | Gives the menus a built-in look until the game closes: loto.Menu.Theme ModernMinimal \| FantasyRPG \| SciFiSurvival \| FantasyParchment \| SciFiHologram \| FullScreenFantasy \| FullScreenSciFi \| FullScreenDark \| FullScreenConsole \| Default \| next |
 | `loto.Save.Load` | command | LotoSave | Loads a slot: loto.Save.Load Test |
 | `loto.Save.Rest` | command | LotoSave | Rests at the save point nearest the first player, as the Use key does. |
 | `loto.Save.Slot` | command | LotoSave | Saves the game in a slot: loto.Save.Slot Test |

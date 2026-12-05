@@ -10,6 +10,24 @@ Unreal Engine 5.8, Windows. No C++ and no widget assets needed.
 1. Epic Games Launcher: **Fab Library > Loto Save & Menu > Install to Engine** (5.8).
 2. **Edit > Plugins**, search **Loto**, tick **Loto Save & Menu**, restart the editor.
 
+### Install by hand into an existing project
+
+Use this when you have the plugin as a zip (source) instead of installing it from the launcher. Nothing of your project is changed: the plugin adds its own folder and does nothing until you place one of its actors or components.
+
+1. Close the editor.
+2. Unzip and copy the `LotoSave` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is not there). You should end with `YourProject/Plugins/LotoSave/LotoSave.uplugin`.
+3. Open the `.uproject`. The editor says the plugin's modules are missing and asks to rebuild them: answer **Yes**. This needs Visual Studio 2022 with the *Game development with C++* workload, also in a Blueprint-only project.
+4. **Edit > Plugins**, search **Loto**: **Loto Save & Menu** is ticked. If it is not, tick it and restart.
+5. In the Content Browser turn on **Settings > Show Plugin Content** to see the plugin's folder, or choose **Tools > Loto Save & Menu: Open Demo Map** and press Play to try everything first.
+6. Go on with sections 2 to 6 below: main menu, pause, a save point, what to save, the look.
+
+| Good to know | |
+|---|---|
+| Engine plugins | Enhanced Input, Control Rig and Full Body IK are turned on with it (the demo character uses them) |
+| Your Game Mode, input and saves | Untouched. The demo's own modules do nothing outside the demo map |
+| One copy only | Keep the plugin either in the engine (launcher install) or in the project's `Plugins` folder, not both |
+| Updating | Close the editor, replace the `LotoSave` folder, delete its `Binaries` and `Intermediate` folders, open the project and rebuild |
+
 ## 2. Main menu over your scene (2 minutes)
 
 1. Open your start level and drag a **Loto Main Menu Director** into it (Place Actors, search "Loto").
@@ -41,14 +59,46 @@ Unreal Engine 5.8, Windows. No C++ and no widget assets needed.
 - **Systems without actors** (quests, money, story flags): keep them in a Game Instance or World subsystem as `SaveGame`
   variables and they are saved with no setup. Functions named `OnNewGame`, `OnBeforeSave` and `OnGameLoaded` are called
   on them by name.
-- **From Blueprint**: `Save Game`, `Load Game`, `Continue Latest`, `Start New Game`, `Get Save Slots`, `Delete Save`
+- **From Blueprint**: `Save Game`, `Load Game`, `Continue Latest`, `Start New Game`, `Get Save Slots`, `Delete Save`, `Does Save Exist`, `Get Current Slot`, `Copy Save`, `Save Game Async` (with *On Completed* / *On Failed* exits); the full list is in the README, *Saving from Blueprint*
   on the Loto Save subsystem.
+
+### The demo's objects are Blueprints you can copy
+
+Every object of the demo map is one Blueprint in *Demo/Blueprints* (plugin content): drag it into a level, or copy it
+into your Content and change it. Each graph has its event already wired to a *Play Sound 2D* node, with a note.
+
+| Blueprint | What it shows | Event in its graph | Class Defaults |
+|---|---|---|---|
+| `BP_LotoSave_DemoBed` | A save point | **Rested** | Place Name, Prompt, Use Radius |
+| `BP_LotoSave_DemoCoin` | Picked up, it stays gone after loading | **Collected** | Color, Value, Spin Speed |
+| `BP_LotoSave_DemoGate` | A lever and its door: a SaveGame variable | **Lever Pulled** | Open Height, Door Speed |
+| `BP_LotoSave_DemoCrate` | Spawned in play, it comes back after loading | **Restored** | - |
+| `BP_LotoSave_DemoSpawner` | The button that drops crates or builds the speed-test wall | **Button Pressed** | Crate Class, Wall Count |
 
 ## 6. Make it yours
 
 To see everything working first, choose **Tools > Loto Save & Menu: Open Demo Map**: it opens the example room and shows the plugin's folder in the Content Browser.
 
-Five ready looks come with the plugin (Loto Menu Theme assets in the plugin's *Themes* folder): Modern Minimal, Fantasy RPG, Sci-Fi Survival and two drawn with pictures, **Fantasy Parchment** and **Sci-Fi Hologram**. Their pictures are in *Themes/Textures*: swap them for your own in *Panel Image* and *Button Image* (the *Image Margin* values keep the frame sharp at any size).
+Nine ready looks come with the plugin (Loto Menu Theme assets in the plugin's *Themes* folder): Modern Minimal, Fantasy RPG, Sci-Fi Survival, two drawn with pictures, **Fantasy Parchment** and **Sci-Fi Hologram**, and four that fill the screen (below). Their pictures are in *Themes/Textures*: swap them for your own in *Panel Image* and *Button Image* (the *Image Margin* values keep the frame sharp at any size).
+
+### Full screen and console looks
+
+Four more looks fill the whole screen instead of drawing a panel: **Full Screen Fantasy**, **Full Screen Sci-Fi**, **Full Screen Dark** (a painting behind, your logo top left, a column of buttons with an icon each and a selector beside the focused one) and **Console** (page tabs on top changed with LB / RB or Q / E, a card with the last save on the home page, settings in sections with a description of the focused option on the right). All four work with keyboard, mouse and gamepad like the others.
+
+Everything drawn is a slot in the Style (category *Full Screen*, *Background* and *Tabs and Details*), so a look becomes yours by swapping pictures:
+
+| Slot | What it is |
+| --- | --- |
+| *Screen Image* | The picture behind the menu. *Screen Image In Game* (off) keeps it on the main menu only, so pause shows the game |
+| *Logo Image*, *Logo Width* | Replaces the title text on the main menu |
+| *Button Image*, *Focused Button Image* | The plate of a button, and the one it takes when focused |
+| *Selector Image*, *Selector Size*, *Selector Tint* | The mark beside the focused button |
+| *Button Icons*, *Icon Size*, *Icon Tint* | One picture per action (`new`, `continue`, `settings`, `quit`...) |
+| *Show Panel* | Off: no panel behind the buttons of the main, pause and game over pages |
+| *Page Tabs*, *Last Save On Main*, *Settings Details* | The three parts of the console look, each usable alone |
+| *Blur Behind*, *Blur Strength* | Blurs what is behind the menu when it opens. On by default: untick it for a sharp background |
+
+The pictures in the box (*Themes/Textures*) are generic placeholders: the logo reads "GAME TITLE", the plates and icons are white so the Style's colours tint them.
 
 Open **Tools > Loto Menu Styler**: change colours, fonts, sizes and words and watch every page change beside them, then press *Save To Project*. To change the layout itself, copy `WBP_LotoMenu` (plugin content, UI folder), edit it in the Designer and pick it in *Project Settings > Loto Save & Menu > Menu Widget Class*.
 
