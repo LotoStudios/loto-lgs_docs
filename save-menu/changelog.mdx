@@ -1,11 +1,28 @@
 ---
-title: "Changelog"
-description: "What changed in each version of Loto Save & Menu."
+title: "Update History"
+description: "Every version of Loto Save & Menu: its date, the Unreal Engine version it is for, and what changed."
 ---
 
-## 1.0.0
+The newest version is first. Each entry gives the plugin version, its date, the Unreal Engine version it is built for, and what was added, changed or fixed.
 
-First release, for Unreal Engine 5.8 (Windows).
+## Current version
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** |
+| Date | 5 December 2026 |
+| For Unreal Engine | 5.8 |
+| Platform | Windows (Win64) |
+| Save file format | 1 |
+| This documentation | Written for 1.0.0, last updated 5 December 2026 |
+
+To see which version you have: *Edit > Plugins*, search **Loto Save & Menu**; the version is under the plugin's name. It is also the `VersionName` in `LotoSave.uplugin`.
+
+## v1.0.0 (5 December 2026)
+
+**For UE:** 5.8
+
+First release.
 
 | Area | Included |
 |---|---|
@@ -13,6 +30,44 @@ First release, for Unreal Engine 5.8 (Windows).
 | Save points | The Loto Save Point actor with the Rested event, shared Use key |
 | Menus | Main menu, pause, save and load pages, settings, game over |
 | Look | 10 menu styles (the built-in Default plus 9 Theme Data Assets), the Loto Menu Styler, three editable Widget Blueprints |
+| Blueprint | 84 nodes and 15 event dispatchers, with nodes to read the player's mouse sensitivity, invert Y and volume |
+| Packaging | *Package Plugin Themes* and *Package Plugin Demo* settings: [Packaged Builds](/save-menu/packaged-builds) |
 | Demo | A demo map with six stations and five demo Blueprints |
 
 See [Known Limitations](/save-menu/known-limitations) for what this version does not support.
+
+## How to read an entry
+
+| Part | Meaning |
+|---|---|
+| **New** | Something the plugin could not do before. |
+| **Changed** | Something that works differently. Read these before you update. |
+| **Fixed** | A bug that is gone. |
+| **Save files** | Whether saves made with the previous version still load. |
+
+## How versions are numbered
+
+| Change | Example | What to expect |
+|---|---|---|
+| Third number | 1.0.0 to 1.0.1 | Fixes only. |
+| Second number | 1.0.x to 1.1.0 | New features. Your Blueprints keep working. |
+| First number | 1.x to 2.0 | Changes that can need work in your project; the entry says which. |
+
+A version made for a new Unreal Engine release keeps the same number: the entry lists the engine versions it is available for.
+
+## Before you update
+
+<Steps>
+  <Step title="Back up your project">
+    Or commit it to source control.
+  </Step>
+  <Step title="Read the entries between your version and the new one">
+    Above all the **Changed** and **Save files** lines.
+  </Step>
+  <Step title="Replace the plugin">
+    From Fab, update the plugin in the Epic Games Launcher. With a zip install, close the editor, delete `Plugins/LotoSave` in your project and copy the new folder in its place. Assets you changed inside the plugin's folder are replaced: keep your own themes and Widget Blueprints in your project's `Content` folder.
+  </Step>
+  <Step title="Test an old save">
+    Load a save made before the update. Your game's own data is covered by [Save Version Migration](/save-menu/save-versions).
+  </Step>
+</Steps>
