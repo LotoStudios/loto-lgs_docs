@@ -1,0 +1,32 @@
+---
+title: "Backup & Recovery"
+description: "What happens when a save file is damaged."
+---
+
+## How it works
+
+| Moment | What the plugin does |
+|---|---|
+| Before a slot is overwritten | The previous save, if it reads back fine, is kept as a backup copy of that slot. |
+| After every write | The file is read back to check it. |
+| A write fails | **On Save Failed** fires; the previous save of the slot is kept. |
+| Loading a missing or damaged save | The save is loaded from the backup and the slot is repaired from it, **when a valid backup exists**. |
+| The list of slots is lost or damaged | It is rebuilt from the save files on disk. |
+
+*Keep Backup* in Project Settings (on by default) turns the backup on or off.
+
+## What it does not do
+
+| | |
+|---|---|
+| A first save with no earlier version | Has no backup yet: if that file is damaged it cannot be recovered. |
+| The backup | Holds the **previous** save of the slot, so recovering means going back one save. |
+| Cloud saves | Not included. The files are in Unreal's standard save folder, which platform cloud services can sync. |
+
+## Manual backups
+
+`Copy Save` (From Slot, To Slot) copies a save to another slot: use it for a "save as" or to keep a copy before a risky moment of your game.
+
+## Saves from a newer version
+
+A save written by a **newer version of the plugin** is not loaded and is never overwritten by its backup. For changes in **your game**, see [Save Version Migration](/save-menu/save-versions).

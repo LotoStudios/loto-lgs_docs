@@ -1,0 +1,61 @@
+---
+title: "Save Slots"
+description: "What a save holds, where it is stored and the nodes that manage slots."
+---
+
+## What a save holds
+
+| Saved | Details |
+|---|---|
+| The level | The level that was open. Loading reopens it. |
+| The player | Position, rotation and view direction of the first player's pawn. |
+| Saveable actors | Every actor with a **Loto Saveable** component: its SaveGame variables, optionally its transform. |
+| Subsystems | The SaveGame variables of every Game Instance and World subsystem. |
+| Your own values | Anything stored with the **System Data** nodes. |
+| Slot information | Display name, level name, date, play time, a picture. |
+
+One save covers **one level**: see [Level Transitions](/save-menu/level-transitions).
+
+## Where the files are
+
+Unreal's standard save folder: `Saved/SaveGames` in the editor, the user's save folder in a packaged game. Each slot is one `.sav` file, plus a backup and a picture.
+
+## Get the save subsystem
+
+Every node below belongs to the **Loto Save Subsystem**. In any Blueprint: right-click, search **Get Loto Save Subsystem** (a Game Instance subsystem).
+
+## Nodes
+
+| You want | Node |
+|---|---|
+| Save | `Save Game` (Slot Name, optional Display Name), `Save Current Slot`, `Save Game Async` |
+| Load | `Load Game`, `Continue Latest`, `Load Game Async` |
+| New game | `Start New Game` |
+| List slots | `Get Save Slots` (newest first), `Has Any Save`, `Get Latest Slot`, `Get Current Slot` |
+| One slot | `Does Save Exist`, `Get Save Info` (name, date, play time, level), `Load Thumbnail` |
+| Manage | `Copy Save`, `Delete Save`, `Delete All Saves` |
+| Play time | `Get Play Time` |
+
+## Step by step: a "Save in slot 1" key
+
+1. Open your player character Blueprint.
+2. Add a keyboard event (for a test: the **F5** key).
+3. Drag **Get Loto Save Subsystem**, then from it **Save Game**.
+4. Set *Slot Name* to `Slot1` and *Display Name* to what the load list should show (empty = the level's name).
+5. Add **F9**: **Get Loto Save Subsystem > Load Game**, *Slot Name* `Slot1`.
+6. Play, press F5, move, press F9: the level reopens and you are back where you saved.
+
+<Frame caption="The load page: the saves on the left, the selected one on the right.">
+  <img src="/images/save-menu/load-page.jpg" alt="Load page with slots and preview" />
+</Frame>
+
+## Settings that matter
+
+| Project Settings > Game > Loto Save & Menu | What it does |
+|---|---|
+| *Slot Prefix* | Only slots starting with this are listed; useful when several games share a save folder. |
+| *Level Names* | The name the load list shows for each level. |
+| *Save Thumbnails*, *Thumbnail Width* | The picture kept with each save. |
+| *Autosave Slot* | The slot used by save points. |
+
+Full list: [Project Settings](/save-menu/project-settings).

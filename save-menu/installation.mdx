@@ -1,0 +1,74 @@
+---
+title: "Installation"
+description: "Install Loto Save & Menu from Fab or from a zip, and update it later."
+---
+
+## Requirements
+
+| | |
+|---|---|
+| Unreal Engine | 5.8 |
+| Platform | Windows (Win64) |
+| Visual Studio 2022 | Only when you install from a zip (the plugin is compiled on your machine), also in a Blueprint-only project |
+
+## Engine plugins it turns on
+
+| Engine plugin | Needed by |
+|---|---|
+| Enhanced Input | The core: the pause key |
+| Control Rig, Full Body IK | The demo character only |
+
+All three ship with the engine. No other Loto plugin and no third-party plugin is required.
+
+## Install from Fab
+
+<Steps>
+  <Step title="Install to the engine">
+    In the Epic Games Launcher open **Fab Library**, find **Loto Save & Menu** and choose **Install to Engine** (5.8).
+  </Step>
+  <Step title="Enable it">
+    In your project open **Edit > Plugins**, search **Loto**, tick **Loto Save & Menu** and restart the editor.
+  </Step>
+  <Step title="Try the demo">
+    Choose **Tools > Loto Save & Menu: Open Demo Map** and press Play. See [Demo Map](/save-menu/demo-map).
+  </Step>
+</Steps>
+
+## Install from a zip into an existing project
+
+Nothing of your project is changed: the plugin adds its own folder and does nothing until you place one of its actors or components.
+
+<Steps>
+  <Step title="Close the editor" />
+  <Step title="Copy the folder">
+    Unzip and copy the `LotoSave` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is missing). You should end with `YourProject/Plugins/LotoSave/LotoSave.uplugin`.
+  </Step>
+  <Step title="Open the project and rebuild">
+    The editor says the plugin's modules are missing and asks to rebuild them: answer **Yes**.
+  </Step>
+  <Step title="Check it is enabled">
+    **Edit > Plugins**, search **Loto**: **Loto Save & Menu** is ticked.
+  </Step>
+</Steps>
+
+<Note>
+  Plugin content is hidden in the Content Browser until you turn on **Settings > Show Plugin Content**. The *Open Demo Map* command shows the folder for you.
+</Note>
+
+<Warning>
+  Keep one copy only: either in the engine (launcher install) or in the project's `Plugins` folder, not both.
+</Warning>
+
+## Updating the plugin
+
+| Installed from | How to update |
+|---|---|
+| Fab / launcher | Update it from the launcher's library, then open the project. |
+| Zip in the project | Close the editor, replace the `LotoSave` folder, delete its `Binaries` and `Intermediate` folders, open the project and rebuild. |
+
+Before you update:
+
+1. Back up your project (or commit it to source control).
+2. Keep your changes in **your own copies**. A Widget Blueprint or theme you edited inside the plugin's folder is overwritten by an update: copy `WBP_LotoMenu`, the button, the save row and any theme into your `Content` folder first and point Project Settings to the copies (see [Custom Widget Blueprints](/save-menu/custom-widgets)).
+3. Your Project Settings are stored in your project's `Config/DefaultGame.ini` and are kept.
+4. Read the [Changelog](/save-menu/changelog). Saves written by a newer version of the plugin are refused by an older one, never overwritten.

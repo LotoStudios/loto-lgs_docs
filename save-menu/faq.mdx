@@ -50,8 +50,10 @@ A coin spawned during play (dropped by an enemy) is saved too: on load it is spa
 (destroyed) it is simply not in the next save.
 
 **Does saving freeze the game?**
-No: the game's state is taken in the same frame, the file is written in the background. Use **On Save Written** to know
-the file is on disk, **On Save Failed** if the disk refused it. *Save In Background* off writes in the same frame.
+A save has two steps. The state capture runs on the game thread in the frame you save: its cost grows with the number
+of saved actors and the amount of data, so measure it in your own game (the demo's speed test saves a wall of 1000
+actors). The file write then runs on a background thread and does not hold the game up. Use **On Save Written** to
+know the file is on disk, **On Save Failed** if the disk refused it. *Save In Background* off writes in the same frame.
 
 **Can the player save, overwrite and delete from the menu?**
 Yes. The pause page has *Save game* and *Load*; overwriting and deleting ask a second press. Each save shows a picture of
@@ -59,6 +61,21 @@ the game. Turn off *Save From Pause Menu* for games that save only at save point
 
 **Is it multiplayer / replicated?**
 No. It is made for single-player games; nothing in it replicates.
+
+**Does it work with World Partition or level streaming?**
+A save covers one level and the actors loaded at the moment of saving. Actors in cells or sub-levels that are not
+loaded are not captured, and their saved values are applied only if they are loaded when the save is applied. World
+Partition and level streaming are not tested and are not listed as supported.
+
+**Which variables can be saved?**
+SaveGame variables made of numbers, booleans, text, names, enums, vectors and other structs, and arrays, sets and maps
+of those. For assets (a mesh, a class, a Data Asset) use soft references, which are saved as a path. References to actors or
+components in the level are not restored: keep an id or a name instead.
+
+**Pictures of a menu style are missing in my packaged game.**
+Unreal packages an asset only when something packaged refers to it. A theme picked in *Project Settings > Loto Save &
+Menu > Theme* is packaged with its pictures. Styles you switch to at run time (`loto.Menu.Theme`, or themes loaded by
+path in your own code) are not: add their folder to *Project Settings > Packaging > Additional Asset Directories to Cook*.
 
 **Which platforms?**
 Windows (Win64) is the tested and supported platform. The code is plain UE C++ with no platform-specific calls, but
@@ -84,4 +101,5 @@ Save points give way instead of firing together with it. Three ways, from the si
   (a cutscene, a dialogue). **Get Use Target** tells you which save point would answer right now.
 
 **Where do I get help?**
-https://loto-studios.mintlify.app/support
+The **Questions** tab of the product page on Fab, the Loto Discord (https://discord.gg/wKXUCSX4D) or
+info@lotostudios.com. Details: https://loto-studios.mintlify.app/support

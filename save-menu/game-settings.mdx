@@ -1,0 +1,66 @@
+---
+title: "Game Settings"
+description: "The settings page: graphics, display, audio and controls."
+---
+
+<Frame caption="The settings page (Default style).">
+  <img src="/images/save-menu/settings.jpg" alt="Settings page" />
+</Frame>
+
+## What the page offers
+
+| Setting | Applied by |
+|---|---|
+| Graphics quality | The plugin, through Unreal's Game User Settings |
+| Resolution | The plugin |
+| Display mode (fullscreen, windowed...) | The plugin |
+| VSync | The plugin |
+| Volume | The plugin (master volume) |
+| Mouse sensitivity | **Your game** (see below) |
+| Invert look Y | **Your game** (see below) |
+
+The values are saved **per player**, apart from the game saves, in `GameUserSettings.ini`. The player presses *Apply* to keep them.
+
+## Mouse sensitivity and invert Y
+
+The plugin stores these two values but cannot know how your camera input works, so your game applies them.
+
+In C++:
+
+```cpp
+#include "LotoMenuSettings.h"
+
+// Once, for example in your character's BeginPlay:
+ULotoUserSettings::OnChanged.AddUObject(this, &AMyCharacter::ApplyLookSettings);
+
+void AMyCharacter::ApplyLookSettings()
+{
+    const ULotoUserSettings* User = ULotoUserSettings::Get();
+    LookScale = User->MouseSensitivity;      // multiply your look input by this
+    bInvertY = User->bInvertLookY;
+}
+```
+
+<Warning>
+  In version 1.0.0 these two values are reachable from **C++ only**: there is no Blueprint node to read them or to be told when they change. A Blueprint-only project can hide the two rows by using its own settings screen, or apply them through a small C++ class.
+</Warning>
+
+## Texts and translation
+
+Every word of the page (and its help texts in the console style) is in *Project Settings > Game > Loto Save & Menu > Texts*. Override them there or gather them with Unreal's Localization Dashboard.
+
+## The console style
+
+With *Settings Details* on (the Console style), settings are grouped in sections and the focused option shows a description on the right.
+
+<Frame caption="Settings in the Console style.">
+  <img src="/images/save-menu/console-settings.jpg" alt="Console style settings" />
+</Frame>
+
+## Not included
+
+| | |
+|---|---|
+| Separate music / effects / voice volumes | Not included: one master volume. |
+| Key rebinding | Not included. |
+| Adding your own rows to the settings page from Blueprint | Not supported in 1.0.0. |

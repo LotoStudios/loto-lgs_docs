@@ -1,0 +1,55 @@
+---
+title: "Troubleshooting"
+description: "Symptoms, causes and fixes."
+---
+
+## Installing
+
+| Symptom | Cause and fix |
+|---|---|
+| "Missing modules... rebuild?" then the build fails | Visual Studio 2022 with the *Game development with C++* workload is needed for a zip install, also in a Blueprint-only project. |
+| The plugin's content is not in the Content Browser | Turn on **Settings > Show Plugin Content**, or use **Tools > Loto Save & Menu: Open Demo Map**. |
+| Errors about duplicate modules | The plugin is both in the engine and in the project's `Plugins` folder. Keep one copy. |
+| After an update the editor does not start | Delete the plugin's `Binaries` and `Intermediate` folders and rebuild. |
+
+## Saving
+
+| Symptom | Cause and fix |
+|---|---|
+| A variable is not saved | It is not ticked **SaveGame** (variable Details > Advanced), or its actor has no **Loto Saveable** component, or *Save Enabled* is off. |
+| An actor's values are not restored | The actor is matched by name: it was renamed, or it is not loaded when the save is applied. Set a *Save Id*. |
+| A reference to another actor is empty after loading | Actor references are not restored. Save an id and find the actor in **On Restored**. |
+| A picked-up item comes back | It has no **Loto Saveable**, or *Remember Destroyed* is off, or it was not placed in the level. |
+| A **second player** (or companion, enemy) appears after loading | The game spawns that actor itself and the save spawns it again. Set a fixed *Save Id* on its Loto Saveable or untick *Respawn*. |
+| **On Save Failed** fires | The file could not be written: disk full or no write access. The previous save of the slot is kept. |
+| The picture of a save shows the menu | Your own menu opened before the save. Call `Capture Thumbnail` just before opening it. |
+| The picture of a save is missing | *Save Thumbnails* is off, or the frame was black (nothing rendered). |
+| A hitch when saving | The state capture runs in one frame. Save fewer actors (*Save Enabled*), keep less data in SaveGame variables, or save at calm moments. |
+
+## Loading
+
+| Symptom | Cause and fix |
+|---|---|
+| Nothing happens after **Load Game Async** *On Completed* | The graph was destroyed when the level reopened. Bind **On Game Loaded** in *Begin Play*, or use the node in the Game Instance. |
+| A save does not appear in the list | Its slot name does not start with *Slot Prefix*, or the file cannot be read and has no backup. |
+| A save is refused | It was written by a newer version of the plugin. |
+| Values of the previous level are gone | A save holds one level: see [Level Transitions](/save-menu/level-transitions). |
+| The main menu shows again after loading | Use `Consume Menu Skip` in your own start screen. The Loto director does this by itself. |
+
+## Menus
+
+| Symptom | Cause and fix |
+|---|---|
+| Esc closes the play session in the editor | That is the editor's own key: use **P** in the editor. In a packaged game Esc pauses. |
+| The pause menu does not open | The **Loto Pause Menu** component is not on the possessed pawn, or *Pause Keys* is empty. |
+| My style change does not show | *Theme* is set in Project Settings and wins over *Style*; or your menu Widget Blueprint has *Use Project Style* off. |
+| My Designer layout is restyled | *Style Layout* is on. Untick it to keep the layout exactly as drawn. |
+| A widget I renamed is no longer filled | The menu finds widgets by name: see the list in [Custom Widget Blueprints](/save-menu/custom-widgets). |
+| My new button does nothing | Its *Action* has no exit in the **Run Menu Action** switch. |
+| The save point and my own interaction fire together | See *Share the Use key* in [Input & Gamepad](/save-menu/input-gamepad). |
+| Mouse sensitivity does not change anything | Your game must apply it: [Game Settings](/save-menu/game-settings). |
+| Pictures of a style are missing in a packaged game | See [Packaged Builds](/save-menu/packaged-builds). |
+
+## Still stuck
+
+Open the **Output Log** and filter by `LogLotoSave`: the plugin explains refused saves, failed writes and skipped actors there. Then see [Support](/support).

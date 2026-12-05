@@ -1,0 +1,70 @@
+---
+title: "Packaged Builds"
+description: "What to check when you package a game that uses Save & Menu."
+---
+
+## What we tested
+
+Unreal's Third Person template (Blueprint-only) with the plugin in the project's `Plugins` folder, packaged for **Windows, Development** configuration, on Unreal Engine 5.8.
+
+| Tested in the packaged game | Result |
+|---|---|
+| Main menu, pause menu, load page, settings | Work |
+| Saving at a save point and to a named slot, with pictures | Works |
+| Loading: the level reopens and saved actors are restored | Works |
+| A theme asset picked in *Project Settings > Theme*, with its pictures | Works |
+
+Shipping configuration and other platforms were not tested.
+
+<Frame caption="Packaged game: a theme asset set in Project Settings, with its background, logo and icons.">
+  <img src="/images/save-menu/packaged-theme.jpg" alt="Full screen theme in a packaged game" />
+</Frame>
+
+<Frame caption="Packaged game: the load page with two saves and their pictures.">
+  <img src="/images/save-menu/packaged-load.jpg" alt="Load page in a packaged game" />
+</Frame>
+
+## Tutorial 14: package your game
+
+<Steps>
+  <Step title="Reference what you use from Project Settings">
+    Pick your theme in *Theme* and your menu Widget Blueprint in *Menu Widget Class*. Unreal packages the assets these settings point to, together with the pictures, fonts and sounds they use.
+  </Step>
+  <Step title="Add your maps">
+    *Project Settings > Packaging > List of maps to include*: every level a save can reopen must be packaged.
+  </Step>
+  <Step title="Package">
+    **Platforms > Windows > Package Project**. With a zip install, a Blueprint-only project needs Visual Studio 2022, because the plugin is compiled with the game.
+  </Step>
+  <Step title="Test the packaged game">
+    New game, save, quit, start again, Continue. Then delete a save and overwrite one.
+  </Step>
+</Steps>
+
+## Assets that are not packaged automatically
+
+Unreal packages an asset only when something that is packaged refers to it. Two cases need your attention:
+
+| Case | What happens | Fix |
+|---|---|---|
+| Styles switched at run time with `loto.Menu.Theme` (or theme assets you load by path in your own code) | Their pictures are missing in the packaged game: the style shows with plain colours. | Add the folder to *Project Settings > Packaging > Additional Asset Directories to Cook* (the plugin's `Themes` folder, or your own themes folder). |
+| The plugin's demo map | It is not packaged unless you add it to the maps list, and its mannequin is not included even then. | The demo is meant for the editor. Do not ship it. |
+
+## Where saves are in a packaged game
+
+| Build | Folder |
+|---|---|
+| Development build | `YourGame/Saved/SaveGames` beside the executable |
+| Shipping build | The user's local application data folder, under your project's name (`%LOCALAPPDATA%`) |
+
+Settings chosen by the player are in `GameUserSettings.ini` in the same `Saved` folder (under `Config`).
+
+## Before release
+
+| Check | Why |
+|---|---|
+| The console is not available in Shipping builds | `loto.` console commands are tools for development and tests. |
+| *Slot Prefix* | Set one if a demo and the full game could share a save folder. |
+| *Save Game Version* | Start at 1 and raise it with each update that changes saved data: [Save Version Migration](/save-menu/save-versions). |
+| Remove the demo | Optional: [Demo Map](/save-menu/demo-map). |
+| Your own art | The plugin's pictures are placeholders. |

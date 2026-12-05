@@ -1,0 +1,53 @@
+---
+title: "Level Transitions"
+description: "What is kept when the player moves from one level to another."
+---
+
+## The rule
+
+A save holds **one level**: the one open when the game was saved. Loading reopens that level.
+
+| Data | Kept when you open another level | In the next save |
+|---|---|---|
+| **System Data** values | Yes | Yes |
+| SaveGame variables of **Game Instance** subsystems | Yes | Yes |
+| SaveGame variables on the **player** (with Loto Saveable) | No: the new level spawns a new character | Only the values the new character has |
+| State of **actors of the level you left** (doors, pickups) | No | No |
+| SaveGame variables of **World** subsystems | No: they belong to one level | Of the current level only |
+
+So data that must travel with the player belongs in **System Data** or in a Game Instance subsystem. See [Custom Game Data](/save-menu/custom-game-data).
+
+## Tutorial 13: carry health and money to the next level
+
+<Steps>
+  <Step title="Before leaving">
+    Just before your **Open Level** node: `Set System Float` *Key* `Player.Health`, and `Set System Int` *Key* `Player.Money`.
+  </Step>
+  <Step title="On arrival">
+    In the character's *Begin Play*: if `Has System Data` (`Player.Health`), read both values back.
+  </Step>
+  <Step title="Save in the new level">
+    Call `Save Game` (or let the player reach a save point). The save now holds the new level and the carried values.
+  </Step>
+</Steps>
+
+## Remembering a level you left
+
+The state of the actors of a level is not kept once you leave it. If the player can come back and must find the door still open:
+
+1. When the door opens, also `Set System Bool` *Key* `Village.GateOpen` = true.
+2. In the door's *Begin Play*, read `Get System Bool` `Village.GateOpen` and open the door if true.
+
+Use this for the few things that matter across levels. It is your own logic: the plugin does not track every level automatically.
+
+## Names in the load list
+
+*Project Settings > Loto Save & Menu > Level Names* maps a level's file name to the name players see (`Map_Village` → "The village").
+
+## New Game level
+
+*New Game Level* in Project Settings is the level **New Game** opens. Empty: the level the menu is shown in.
+
+## Not supported
+
+World Partition and level streaming are not tested: see [Known Limitations](/save-menu/known-limitations).

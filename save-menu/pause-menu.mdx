@@ -1,0 +1,63 @@
+---
+title: "Pause Menu & Game Over"
+description: "Pause, save, load and the game over screen, with one component on the player."
+---
+
+<Frame caption="The pause menu (Default style).">
+  <img src="/images/save-menu/pause-menu.jpg" alt="Pause menu" />
+</Frame>
+
+## Set it up
+
+<Steps>
+  <Step title="Add the component">
+    Open your player character Blueprint and **Add > Loto Pause Menu**.
+  </Step>
+  <Step title="Press Play">
+    **Esc**, **P** or gamepad **Start** opens the pause menu.
+  </Step>
+</Steps>
+
+<Frame caption="The Loto Pause Menu component on the third-person template character.">
+  <img src="/images/save-menu/mygame-pause-component.jpg" alt="Pause Menu component in the Components list" />
+</Frame>
+
+The component brings its own input: your project's input assets are not changed. In the editor Esc stops the play session, which is why P pauses too.
+
+## Buttons
+
+| Button | Shown | Does |
+|---|---|---|
+| Resume | Always | Closes the menu |
+| Save game | *Save From Pause Menu* on | Opens the save page |
+| Load | When a save exists | Opens the load page |
+| Load last save | *Load Last Save In Pause Menu* on | Loads the newest save in one press |
+| Settings | Always | Opens the settings page |
+| Main menu | Always | Reopens the level with the main menu |
+| Quit | Always | Closes the game |
+
+For games that save only at save points, untick *Save From Pause Menu* in Project Settings.
+
+## Game over
+
+<Frame caption="The game over page.">
+  <img src="/images/save-menu/game-over.jpg" alt="Game over page" />
+</Frame>
+
+1. In your character Blueprint, find the event where the player dies.
+2. Drag the **Loto Pause Menu** component into the graph and call **Show Game Over**.
+
+The page offers *Load last save* (when a save exists), *Start over* and *Main menu*. The world keeps running behind it: stop your character's input or play your death animation yourself.
+
+## Nodes and options
+
+| On the component | What it does |
+|---|---|
+| `Toggle Pause` | Opens or closes the pause menu (for your own key or button). |
+| `Show Game Over` | Shows the game over page. |
+| `Is Menu Open` | True while its menu is on screen. |
+| *Pause Keys* | The keys that pause. Default: Escape, P, gamepad Start. |
+
+## The picture of the save
+
+The pause menu takes the picture for the next save just before it opens, so a save made from the menu shows the game, not the menu.

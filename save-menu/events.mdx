@@ -1,0 +1,21 @@
+---
+title: "Events"
+description: "Generated from the code: every event dispatcher you can bind."
+---
+
+| Class | Event | What it reports |
+|---|---|---|
+| `ALotoMainMenuDirector` | `OnNewGameStarted` | The game starts: hide your HUD until now, start the first quest, and so on. |
+| `ULotoMenuWidget` | `OnNewGame` | New Game pressed on the main page: whoever opened the menu starts play (camera, input, first quest). |
+| `ULotoMenuWidget` | `OnResume` | Resume pressed on the pause page. |
+| `ULotoSaveAsyncAction` | `OnCompleted` |  |
+| `ULotoSaveAsyncAction` | `OnFailed` |  |
+| `ALotoSavePoint` | `OnRested` | After a rest and its save: restore health, show a message, play a sound, advance time... |
+| `ULotoSaveSubsystem` | `OnGameSaved` | The game has been saved (its state is taken; the file is written in the background, see On Save Written). |
+| `ULotoSaveSubsystem` | `OnSaveWritten` | The save's file reached the disk and the slot is in the load list. |
+| `ULotoSaveSubsystem` | `OnSaveFailed` | A save could not be written (disk full, no access). The previous save of the slot is still there. |
+| `ULotoSaveSubsystem` | `OnGameLoaded` |  |
+| `ULotoSaveSubsystem` | `OnNewGameStarted` | Every system has just been reset for a new game. |
+| `ULotoSaveSubsystem` | `OnRested` | Someone rested at a save point (any of them): restore health, pass the night... |
+| `ULotoSaveSubsystem` | `OnMigrate` | A save written by an older version of your game (Save Game Version in Project Settings) is being loaded: fix its data before it is applied. Subsystems can instead declare UFUNCTION() void OnMigrateSave(int32 FromVersion). |
+| `ULotoSaveableComponent` | `OnRestored` | After a load wrote the saved values back. |

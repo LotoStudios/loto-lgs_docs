@@ -1,0 +1,81 @@
+---
+title: "Custom Widget Blueprints"
+description: "Edit the menu layout in the UMG Designer, add a button and change what a button does."
+---
+
+The menu is three Widget Blueprints in the plugin's `UI` folder.
+
+| Widget Blueprint | What you change there | Events already wired in its graph |
+|---|---|---|
+| `WBP_LotoMenu` | The layout of the pages: title, panel, list, preview, bar | **Build Page Buttons**, **Run Menu Action**, On Page Shown, On Menu Action, On Menu Closed |
+| `WBP_LotoMenuButton` | Every button of every page | **Fill Entry**, **Paint Entry**, On Focus Changed |
+| `WBP_LotoMenuSaveRow` | One save in the load and save lists | **Fill Entry**, **Paint Entry**, On Focus Changed |
+
+## Tutorial 10a: edit the layout
+
+<Steps>
+  <Step title="Copy the menu">
+    Copy `WBP_LotoMenu` from the plugin's `UI` folder into your Content (turn on *Show Plugin Content* to see it).
+  </Step>
+  <Step title="Tell the project to use it">
+    *Project Settings > Game > Loto Save & Menu > Menu Widget Class*: pick your copy.
+  </Step>
+  <Step title="Edit it in the Designer">
+    Move, resize or add widgets: a logo, a picture, an animation. *Class Defaults > Designer Page* picks the page the Designer shows, with sample saves.
+  </Step>
+</Steps>
+
+<Frame caption="WBP_LotoMenu in the UMG Designer.">
+  <img src="/images/save-menu/designer-menu.jpg" alt="The menu Widget Blueprint in the Designer" />
+</Frame>
+
+### Names the menu looks for
+
+The menu finds its widgets **by name**. Keep the names of the ones you keep; one you delete is simply not shown.
+
+| In `WBP_LotoMenu` | In the button and the save row |
+|---|---|
+| `Title`, `Subtitle`, `Panel`, `Shade`, `Background`, `List`, `Bar`, `Preview`, `PreviewImage`, `PreviewName`, `PreviewDetails`, `Hint` | `EntryButton`, `EntryLabel`, `EntryDetail`, `EntryPicture` |
+
+`List` and `Bar` are filled with the page's buttons.
+
+*Style Layout* (on) puts the Style's colours and fonts on those widgets each time the menu opens, so themes keep working. Untick it and the layout stays exactly as you drew it.
+
+## Tutorial 10b: add a button
+
+<Frame caption="The graph of WBP_LotoMenu: Build Page Buttons and Run Menu Action, wired and commented.">
+  <img src="/images/save-menu/graph-menu.jpg" alt="The menu Widget Blueprint graph" />
+</Frame>
+
+<Steps>
+  <Step title="Add it to the page">
+    In your copy's graph find **Build Page Buttons**. Wire *Parent* to the **Add Page Button** node beside it: *Label* `Credits`, *Action* `credits`.
+  </Step>
+  <Step title="Say what it does">
+    In **Run Menu Action** the switch has a `credits` exit: wire it to what the button opens (your credits widget).
+  </Step>
+  <Step title="Test">
+    Press Play: the button is at the end of the page and works with mouse, keyboard and gamepad.
+  </Step>
+</Steps>
+
+| You want | How |
+|---|---|
+| Remove a standard button | **Remove Page Button** after *Parent* (`quit`, `settings`...). |
+| Change what a standard button does | Add its action to the switch (select it, *Details > Pin Names*) and wire that exit instead of *Parent*. |
+| React without changing anything | **On Menu Action** fires before the menu acts. |
+
+The actions: `new`, `continue`, `load`, `restart`, `resume`, `mainmenu`, `quit`, `loadpage`, `savepage`, `savenew`, `overwrite`, `delete`, `settings`, `back`, `apply`.
+
+## Another look for buttons or save rows
+
+Copy `WBP_LotoMenuButton` or `WBP_LotoMenuSaveRow`, set the copy in your menu's *Button Class* / *Save Row Class*, then:
+
+- Left as it is, the entry follows the menu's style and every theme.
+- Untick *Use Menu Style* in its Class Defaults and wire your own look to the *False* exit of **Paint Entry** (*Now Focused* and *Now Chosen* say what to draw).
+
+## What stays in the plugin's code
+
+Saving, loading, gamepad navigation and the settings themselves. A Blueprint decides what is shown and what a press does, not how a save is written. The Load / Save / Delete / Back bar of the load and save pages is not built by *Build Page Buttons*.
+
+In C++ you can subclass `ULotoMenuWidget` and `ULotoMenuEntryWidget`.

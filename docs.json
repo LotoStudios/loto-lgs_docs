@@ -14,11 +14,67 @@
       {
         "tab": "Save & Menu",
         "groups": [
-          { "group": "Get started", "pages": ["save-menu/overview", "save-menu/quick-start"] },
-          { "group": "Guides", "pages": ["save-menu/manual", "save-menu/faq"] },
-          { "group": "Reference", "pages": ["save-menu/reference", "save-menu/changelog"] }
+          {
+            "group": "Getting Started",
+            "pages": ["save-menu/overview", "save-menu/installation", "save-menu/quick-start", "save-menu/demo-map"]
+          },
+          {
+            "group": "Save System",
+            "pages": [
+              "save-menu/save-slots",
+              "save-menu/saving-actors",
+              "save-menu/custom-game-data",
+              "save-menu/runtime-actors",
+              "save-menu/async-save-load",
+              "save-menu/autosave-checkpoints",
+              "save-menu/backup-recovery",
+              "save-menu/save-versions",
+              "save-menu/level-transitions",
+              "save-menu/save-without-menus"
+            ]
+          },
+          {
+            "group": "Menu System",
+            "pages": [
+              "save-menu/main-menu",
+              "save-menu/pause-menu",
+              "save-menu/save-load-menus",
+              "save-menu/menu-styler",
+              "save-menu/menu-styles",
+              "save-menu/create-theme",
+              "save-menu/custom-widgets",
+              "save-menu/input-gamepad",
+              "save-menu/game-settings"
+            ]
+          },
+          {
+            "group": "Developer Reference",
+            "pages": [
+              "save-menu/blueprint-api",
+              "save-menu/cpp-api",
+              "save-menu/events",
+              "save-menu/project-settings",
+              "save-menu/console-commands",
+              "save-menu/integration",
+              "save-menu/packaged-builds"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "save-menu/troubleshooting",
+              "save-menu/faq",
+              "save-menu/known-limitations",
+              "save-menu/changelog",
+              "support"
+            ]
+          }
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    { "source": "/save-menu/manual", "destination": "/save-menu/overview" },
+    { "source": "/save-menu/reference", "destination": "/save-menu/blueprint-api" }
+  ]
 }

@@ -1,0 +1,67 @@
+---
+title: "Save Points, Autosave & Checkpoints"
+description: "Rest at a save point, save at a checkpoint trigger, save on a timer."
+---
+
+## Save points
+
+A **Loto Save Point** is an actor the player walks up to and uses (E / gamepad X by default).
+
+<Steps>
+  <Step title="Place it">
+    Drag **Loto Save Point** into the level (Place Actors, search "Loto"), or start from `BP_LotoSave_DemoBed` copied into your Content.
+  </Step>
+  <Step title="Set it up">
+    Give it a mesh, a *Place Name* (shown in the load list) and, if you like, a *Prompt* and a *Use Radius*.
+  </Step>
+  <Step title="Add your own effect">
+    In a Blueprint made from Loto Save Point, the **Rested** event is in the graph. From outside, bind **On Rested**.
+  </Step>
+</Steps>
+
+<Frame caption="A save point placed in a third-person template level.">
+  <img src="/images/save-menu/mygame-save-point.jpg" alt="Save point placed in a level" />
+</Frame>
+
+<Frame caption="In play: the prompt of the save point in reach.">
+  <img src="/images/save-menu/mygame-rest-prompt.jpg" alt="Rest prompt in play" />
+</Frame>
+
+<Note>
+  A save point **saves the game and fires On Rested**. It does not heal by itself: restoring health or stamina, a fade, a sound or passing the night are nodes you wire to **Rested** / **On Rested**.
+</Note>
+
+### Healing at a save point
+
+1. Open your save point Blueprint (a child of Loto Save Point).
+2. From the **Rested** event take *Who* (the actor that rested) and **Cast To** your character class.
+3. Set its `Health` to `Max Health`.
+
+The game is saved before **Rested** fires, so call `Save Current Slot` at the end of your nodes if the restored health must be in that save.
+
+| Save point setting | Where |
+|---|---|
+| *Slot Name* | On the actor. Empty: the project's *Autosave Slot*. |
+| *Use Keys*, *Use Priority*, *Built In Use* | Project Settings. See [Input & Gamepad](/save-menu/input-gamepad). |
+| *Show Saved Notice* | Project Settings: the "Game saved" message. |
+
+## Tutorial 5: a checkpoint trigger
+
+There is no checkpoint actor: a checkpoint is a trigger that calls the save node.
+
+1. Place a **Trigger Box** where the checkpoint is (or make a small Blueprint with a Box Collision).
+2. On **On Actor Begin Overlap**, check the other actor is the player.
+3. Call **Get Loto Save Subsystem > Save Game** with *Slot Name* `Autosave` and a *Display Name* such as "Bridge".
+4. Add a **Do Once** so it saves one time.
+
+## Autosave on a timer
+
+The plugin has no timed autosave of its own. To add one:
+
+1. In your Game Mode *Begin Play*, **Set Timer by Event**, *Time* `300`, *Looping* on.
+2. In the event call **Save Game Async**, *Slot Name* `Autosave`.
+3. Skip the save while a menu is open or the player is dead (your own check).
+
+## After a game over
+
+The game over page offers *Load last save*, which loads the newest save, whichever way it was made.

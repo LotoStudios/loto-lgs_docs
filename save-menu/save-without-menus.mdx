@@ -1,0 +1,45 @@
+---
+title: "Save Engine Without the Menus"
+description: "Use the save system with your own UI, or with no UI at all."
+---
+
+The save engine never depends on the menus. To use it alone, simply do not place a **Loto Main Menu Director** and do not add the **Loto Pause Menu** component: no Loto menu will ever appear.
+
+## Tutorial 6: your own save and load screen
+
+<Steps>
+  <Step title="List the saves">
+    In your widget: **Get Loto Save Subsystem > Get Save Slots**. Each entry has *Slot Name*, *Display Name*, *Saved At*, *Play Time Seconds*, *Level Name*.
+  </Step>
+  <Step title="Show a picture">
+    `Load Thumbnail` (Slot Name) returns the picture of a save as a texture, or nothing when there is none.
+  </Step>
+  <Step title="Save">
+    `Save Game` or `Save Game Async` with the slot name you choose. Call `Capture Thumbnail` just **before** opening your own menu so the picture shows the game, not the menu.
+  </Step>
+  <Step title="Load, continue, new game">
+    `Load Game` (a slot), `Continue Latest`, `Start New Game`.
+  </Step>
+  <Step title="Delete">
+    `Delete Save`. Ask the player to confirm in your own widget.
+  </Step>
+</Steps>
+
+## A start screen of your own
+
+After **New Game** or **Load** the level is reopened. To know whether your start screen should show again, call `Consume Menu Skip` in its *Begin Play*: it returns true once, right after a New Game or a Load.
+
+## Save points without the built-in key
+
+Untick *Built In Use* in Project Settings and call **Use** on the save point from your own interaction system. See [Input & Gamepad](/save-menu/input-gamepad).
+
+## Messages
+
+*Show Saved Notice* in Project Settings turns off the "Game saved" message of save points, so you can show your own from **On Rested** or **On Game Saved**.
+
+## What still comes from the plugin
+
+| Still used | Why |
+|---|---|
+| Project Settings > Loto Save & Menu (group *Saving*) | Slot prefix, backup, background write, thumbnails, version. |
+| The settings page | Only inside the Loto menus. With your own UI, build your own settings screen. |

@@ -1,0 +1,56 @@
+---
+title: "Save Version Migration"
+description: "Keep old saves working after an update of your game changes what it saves."
+---
+
+## The version number
+
+*Project Settings > Game > Loto Save & Menu > Save Game Version* (default `1`) is written into every save. **Raise it** when an update changes what your game saves.
+
+| Node | Gives |
+|---|---|
+| `Get Game Save Version` | The version new saves are written with. |
+| `Get Save Version Of Slot` | The version a slot was written with (`-1` if it cannot be read). |
+| `Is Save From Older Version` | True when loading the slot will run a migration. |
+
+## What happens when an older save is loaded
+
+1. The save subsystem fires **On Migrate** (the save and its old version), before anything is applied.
+2. Actors and subsystems get their saved variables back.
+3. Each subsystem that has a function `OnMigrateSave(int32 FromVersion)` is called.
+4. `OnGameLoaded` and **On Game Loaded** follow as usual.
+
+## Common cases
+
+| Change in your game | What to do |
+|---|---|
+| A new SaveGame variable | Nothing: it keeps its default value when the save does not have it. |
+| A removed SaveGame variable | Nothing: its saved value is ignored. |
+| A renamed SaveGame variable | Add *old name → new name* to *Renamed Save Variables* in Project Settings. |
+| A value that changed meaning (gold became copper) | Raise *Save Game Version* and convert the value in a migration. |
+| A placed actor was renamed | Set its old name as *Save Id* on its Loto Saveable component. |
+
+## Blueprint example
+
+Money was stored in gold in version 1 and is stored in copper from version 2.
+
+1. Set *Save Game Version* to `2`.
+2. In your Game Instance (it outlives the level), bind **On Game Loaded** of the Loto Save Subsystem at *Init*.
+3. Keep your own marker: read `Get System Int` *Key* `DataVersion` (Default `1`).
+4. If it is below `2`: multiply `Money` by 100, then `Set System Int` `DataVersion` = `2`.
+
+Writing your own `DataVersion` key makes the conversion run once and keeps the logic in Blueprint.
+
+## C++ example
+
+```cpp
+UFUNCTION()
+void OnMigrateSave(int32 FromVersion)
+{
+    if (FromVersion < 2) Money *= 100; // gold to copper
+}
+```
+
+## Test it
+
+Keep a few save files from each released version of your game and load them before every update.

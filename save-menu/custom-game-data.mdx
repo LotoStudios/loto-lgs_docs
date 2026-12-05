@@ -1,0 +1,80 @@
+---
+title: "Custom Game Data"
+description: "Save inventory, quests, money and story flags that do not belong to one actor."
+---
+
+Two ways, from the simplest.
+
+## 1. System Data nodes (Blueprint only)
+
+The **Loto Save Subsystem** keeps a table of values that goes into every save. No SaveGame class to write.
+
+| Node | Stores |
+|---|---|
+| `Set System Int` / `Get System Int` | A whole number (money, quest stage) |
+| `Set System Float` / `Get System Float` | A number with decimals |
+| `Set System Bool` / `Get System Bool` | A switch (a story flag) |
+| `Set System Vector` / `Get System Vector` | A place |
+| `Set System Data` / `Get System Data` | Text (also JSON you build yourself) |
+| `Has System Data`, `Remove System Data`, `Get System Data Keys` | Manage keys |
+
+The *Get* nodes return the *Default* you pass when the key is not there. A new game clears the table.
+
+### Tutorial 3a: quest stage and money
+
+<Steps>
+  <Step title="Write when the value changes">
+    When the player earns money: **Get Loto Save Subsystem > Set System Int**, *Key* `Money`, *Value* the new total. When a quest advances: **Set System Int**, *Key* `Quest.Main`, *Value* the stage.
+  </Step>
+  <Step title="Read when you need it">
+    **Get System Int** with the same key (Default `0`) wherever you show or test the value.
+  </Step>
+  <Step title="Refresh after a load">
+    Bind **On Game Loaded** of the Loto Save Subsystem (in your HUD or Game Mode *Begin Play*) and read the values again.
+  </Step>
+</Steps>
+
+Use one naming rule for keys, for example `Area.Thing` (`Village.GateOpen`, `Quest.Main`).
+
+### Tutorial 3b: an inventory
+
+An inventory is a list. Two options:
+
+| Option | How |
+|---|---|
+| Keep it on the player | An Array (of Names or of your own struct) marked **SaveGame** on the player character, with **Loto Saveable**. See [Saving Actors](/save-menu/saving-actors). |
+| Keep it in System Data | One key per item with its count: `Set System Int` with *Key* `Item.Potion`, *Value* `3`. `Get System Data Keys` lists what is stored. |
+
+## 2. Subsystems (C++)
+
+Every variable marked `SaveGame` on a Game Instance or World subsystem is saved and restored automatically. Three optional functions, found by name, let the subsystem take part:
+
+| Function | Called |
+|---|---|
+| `OnNewGame()` | A new game starts: reset to a clean state. |
+| `OnBeforeSave()` | Just before its variables are written. |
+| `OnGameLoaded()` | After a load put its variables back. |
+
+```cpp
+UCLASS()
+class UMyQuestSubsystem : public UGameInstanceSubsystem
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(SaveGame) int32 Money = 0;
+    UPROPERTY(SaveGame) TMap<FName, int32> QuestStages;
+
+    UFUNCTION() void OnNewGame() { Money = 100; QuestStages.Reset(); }
+    UFUNCTION() void OnGameLoaded() { /* refresh what depends on the values */ }
+};
+```
+
+C++ code can also add to the save through the subsystem's `OnCollect` and `OnApply` delegates.
+
+## Which one to use
+
+| You have | Use |
+|---|---|
+| A Blueprint-only project | System Data nodes, or SaveGame variables on the player |
+| A C++ system (quests, inventory, dialogue) | A subsystem with SaveGame variables |
+| Data that must survive a level change | Either: both live in the Game Instance. See [Level Transitions](/save-menu/level-transitions). |

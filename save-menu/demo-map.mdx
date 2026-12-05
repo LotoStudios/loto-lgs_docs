@@ -1,0 +1,47 @@
+---
+title: "Demo Map"
+description: "A room with six stations that shows every feature working."
+---
+
+Choose **Tools > Loto Save & Menu: Open Demo Map**, or open `Plugins > Loto Save & Menu Content > Demo > Maps > L_LotoSave_Demo` (turn on *Show Plugin Content*), then press Play.
+
+Keys: WASD / left stick move, mouse / right stick look, Space / A jump, **E / X** use, **Esc / P / Start** pause, **G** game over, **T / LB** next menu style.
+
+| Station | What to do | What it shows |
+|---|---|---|
+| 1. The bed | Walk up and press E | A save point: it saves and shows "Game saved" |
+| 2. Coins | Walk through them, save, load | Placed actors that were destroyed stay gone |
+| 3. Lever and door | Use the lever, save, load | A SaveGame variable on an actor with Loto Saveable |
+| 4. Crates | Press the button, save, load | Actors spawned in play are spawned again |
+| 5. Speed test | Build the wall of 1000 cubes and save | The state capture and the background file write |
+| 6. Menus | Esc, G, T | Pause, save, load, settings, game over and the styles |
+
+<Frame caption="Station 1: the save point prompt.">
+  <img src="/images/save-menu/save-point.jpg" alt="The demo bed with its Rest prompt" />
+</Frame>
+
+<Frame caption="Station 3: the door stays open after loading.">
+  <img src="/images/save-menu/lever-door.jpg" alt="Lever and door station" />
+</Frame>
+
+## Demo objects you can copy
+
+Every object of the demo is one Blueprint in `Demo/Blueprints`, with its event already wired to a *Play Sound 2D* node and a note.
+
+| Blueprint | Event in its graph | Class Defaults |
+|---|---|---|
+| `BP_LotoSave_DemoBed` | **Rested** | Place Name, Prompt, Use Radius |
+| `BP_LotoSave_DemoCoin` | **Collected** | Color, Value, Spin Speed |
+| `BP_LotoSave_DemoGate` | **Lever Pulled** | Open Height, Door Speed |
+| `BP_LotoSave_DemoCrate` | **Restored** | - |
+| `BP_LotoSave_DemoSpawner` | **Button Pressed** | Crate Class, Wall Count |
+
+<Frame caption="BP_LotoSave_DemoBed: the Rested event, ready for your own nodes.">
+  <img src="/images/save-menu/bp-bed.jpg" alt="The demo bed Blueprint" />
+</Frame>
+
+## Removing the demo
+
+The demo lives in the `LotoSaveDemo` and `LotoSaveDemoBase` modules and in `Content/Demo`. They do nothing outside the demo map. In a zip install you may delete both modules (and their entries in `LotoSave.uplugin`) and the `Content/Demo` folder.
+
+The artwork of the demo and of the themes is placeholder art.

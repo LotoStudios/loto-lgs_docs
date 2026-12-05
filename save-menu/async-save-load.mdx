@@ -1,0 +1,69 @@
+---
+title: "Async Save & Load"
+description: "How a save runs, and the Save Game Async and Load Game Async nodes with error handling."
+---
+
+## How a save runs
+
+A save has two steps.
+
+| Step | Where it runs | What it means for you |
+|---|---|---|
+| 1. State capture | On the game thread, in the frame you save | Its cost grows with the number of saved actors and the amount of data. Measure it in your own game. |
+| 2. File write | On a background thread (*Save In Background*, on by default) | The disk does not hold the game up. Backup, write and read-back happen here. |
+
+Loading is **not** asynchronous: it reopens the saved level, as Unreal's *Open Level* does, then applies the save.
+
+<Frame caption="Demo station 5: a wall of 1000 saved actors, to measure a large save on your machine.">
+  <img src="/images/save-menu/speed-test.jpg" alt="Speed test station of the demo" />
+</Frame>
+
+## Events
+
+| Event (Loto Save Subsystem) | Fires |
+|---|---|
+| **On Game Saved** | When the state has been captured (step 1). |
+| **On Save Written** | When the file is on disk and the slot is in the load list (step 2). |
+| **On Save Failed** | When the file could not be written (disk full, no access). The previous save of the slot is kept. |
+| **On Game Loaded** | After a load has been applied to the reopened level. |
+
+`Is Saving` is true while a write is in progress. Loading, deleting and quitting wait for writes still in progress.
+
+## Tutorial 4: Save Game Async with error handling
+
+<Steps>
+  <Step title="Place the node">
+    In a Blueprint graph right-click and add **Save Game Async**. Set *Slot Name* (for example `Slot1`).
+  </Step>
+  <Step title="Show a saving icon">
+    From the node's first exec pin (it continues at once) show your "Saving..." widget.
+  </Step>
+  <Step title="On Completed">
+    Hide the icon and show "Game saved". The file is on disk.
+  </Step>
+  <Step title="On Failed">
+    Hide the icon and tell the player the save failed (for example "Could not save: check free disk space"). The previous save of that slot is still there.
+  </Step>
+</Steps>
+
+## Load Game Async
+
+`Load Game Async` has the same two exits, with one rule to remember:
+
+| Exit | When it runs |
+|---|---|
+| *On Failed* | At once, when the slot cannot be read (missing, damaged with no usable backup, written by a newer plugin version). Show an error. |
+| *On Completed* | After the level reopened and the save was applied, **only in a graph that outlives the level**: the Game Instance or a subsystem. |
+
+An actor or a widget is destroyed when the level reopens, so its *On Completed* never runs. From an actor, bind **On Game Loaded** of the Loto Save Subsystem in *Begin Play* instead.
+
+### Check before loading
+
+```text
+Does Save Exist (Slot1) ── true ──> Load Game Async (Slot1)
+                        └─ false ─> show "No save in this slot"
+```
+
+## Writing in the same frame
+
+Untick *Save In Background* in Project Settings to write the file in the same frame as the capture (simpler to reason about, but the disk then holds the game up).

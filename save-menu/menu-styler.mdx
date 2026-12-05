@@ -1,0 +1,58 @@
+---
+title: "Menu Styler"
+description: "Change colours, fonts, sizes and texts of every menu with a live preview."
+---
+
+The **Loto Menu Styler** is an editor panel (an Editor Utility Widget). It edits the same values as Project Settings, with a preview beside them.
+
+<Frame caption="The Loto Menu Styler: values on the left, live preview on the right.">
+  <img src="/images/save-menu/styler-open.jpg" alt="Loto Menu Styler" />
+</Frame>
+
+## Tutorial 8: customise a style
+
+<Steps>
+  <Step title="Open it">
+    **Tools > Loto Menu Styler** (or run `EUW_LotoMenuStyler` from the plugin's *UI* folder).
+  </Step>
+  <Step title="Start from a ready style">
+    Press one of the style buttons at the top. The preview changes at once.
+  </Step>
+  <Step title="Pick the page to look at">
+    Main, Pause, Load, Save, Settings, Game over.
+  </Step>
+  <Step title="Change values">
+    Colours, font, panel position and width, corner radius, button height and spacing, text sizes, sounds, and every word of the menus.
+  </Step>
+  <Step title="Save">
+    *Save To Project* writes the look to Project Settings (your `Config/DefaultGame.ini`). *Save As Theme Asset* stores it in a theme asset instead.
+  </Step>
+</Steps>
+
+<Frame caption="A ready style chosen in the Styler.">
+  <img src="/images/save-menu/styler-scifi.jpg" alt="Styler with a sci-fi style" />
+</Frame>
+
+<Frame caption="The accent colour changed: every page follows.">
+  <img src="/images/save-menu/styler-recolor.jpg" alt="Styler with a changed accent colour" />
+</Frame>
+
+## Where a look can live
+
+| Place | Use it when |
+|---|---|
+| Project Settings > Loto Save & Menu > *Style* | One look for the whole game. |
+| A **Loto Menu Theme** asset, picked in *Theme* | You want to keep several looks, or share one between projects. *Theme* wins over *Style*. |
+| A menu Widget Blueprint with *Use Project Style* off | One menu must look different from the others. |
+
+## Try a style in play
+
+In Play open the console and type `loto.Menu.Theme next` (or a style name). It lasts until the game closes and does not touch your settings. The style shows the next time a menu opens.
+
+## What the Styler does not do
+
+| | Where instead |
+|---|---|
+| Move or add widgets (a logo, an animation) | The UMG Designer: [Custom Widget Blueprints](/save-menu/custom-widgets) |
+| Add a button or change what one does | The menu's Blueprint graph: [Custom Widget Blueprints](/save-menu/custom-widgets) |
+| Replace pictures | The picture slots of the style: [Create a Theme](/save-menu/create-theme) |

@@ -1,0 +1,67 @@
+---
+title: "Main Menu"
+description: "A main menu over a live shot of your level, with one actor."
+---
+
+<Frame caption="The main menu in a third-person template project: title, New game, Settings, Quit. Continue and Load appear once a save exists.">
+  <img src="/images/save-menu/mygame-main-menu.jpg" alt="Main menu in a template project" />
+</Frame>
+
+## Set it up
+
+<Steps>
+  <Step title="Place the director">
+    Open the level the game starts in and drag a **Loto Main Menu Director** into it (Place Actors, search "Loto").
+  </Step>
+  <Step title="Aim it">
+    Move and rotate it like a camera: the menu shows over a slow shot from this actor.
+  </Step>
+  <Step title="Press Play">
+    The menu shows. **New Game** flies the camera back to the player.
+  </Step>
+</Steps>
+
+<Frame caption="The director placed in the level; its camera preview is bottom right.">
+  <img src="/images/save-menu/mygame-director.jpg" alt="Main Menu Director placed in a level" />
+</Frame>
+
+## Buttons
+
+| Button | Shown | Does |
+|---|---|---|
+| Continue | When a save exists | Loads the newest save |
+| New game | Always | Starts a new game |
+| Load | When a save exists | Opens the load page |
+| Settings | Always | Opens the settings page |
+| Quit | Always | Closes the game |
+
+To add or remove buttons see [Custom Widget Blueprints](/save-menu/custom-widgets).
+
+## Options on the director
+
+| Option | Default | What it does |
+|---|---|---|
+| *Show On Start* | on | Shows the menu when the level starts. |
+| *Orbit Speed* | 2 | Degrees per second the shot turns. 0 = still. |
+| *Hide Other Widgets* | on | Hides your HUD while the menu is open; it comes back on New Game. |
+| *Blend To Player* | 1.5 | Seconds the camera takes to fly to the player. |
+
+## Events
+
+| Event | Use it for |
+|---|---|
+| **On New Game Started** (director) | Start your first quest, show your HUD, play an intro. |
+| **On New Game Started** (Loto Save Subsystem) | The same moment, from any Blueprint. |
+
+## Title, texts and level
+
+| Setting (Project Settings > Game > Loto Save & Menu) | What it does |
+|---|---|
+| *Texts* | The game title and every word of every menu. |
+| *New Game Level* | The level New Game opens. Empty: the current level. |
+
+## Good to know
+
+- The director stays out of the way when the level was opened by New Game, Load or Start over, so the menu does not show twice.
+- A separate menu level works too: place the director in a small level and set *New Game Level* to your first game level.
+- `-LotoSkipTitle` on the command line skips the main menu (useful for tests).

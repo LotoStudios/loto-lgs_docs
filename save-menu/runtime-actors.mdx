@@ -1,0 +1,52 @@
+---
+title: "Runtime Spawned and Destroyed Actors"
+description: "Actors that disappear stay gone; actors that appear in play come back."
+---
+
+## Destroyed actors stay gone
+
+An actor **placed in the level** with a **Loto Saveable** component that is destroyed during play (a coin picked up, an enemy killed) is destroyed again after loading.
+
+| Option | Default |
+|---|---|
+| *Remember Destroyed* | on |
+
+Nothing to wire: call **Destroy Actor** as usual.
+
+## Spawned actors come back
+
+An actor **spawned during play** whose class has a **Loto Saveable** component (a dropped item, a summoned ally) gets an id of its own. On load it is spawned again where it was, with its SaveGame variables, and its **On Restored** event fires.
+
+| Option | Default |
+|---|---|
+| *Respawn* | on |
+
+<Frame caption="Demo station 4: crates spawned in play are spawned again after loading.">
+  <img src="/images/save-menu/crates.jpg" alt="Crates station of the demo" />
+</Frame>
+
+## Step by step: a dropped item
+
+1. Make the item Blueprint and add **Loto Saveable**.
+2. Mark what it must remember as **SaveGame** (for example `ItemId`, `Count`).
+3. Spawn it with **Spawn Actor From Class** when an enemy dies.
+4. In the component's **On Restored**, set the mesh or colour from the saved variables.
+5. When the player takes it, **Destroy Actor**: it is simply not in the next save.
+
+## When the game spawns the actor by itself
+
+Some actors are spawned by your own logic every time the level starts: the player character, a companion, enemies from a spawner. Loading would then create a second copy. Choose one:
+
+| Choice | When |
+|---|---|
+| Set a fixed *Save Id* on the component (`Player`, `Companion`) | You want its variables saved and restored into the copy your game spawns. |
+| Untick *Respawn* | You do not need it restored at all. |
+
+## What to know
+
+| | |
+|---|---|
+| Transform | Spawned actors are restored at their saved transform. Physics state (velocity) is not saved. |
+| Removed classes | A saved actor whose class no longer exists is skipped with a warning in the log. |
+| Excluding an actor | Untick *Save Enabled* (also at run time) to leave an actor out of the next saves. |
+| Unloaded actors | Only actors loaded at the moment of saving are captured. See [Known Limitations](/save-menu/known-limitations). |

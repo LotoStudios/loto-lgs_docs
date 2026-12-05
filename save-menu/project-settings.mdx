@@ -1,0 +1,32 @@
+---
+title: "Project Settings"
+description: "Generated from the code: every field of the plugin's Project Settings page."
+---
+
+Edit > Project Settings > Game > the page named below. Values are stored in your project's `Config/DefaultGame.ini`.
+
+### Loto Save & Menu (`ULotoMenuSettings`)
+
+| Field | Group | Type | Default | What it does |
+|---|---|---|---|---|
+| `Texts` | Menus | `FLotoMenu` | - |  |
+| `Style` | Menus | `FLotoMenu` | - |  |
+| `Theme` | Menus | `TSoftObjectPtr<UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes). |
+| `MenuWidgetClass` | Menus | `TSoftClassPtr<UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
+| `bShowSavedNotice` | Saving | `bool` | `true` | "Game saved" on screen for a moment after resting at a save point. |
+| `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points. |
+| `NewGameLevel` | Saving | `TSoftObjectPtr<UWorld>` | - | Level New Game opens. Empty = the level the menu is shown in. |
+| `bBuiltInUse` | Saving | `bool` | `true` | Save points are used by walking up and pressing a Use key. Untick when another interaction system calls Use. |
+| `UseKeys` | Saving | `TArray<FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
+| `UsePriority` | Saving | `int32` | `0` | When several things in reach answer the same Use key (a save point beside a merchant), the one with the highest priority shows its prompt and takes the key; equal priorities go to the nearest. Anything that answers Get Loto Use Claim takes part (see Loto Save Use Subsystem), so one press never start |
+| `BackKeys` | Keys | `TArray<FKey>` | `{ EKeys::Escape, EKeys::Gamepad_FaceButton_Right, EKeys::Gam` | Back from Load and Settings, and resume from the pause menu. Choosing is Enter / Space / gamepad A, as everywhere in Unreal. |
+| `SlotPrefix` | Saving | `FString` | - | Only saves whose slot name starts with this show in the lists, and saves made from the menu get it. Two games or demos sharing a save folder keep their saves apart this way. Empty: every save. |
+| `LevelNames` | Saving | `TMap<FString, FText>` | - | Names the load list shows for levels (key: the level's short name, e.g. "Map_Village"). Unlisted levels show their file name. |
+| `SaveGameVersion` | Saving | `int32` | `1` | Raise it when an update of your game changes what it saves. Loading an older save then calls OnMigrateSave(FromVersion) on your subsystems and the save subsystem's OnMigrate event, so old saves keep working. |
+| `RenamedSaveVariables` | Saving | `TMap<FName, FName>` | - | A SaveGame variable was renamed: old name -> new name, and saves written before the rename still load into it. |
+| `bKeepBackup` | Saving | `bool` | `true` | Before overwriting a save, the previous one is kept as a backup; a damaged save loads from it instead. |
+| `bSaveInBackground` | Saving | `bool` | `true` | Files are written on a background thread (the state itself is captured on the game thread when you save). On Save Written fires once the file is on disk. |
+| `bSaveThumbnails` | Saving | `bool` | `true` | Each save keeps a small picture of the game, shown in the load and save lists. |
+| `ThumbnailWidth` | Saving | `int32` | `640` | Width in pixels of the picture kept with each save (its height follows the screen's shape). |
+| `bSaveFromPauseMenu` | Saving | `bool` | `true` | The pause menu offers Save (new save, overwrite, delete) and Load. Untick to save only at save points. |
+| `bLoadLastSaveInPauseMenu` | Menus | `bool` | `false` | The pause menu also has "Load last save", one press back to the newest save. Off: Load alone, with its list. |

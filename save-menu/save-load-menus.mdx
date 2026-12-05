@@ -1,0 +1,54 @@
+---
+title: "Save & Load Menus"
+description: "The save and load pages: slots, pictures, overwrite and delete."
+---
+
+<Frame caption="The save page.">
+  <img src="/images/save-menu/save-page.jpg" alt="Save page" />
+</Frame>
+
+<Frame caption="The load page.">
+  <img src="/images/save-menu/load-page.jpg" alt="Load page" />
+</Frame>
+
+Both pages list the saves on the left, newest first, and show the selected one on the right: picture, name, date and play time. The lists scroll, however many saves there are.
+
+## What the player can do
+
+| Action | Mouse | Keyboard | Gamepad |
+|---|---|---|---|
+| Choose a save | Click | Up / Down | D-pad / stick |
+| Load or save | Click the button | Enter | A |
+| New save (save page) | *New save* | Enter on it | A on it |
+| Overwrite | Press **twice** | Enter twice | A twice |
+| Delete | *Delete*, press **twice** | Delete key, twice | X, twice |
+| Back | *Back* | Esc | B |
+
+Overwriting and deleting ask for a second press instead of opening a dialog.
+
+## Where the pages open from
+
+| Page | Opens from |
+|---|---|
+| Load | Main menu, pause menu |
+| Save | Pause menu (*Save From Pause Menu* on) |
+
+## Settings
+
+| Project Settings > Game > Loto Save & Menu | What it does |
+|---|---|
+| *Save From Pause Menu* | The pause menu offers Save. Off: saving only at save points or from your own nodes. |
+| *Load Last Save In Pause Menu* | Adds a one-press "Load last save" to the pause menu. |
+| *Save Thumbnails*, *Thumbnail Width* | The picture of each save and its width in pixels (640 by default). |
+| *Level Names* | The name shown for each level. |
+| *Slot Prefix* | Which saves are listed. |
+
+## Changing how a save looks in the list
+
+One save in the list is the Widget Blueprint `WBP_LotoMenuSaveRow`. Copy it into your Content and edit it: see [Custom Widget Blueprints](/save-menu/custom-widgets).
+
+<Frame caption="The graph of WBP_LotoMenuSaveRow: Fill Entry and Paint Entry, already wired.">
+  <img src="/images/save-menu/graph-save-row.jpg" alt="Save row Widget Blueprint graph" />
+</Frame>
+
+The Load / Save / Delete / Back bar of these two pages is built by the plugin and is not changed by *Build Page Buttons*.

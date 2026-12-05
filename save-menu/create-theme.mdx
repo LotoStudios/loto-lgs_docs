@@ -1,0 +1,71 @@
+---
+title: "Create a Theme & Replace Artwork"
+description: "Make a new theme asset and swap backgrounds, logo, fonts, icons and selector for your own."
+---
+
+## Tutorial 9: create a new theme
+
+<Steps>
+  <Step title="Create the asset">
+    In your Content folder: right-click > **Miscellaneous > Data Asset**, pick **Loto Menu Theme**, name it (for example `DA_MyGameMenu`).
+  </Step>
+  <Step title="Start from a preset">
+    Open it and choose a *Preset*: every colour, size, font and picture is filled in. As soon as you change a value, *Preset* goes back to *Custom*.
+  </Step>
+  <Step title="Change what you like">
+    Everything is in the *Style* of the asset. Or do it visually: open the [Menu Styler](/save-menu/menu-styler), adjust, and press *Save As Theme Asset*.
+  </Step>
+  <Step title="Use it">
+    *Project Settings > Game > Loto Save & Menu > Theme*: pick your asset.
+  </Step>
+</Steps>
+
+<Note>
+  Create your theme in **your own Content folder**, not inside the plugin's folder: an update of the plugin replaces the plugin's folder.
+</Note>
+
+## Tutorial 11: replace backgrounds, logo, fonts, icons and selector
+
+Every picture is a slot of the Style. Import your textures as usual, then pick them in the slots.
+
+| Slot (in *Style*) | What it is |
+|---|---|
+| *Screen Image* | The picture behind the menu. *Screen Image In Game* off keeps it on the main menu only, so pause shows the game. |
+| *Logo Image*, *Logo Width* | Replaces the title text on the main menu. |
+| *Panel Image* | The frame of the panel (9-slice: *Image Margin* keeps the border sharp at any size). |
+| *Button Image*, *Focused Button Image* | The plate of a button, and the one it takes when focused. |
+| *Selector Image*, *Selector Size*, *Selector Tint* | The mark beside the focused button. |
+| *Button Icons*, *Icon Size*, *Icon Tint* | One picture per action (`new`, `continue`, `load`, `settings`, `quit`...). |
+| *Font* | The font of every text. Import a `.ttf` / `.otf` as a Font asset and pick it. |
+| Move / select / back / saved sounds | The sounds of the menus. |
+
+<Frame caption="A full screen style: background, logo, icon buttons and selector are all slots.">
+  <img src="/images/save-menu/style-full-screen-fantasy.jpg" alt="Full screen style with picture slots" />
+</Frame>
+
+### Tips for the pictures
+
+| Picture | Advice |
+|---|---|
+| Background | 1920x1080 or larger, 16:9. Keep the area behind the buttons calm. |
+| Logo | Transparent PNG. |
+| Plates, selector, icons | White or light grey pictures are tinted by the Style's colours, so one set works with any palette. |
+| Panel and plates | Set *Image Margin* to the size of the border in the picture. |
+
+The placeholder pictures of the plugin are in `Themes/Textures`: look at them for size and layout.
+
+## Switches of the full screen and console looks
+
+| Switch | Effect |
+|---|---|
+| *Show Panel* | Off: no panel behind the buttons of the main, pause and game over pages. |
+| *Page Tabs* | Tabs on top, changed with LB / RB or Q / E. |
+| *Last Save On Main* | A card with the last save on the main page. |
+| *Settings Details* | A description of the focused option beside the settings. |
+| *Blur Behind*, *Blur Strength* | Blurs what is behind the menu. On by default. |
+
+Each switch works alone, so you can mix them into a look of your own.
+
+## Packaged games
+
+Pictures picked in a theme asset that is set in Project Settings are packaged with your game. See [Packaged Builds](/save-menu/packaged-builds).

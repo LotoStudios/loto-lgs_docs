@@ -1,0 +1,63 @@
+---
+title: "Input & Gamepad"
+description: "The keys of the menus and of save points, how to change them, and how to share the Use key."
+---
+
+The plugin brings its own input. Your project's input assets (Input Actions, Mapping Contexts) are not changed.
+
+## Default keys
+
+| Action | Keyboard / mouse | Gamepad | Where to change it |
+|---|---|---|---|
+| Pause | Esc, P | Start | *Pause Keys* on the Loto Pause Menu component |
+| Move focus | Arrows, mouse | D-pad, left stick | Unreal's standard UI navigation |
+| Choose | Enter, Space, click | A | Unreal's standard |
+| Back / resume | Esc | B, Start | *Back Keys* in Project Settings |
+| Change a setting | Left / Right | Left / Right | Unreal's standard |
+| Delete a save | Delete | X | - |
+| Change tab (console style) | Q / E | LB / RB | - |
+| Use a save point | E | X | *Use Keys* in Project Settings |
+
+The keys line at the bottom of each menu and the save point prompt name the buttons of the device in use, and switch as soon as the player touches the other one.
+
+## Tutorial 12: change the keys
+
+| You want | Do |
+|---|---|
+| Pause with another key | Select the **Loto Pause Menu** component on your character and edit *Pause Keys*. |
+| Pause from your own Input Action | Empty *Pause Keys* and call **Toggle Pause** on the component from your action. |
+| Rest with another key | *Project Settings > Game > Loto Save & Menu > Use Keys*. |
+| Another Back key | *Back Keys* in the same page. |
+
+## Share the Use key with your interaction system
+
+If your game also uses E for doors, pickups or dialogue, choose one of these, from the simplest.
+
+### 1. Nothing
+
+If your interactive objects are never within reach of a save point, there is nothing to do.
+
+### 2. Let your system call the save point
+
+1. Untick *Built In Use* in Project Settings: save points show no prompt and ignore the key.
+2. Treat the save point like your other interactive actors (it has an *Interaction Sphere* for overlap-based systems).
+3. When the player interacts with it, call **Use** on the save point, passing the player. **Get Use Prompt** gives the text to show.
+
+### 3. Priorities
+
+*Use Priority* in Project Settings is a number. Give any object of yours a function named **Get Loto Use Claim** with the outputs `bHasTarget` (Boolean), `Priority` (Integer), `Distance` (Float), `bExclusive` (Boolean), then call **Add Use Claimant** on the **Loto Save Use Subsystem**. While your object reports a target with a higher priority (or a nearer one at the same priority, or `bExclusive`), the save point shows no prompt and ignores the key.
+
+### 4. Switch it off for a while
+
+**Set Enabled** (false) on the Loto Save Use Subsystem during a cutscene or a dialogue. **Get Use Target** tells you which save point would answer right now.
+
+## Mouse sensitivity and invert Y
+
+The settings page stores them per player; your game applies them to its own look input. See [Game Settings](/save-menu/game-settings).
+
+## Not included
+
+| | |
+|---|---|
+| Key rebinding screen for players | Not included. |
+| Touch controls | Not tested. |

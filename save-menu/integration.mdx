@@ -1,0 +1,79 @@
+---
+title: "Integration with Existing Projects"
+description: "Add Save & Menu to a project that already has a Game Mode, a Player Controller, a HUD and an interaction system."
+---
+
+The plugin does not replace any of your classes. It adds one actor to a level, one component to your character, and settings of its own. The screenshots below come from Unreal's Third Person template with the plugin added.
+
+## What it touches
+
+| Yours | What the plugin does with it |
+|---|---|
+| Game Mode | Nothing. |
+| Player Controller | Nothing. While a menu is open the mouse goes to the menu, then returns to the game. |
+| Character / Pawn | You add the **Loto Pause Menu** component. Nothing else changes. |
+| Input assets | Nothing. The plugin adds its own keys at run time. |
+| HUD and widgets | Hidden while the **main menu** is open (*Hide Other Widgets* on the director), shown again on New Game. |
+| Your own save data | Untouched. The plugin writes its own slot files. |
+
+## Tutorial 7: step by step
+
+<Steps>
+  <Step title="Install">
+    See [Installation](/save-menu/installation).
+  </Step>
+  <Step title="Main menu">
+    Drag a **Loto Main Menu Director** into your start level and aim it.
+    <Frame>
+      <img src="/images/save-menu/mygame-director.jpg" alt="Director placed in the template level" />
+    </Frame>
+  </Step>
+  <Step title="Pause menu">
+    Open your character Blueprint and add **Loto Pause Menu**.
+    <Frame>
+      <img src="/images/save-menu/mygame-pause-component.jpg" alt="Pause Menu component on the template character" />
+    </Frame>
+  </Step>
+  <Step title="Game over">
+    In your death event call **Show Game Over** on that component.
+  </Step>
+  <Step title="A save point">
+    Drag a **Loto Save Point** (or a copy of `BP_LotoSave_DemoBed`) where the player rests.
+    <Frame>
+      <img src="/images/save-menu/mygame-save-point.jpg" alt="Save point placed in the template level" />
+    </Frame>
+  </Step>
+  <Step title="What to save">
+    Add **Loto Saveable** to your player (with *Save Id* `Player`) and to the actors that must persist, and tick **SaveGame** on their variables. See [Saving Actors](/save-menu/saving-actors).
+  </Step>
+  <Step title="Title and look">
+    *Project Settings > Game > Loto Save & Menu*: set the title and texts, then pick a style or open the [Menu Styler](/save-menu/menu-styler).
+  </Step>
+  <Step title="Play">
+    <Frame caption="The result in play: rest at the save point, the game is saved.">
+      <img src="/images/save-menu/mygame-saved.jpg" alt="Game saved notice in the template project" />
+    </Frame>
+  </Step>
+</Steps>
+
+## Your existing systems
+
+| You already have | What to do |
+|---|---|
+| A main menu level | Place the director there and set *New Game Level* to your first game level. Or keep your menu and call the save nodes yourself: [Save Engine Without the Menus](/save-menu/save-without-menus). |
+| A pause menu | Do not add the Loto Pause Menu component. Add *Save* and *Load* buttons to your menu that call `Save Game` / `Load Game`. |
+| A HUD that must hide in menus | It is hidden under the main menu automatically. For the pause menu, hide it yourself using `Is Menu Open` on the component or the menu's **On Page Shown** / **On Menu Closed**. |
+| An interaction system on the same key | See *Share the Use key* in [Input & Gamepad](/save-menu/input-gamepad). |
+| An inventory / quest system | Save its data: [Custom Game Data](/save-menu/custom-game-data). |
+| Your own SaveGame object | It keeps working. To have one save file, move its values into System Data or SaveGame variables, or call your own save from **On Game Saved** and your own load from **On Game Loaded**. |
+| Several levels | Read [Level Transitions](/save-menu/level-transitions). |
+
+## Things to check after integrating
+
+| Check | Why |
+|---|---|
+| The player character has a fixed *Save Id* on its Loto Saveable | Otherwise loading spawns a second copy. |
+| Actors you spawn at level start have *Respawn* off or a fixed *Save Id* | Same reason. |
+| Your UI reads its values again on **On Game Loaded** / **On Restored** | A load reopens the level. |
+| Input mode after closing your own widgets | The plugin gives the controls back to the game when its menus close; your own widgets must do the same. |
+| A packaged build | Test one early: [Packaged Builds](/save-menu/packaged-builds). |

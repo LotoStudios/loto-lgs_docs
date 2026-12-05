@@ -47,14 +47,15 @@ Use this when you have the plugin as a zip (source) instead of installing it fro
    *Place Name*: the load list shows it. Or start from the example: `BP_LotoSave_DemoBed` (plugin content,
    *Demo/Blueprints*) is one Blueprint with mattress, frame and headboard; copy it into your Content, swap the meshes.
 2. Play, walk up to it and press **E**: the game is saved. In a Blueprint made from Loto Save Point the **Rested**
-   event is in its graph (the example plays a sound there); from outside, bind **On Rested**. Restore health and
-   stamina, pass the night. After a game over the player loads from there.
+   event is in its graph (the example plays a sound there); from outside, bind **On Rested**. The save point saves and
+   fires the event: healing, stamina or passing the night are your own nodes, wired to it. After a game over the
+   player loads from there.
 3. Another system of yours answers the same key (a door, a pickup, a talk)? Nothing to do if it is far from the
    save point. If they can overlap, see *One key, one action* in the FAQ.
 
 ## 5. Save what matters (3 minutes)
 
-- **Actors**: add **Loto Saveable** to any actor. Every variable ticked **SaveGame** (variable details > Advanced) on the
+- **Actors**: add **Loto Saveable** to an actor you want to persist. Every variable ticked **SaveGame** (variable details > Advanced) on the
   actor and its components is saved and restored; optionally its position too.
 - **Systems without actors** (quests, money, story flags): keep them in a Game Instance or World subsystem as `SaveGame`
   variables and they are saved with no setup. Functions named `OnNewGame`, `OnBeforeSave` and `OnGameLoaded` are called
@@ -79,7 +80,7 @@ into your Content and change it. Each graph has its event already wired to a *Pl
 
 To see everything working first, choose **Tools > Loto Save & Menu: Open Demo Map**: it opens the example room and shows the plugin's folder in the Content Browser.
 
-Nine ready looks come with the plugin (Loto Menu Theme assets in the plugin's *Themes* folder): Modern Minimal, Fantasy RPG, Sci-Fi Survival, two drawn with pictures, **Fantasy Parchment** and **Sci-Fi Hologram**, and four that fill the screen (below). Their pictures are in *Themes/Textures*: swap them for your own in *Panel Image* and *Button Image* (the *Image Margin* values keep the frame sharp at any size).
+The plugin has **10 menu styles**: the built-in Default (used when no theme is picked) and 9 Loto Menu Theme assets in the plugin's *Themes* folder: Modern Minimal, Fantasy RPG, Sci-Fi Survival, two drawn with pictures, **Fantasy Parchment** and **Sci-Fi Hologram**, and four that fill the screen (below). Their pictures are in *Themes/Textures*: swap them for your own in *Panel Image* and *Button Image* (the *Image Margin* values keep the frame sharp at any size).
 
 ### Full screen and console looks
 
@@ -121,4 +122,4 @@ Saving, loading, gamepad navigation and the settings themselves stay in the plug
 **Project Settings > Game > Loto Save & Menu**: title, every word of every menu (any language), colours, keys, level
 names for the load list. `-LotoSkipTitle` on the command line skips the main menu (handy for tests).
 
-Next: `../README.md` (the manual), `Reference.md` (every node and setting), `FAQ.md`.
+Next: [the manual](/save-menu/overview), [the reference](/save-menu/blueprint-api) (every node and setting), [the FAQ](/save-menu/faq).

@@ -1,0 +1,73 @@
+---
+title: "Known Limitations"
+description: "What Loto Save & Menu 1.0.0 does not support, stated plainly."
+---
+
+Read this page before you build on the plugin. Items marked *not tested* may work in part, but we do not list them as supported and cannot help with them yet.
+
+## Engine, platform and game type
+
+| Topic | Status |
+|---|---|
+| Unreal Engine | 5.8 only. |
+| Platform | Windows (Win64) only. Other platforms are not tested. |
+| Multiplayer | **Not supported.** Nothing is replicated; the save covers the first local player. |
+| Split screen / several local players | Not supported: one player is saved and one menu is shown. |
+
+## Levels
+
+| Topic | Status |
+|---|---|
+| One save, one level | A save holds the level that was open. The state of the actors of other levels is not kept. See [Level Transitions](/save-menu/level-transitions). |
+| World Partition | **Not tested, not supported.** Only actors loaded at the moment of saving are captured; saved values are applied only to actors loaded when the save is applied (a moment after the level opens). Actors in cells that load later are not restored. |
+| Level streaming (sub-levels) | **Not tested, not supported**, for the same reason. |
+| Level instances, Data Layers | Not tested. |
+| Seamless travel | Not supported: loading uses *Open Level*. |
+
+## What can be saved
+
+| Topic | Status |
+|---|---|
+| SaveGame variables: numbers, booleans, text, names, enums, structs, arrays, sets, maps | Supported. |
+| Soft references to assets | Supported (saved as a path). |
+| References to actors or components in the level | **Not restored.** Store an id or a name. |
+| Object instances created at run time (a `UObject` inventory item) | Not supported: store plain data (structs) instead. |
+| Variables not marked SaveGame | Not saved. |
+| Actor state outside variables | Not saved: physics velocity, animation state, running timers, AI state, particle and audio playback. Rebuild it from your saved variables in **On Restored**. |
+| Components added at run time | Their variables are restored only if the component exists again, with the same name, when the save is applied. |
+| Attachment between actors | Not saved. |
+| The player | Position, rotation and view direction are saved. Everything else needs **Loto Saveable** on the character. |
+
+## How actors are matched
+
+| Topic | Status |
+|---|---|
+| Placed actors | Matched by their name in the level (or by *Save Id*). Renaming a placed actor breaks its match with older saves. |
+| Actors your game spawns at level start | Need a fixed *Save Id* or *Respawn* off, or loading creates a second copy. |
+
+## Saving and loading
+
+| Topic | Status |
+|---|---|
+| State capture | Runs on the game thread, in one frame. Its cost grows with the number of saved actors and the size of the data; very large worlds can show a hitch. Measure it in your game. |
+| File write | On a background thread. |
+| Loading | Not asynchronous: it reopens the level. No loading screen is included. |
+| Save file format | Unreal's SaveGame format; actor data inside it is readable JSON. **Not encrypted, not protected against editing.** |
+| Compression | None beyond Unreal's own. |
+| Cloud saves, platform save APIs | Not included. |
+| Timed autosave | Not included: call the save node from your own timer. |
+
+## Menus
+
+| Topic | Status |
+|---|---|
+| Artwork | The pictures of the themes and of the demo are generic placeholders. |
+| Settings page | Graphics quality, resolution, display mode, VSync, one master volume, mouse sensitivity, invert Y. No key rebinding, no separate audio channels, no custom rows from Blueprint. |
+| Mouse sensitivity and invert Y | Stored by the plugin, applied by your game, readable from C++ only. |
+| Confirmation dialogs | None: overwrite and delete ask for a second press. |
+| Touch input, VR | Not tested. |
+| Menu widgets | UMG. No Common UI integration. |
+
+## Proposed improvements
+
+These are ideas, not promises: World Partition and streaming support, a Blueprint node for the look settings, a timed autosave option, a loading screen, save encryption. Tell us which matter to you: [Support](/support).

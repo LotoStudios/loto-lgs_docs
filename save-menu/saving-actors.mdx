@@ -1,0 +1,90 @@
+---
+title: "Saving Actors"
+description: "Save health, money and stats, and doors, chests and pickups, with the Loto Saveable component."
+---
+
+The rule is always the same:
+
+1. Add the **Loto Saveable** component to the actor.
+2. Tick **SaveGame** on each variable you want to keep (select the variable, open *Advanced* in its Details).
+3. React to the load in the component's **On Restored** event if the actor must update what it shows.
+
+The component saves the SaveGame variables of the actor **and of its other components**.
+
+## Component options
+
+| Option | Default | What it does |
+|---|---|---|
+| *Save Id* | empty | The actor's id in the save. Empty: the actor's name in the level. |
+| *Save Enabled* | on | Off: the actor is left out of the saves made from now on. |
+| *Save Transform* | off | Also restores position, rotation and scale. |
+| *Remember Destroyed* | on | A placed actor that was destroyed stays gone after loading. |
+| *Respawn* | on | An actor spawned in play is spawned again on load. |
+
+## Tutorial 1: health, money and stats on the player
+
+<Steps>
+  <Step title="Add the component">
+    Open your player character Blueprint, **Add > Loto Saveable**.
+  </Step>
+  <Step title="Give it a fixed Save Id">
+    Select the component and set *Save Id* to `Player`.
+  </Step>
+  <Step title="Mark the variables">
+    For `Health`, `Money`, `Level` (or any other): select the variable, open *Advanced*, tick **SaveGame**.
+  </Step>
+  <Step title="Refresh your HUD after a load">
+    Select the component, add its **On Restored** event and update your health bar and counters there.
+  </Step>
+</Steps>
+
+<Warning>
+  The fixed *Save Id* matters for any actor the **game spawns by itself** at the start of a level, such as the player character spawned by the Game Mode. Without it the actor counts as "spawned in play" and loading would spawn a second copy. Alternatively untick *Respawn*.
+</Warning>
+
+The player's position is saved by the save system itself: you do not need *Save Transform* on the player.
+
+<Frame caption="Adding a component to the character Blueprint (here the Loto Pause Menu; Loto Saveable is added the same way).">
+  <img src="/images/save-menu/mygame-pause-component.jpg" alt="Character Blueprint with a Loto component" />
+</Frame>
+
+## Tutorial 2: a door, a chest and a pickup
+
+### A door that stays open
+
+1. In the door Blueprint add **Loto Saveable**.
+2. Create a Boolean `bOpen` and tick **SaveGame**.
+3. When the player opens the door, set `bOpen` and play your animation.
+4. In **On Restored**: if `bOpen` is true, put the door in its open pose at once (no animation).
+
+The demo's `BP_LotoSave_DemoGate` works this way.
+
+### A chest opened once
+
+Same as the door: a SaveGame Boolean `bLooted`. In **On Restored** show the open lid and skip the loot.
+
+### A pickup that stays picked up
+
+1. In the pickup Blueprint add **Loto Saveable** (leave *Remember Destroyed* on).
+2. Place the pickup in the level.
+3. When the player takes it, add to your counter and call **Destroy Actor**.
+
+After a load the pickup is destroyed again automatically. The counter itself must be saved too: keep it on the player (Tutorial 1) or in [Custom Game Data](/save-menu/custom-game-data).
+
+<Frame caption="Demo station 2: coins that were picked up stay gone after loading.">
+  <img src="/images/save-menu/coins.jpg" alt="Coins station of the demo" />
+</Frame>
+
+## Which variables can be saved
+
+| Type | Saved |
+|---|---|
+| Integer, Float, Boolean, String, Name, Text, Enum | Yes |
+| Vector, Rotator, Transform and your own structs | Yes |
+| Arrays, Sets and Maps of the above | Yes |
+| Soft references to assets | Yes, as a path |
+| References to actors or components in the level | **No**: store an id or a name and find the actor again in *On Restored* |
+
+Placed actors are matched **by name**: renaming a placed actor after players have saves breaks the match. Set a *Save Id* on actors you may rename.
+
+More: [Runtime Spawned and Destroyed Actors](/save-menu/runtime-actors), [Known Limitations](/save-menu/known-limitations).

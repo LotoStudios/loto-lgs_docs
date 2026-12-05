@@ -2,6 +2,6 @@
 
 The public documentation of the Loto plugins for Unreal Engine, in Mintlify format.
 
-Pages under a plugin's folder (`quick-start`, `manual`, `reference`, `faq`) are generated from the plugin's own `Docs/` folder: do not edit them here. The other pages are written by hand in this repository.
+These pages under a plugin's folder are generated from the plugin's own `Docs/` folder by `Tools/Fab/sync_lgs_docs.py`: `quick-start`, `faq`, `blueprint-api`, `cpp-api`, `events`, `project-settings`, `console-commands`. Do not edit them here. Every other page is written by hand in this repository.
 
 Preview locally: `npx mint dev`

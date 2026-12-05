@@ -1,37 +1,56 @@
 ---
 title: "Save & Menu"
-description: "Saving, loading, save points, game over, main menu, pause menu and settings for Unreal Engine."
+description: "Save slots, save points and ready-to-use menus for single-player Unreal Engine games."
 ---
 
-Loto Save & Menu gives a project a complete save system and the menus around it. The menus come as a Widget Blueprint you edit in the UMG Designer and restyle live with the **Loto Menu Styler**; the save engine never depends on the menus.
+Loto Save & Menu gives a single-player project a save system and the menus around it. The save engine and the menus are independent: you can use the save engine with your own UI, or the menus as they come.
 
-<Frame caption="Two of the five ready themes: Fantasy Parchment and Sci-Fi Hologram.">
-  <img src="/images/save-menu-themes.png" alt="Pause, load and settings pages in two themes" />
+<Frame caption="The main menu over a live scene (Default style).">
+  <img src="/images/save-menu/main-menu.jpg" alt="Main menu over the demo arena" />
 </Frame>
 
 ## What is in it
 
 | Piece | What it does |
 |---|---|
-| Save slots | Name, date, play time and a picture of the moment. Loading reopens the level and puts everything back. |
-| Loto Saveable component | Add it to any actor: every variable marked **SaveGame** is saved and restored. |
-| Save points | An actor the player uses to rest: it heals and saves. |
-| Menus | Main menu over a live scene, pause, load and save pages, settings, game over. |
-| Themes | Five ready looks, and a panel to make your own. |
+| Save slots | Name, level, date, play time and a picture of the moment. Loading reopens the saved level and restores it. |
+| Loto Saveable component | Add it to an actor you want to persist: its variables marked **SaveGame** are saved and restored, optionally with its transform. |
+| Save points | An actor the player uses to rest. It saves the game and fires **On Rested**; healing or any other effect is your own logic wired to that event. |
+| Menus | Main menu over a live scene, pause, save and load pages, settings, game over. |
+| 10 menu styles | The built-in Default plus 9 Theme Data Assets. |
+| Loto Menu Styler | An editor panel that changes colours, fonts, sizes and texts with a live preview. |
+
+## At a glance
+
+| | |
+|---|---|
+| Engine | Unreal Engine 5.8 |
+| Platform | Windows (Win64). Other platforms are not tested. |
+| Game type | Single-player. Nothing is replicated. |
+| Code | Full C++ source; everyday use needs Blueprint only |
+| Dependencies | No other Loto plugin, no third-party plugin |
+
+Read [Known Limitations](/save-menu/known-limitations) before you plan around World Partition, level streaming or multiplayer.
 
 ## Where to go next
 
 <CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/save-menu/installation">
+    From Fab or from a zip, into a new or existing project.
+  </Card>
   <Card title="Quick Start" icon="rocket" href="/save-menu/quick-start">
     Ten minutes from install to a working save and menu.
   </Card>
-  <Card title="Manual" icon="book" href="/save-menu/manual">
-    Every part of the system explained.
+  <Card title="Saving Actors" icon="floppy-disk" href="/save-menu/saving-actors">
+    Health, money, doors, chests and pickups.
   </Card>
-  <Card title="Reference" icon="code" href="/save-menu/reference">
-    Every class, Blueprint node, setting and console command.
+  <Card title="Menu Styler" icon="palette" href="/save-menu/menu-styler">
+    Make the menus match your game.
   </Card>
-  <Card title="FAQ" icon="circle-question" href="/save-menu/faq">
-    Common questions and fixes.
+  <Card title="Integration" icon="plug" href="/save-menu/integration">
+    Add it to a project that already has a Game Mode, a HUD and an interaction system.
+  </Card>
+  <Card title="Known Limitations" icon="triangle-exclamation" href="/save-menu/known-limitations">
+    What is not supported.
   </Card>
 </CardGroup>
