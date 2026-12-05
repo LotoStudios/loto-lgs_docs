@@ -18,7 +18,7 @@ Every SaveGame variable of every subsystem goes back to its default value, then 
 **Can I use my own menu widgets?**
 Yes, without C++. Copy `WBP_LotoMenu` (plugin content, UI folder) into your Content, edit it in the Designer and pick
 it in *Project Settings > Loto Save & Menu > Menu Widget Class*; the button and the save row are Widget Blueprints too
-(`WBP_LotoMenuButton`, `WBP_LotoMenuSaveRow`). For colours, fonts and sizes alone use *Tools > Loto Menu Styler*. In
+(`WBP_LotoMenuButton`, `WBP_LotoMenuSaveRow`). For colours, fonts and sizes alone use *Loto > Loto Menu Styler* (menu bar; also under *Tools*). In
 C++ you can subclass `ULotoMenuWidget`. The save subsystem works without any menu.
 
 **Can I add a button, or change what one does, in Blueprint?**

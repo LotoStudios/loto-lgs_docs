@@ -29,7 +29,7 @@ The plugin does not replace any of your classes. It adds one actor to a level, o
     </Frame>
   </Step>
   <Step title="Pause menu">
-    Open your character Blueprint and add **Loto Pause Menu**.
+    Open your character Blueprint and add **Loto Pause Menu**. Nothing to wire: **Esc**, **P** and gamepad **Start** open the pause menu. In the editor press **P**, because Esc stops the play session.
     <Frame>
       <img src="/images/save-menu/mygame-pause-component.jpg" alt="Pause Menu component on the template character" />
     </Frame>
@@ -44,7 +44,15 @@ The plugin does not replace any of your classes. It adds one actor to a level, o
     </Frame>
   </Step>
   <Step title="What to save">
-    Add **Loto Saveable** to your player (with *Save Id* `Player`) and to the actors that must persist, and tick **SaveGame** on their variables. See [Saving Actors](/save-menu/saving-actors).
+    The player's position and view are saved by themselves, for any pawn. To save the player's own variables too, add **Loto Saveable** to your character and set, in its Details:
+
+    | Setting | Value | Why |
+    |---|---|---|
+    | *Save Id* | `Player` | The game spawns the player at every start: a fixed id lets the save find it again. |
+    | *Respawn* | off | Otherwise loading spawns a second player. |
+    | *Remember Destroyed* | off | The player is not placed in the level. |
+
+    Then tick **SaveGame** (variable Details > Advanced) on each variable to keep. Do the same for the actors that must persist. See [Saving Actors](/save-menu/saving-actors).
   </Step>
   <Step title="Title and look">
     *Project Settings > Game > Loto Save & Menu*: set the title and texts, then pick a style or open the [Menu Styler](/save-menu/menu-styler).
@@ -55,6 +63,12 @@ The plugin does not replace any of your classes. It adds one actor to a level, o
     </Frame>
   </Step>
 </Steps>
+
+## An example player to copy from
+
+`BP_LotoSave_DemoCharacter` (plugin content, `Demo/Blueprints`) has the three pieces above as commented boxes with wired nodes: pause from your own key, game over, and a saved variable with its **Restored** event. Copy a box into your character. See [Demo Map](/save-menu/demo-map).
+
+The demo objects (bed, lever, crate button, coins, crates) also work with your own player when you drag them into your level.
 
 ## Your existing systems
 

@@ -10,12 +10,13 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | Field | Group | Type | Default | What it does |
 |---|---|---|---|---|
 | `Texts` | Menus | `FLotoMenu` | - |  |
+| `Buttons` | Menus | `FLotoMenu` | - | The standard buttons of the main menu, the pause menu and the game over page: untick one to remove it. |
 | `Style` | Menus | `FLotoMenu` | - |  |
 | `Theme` | Menus | `TSoftObjectPtr<UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes): five panel looks, three full screen looks and one console look with tabs. |
 | `MenuWidgetClass` | Menus | `TSoftClassPtr<UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
 | `bShowSavedNotice` | Saving | `bool` | `true` | "Game saved" on screen for a moment after resting at a save point. |
 | `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points. |
-| `NewGameLevel` | Saving | `TSoftObjectPtr<UWorld>` | - | Level New Game opens. Empty = the level the menu is shown in. |
+| `NewGameLevel` | Saving | `TSoftObjectPtr<UWorld>` | - | Level New Game and Start Over open. Empty = the level the menu is shown in. |
 | `bBuiltInUse` | Saving | `bool` | `true` | Save points are used by walking up and pressing a Use key. Untick when another interaction system calls Use. |
 | `UseKeys` | Saving | `TArray<FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
 | `UsePriority` | Saving | `int32` | `0` | When several things in reach answer the same Use key (a save point beside a merchant), the one with the highest priority shows its prompt and takes the key; equal priorities go to the nearest. Anything that answers Get Loto Use Claim takes part (see Loto Save Use Subsystem), so one press never start |

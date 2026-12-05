@@ -32,6 +32,7 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 | `ULotoSaveDemoBuildCommandlet` | Object | LotoSaveDemo | - | Builds the demo map /LotoSave/Demo/Maps/L_LotoSave_Demo from code, in the arena of the Loto demos. Editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoSaveDemoBuild Run it again after changing the layout below; the map is overwritten. |
 | `ULotoSaveDemoUseProbe` | Object | LotoSaveDemo | - | Stands in for another plugin (or a game's own interaction system) in the tests: it claims the Use key as told. |
 | `ULotoSaveDemoState` | Subsystem | LotoSaveDemo | - | What the demo keeps without any actor: saved because it is a SaveGame variable of a subsystem, with no setup. |
+| `ULotoSaveDemoUse` | Subsystem | LotoSaveDemo | - | Lets any player use the lever and the buttons, not only the demo's own: with another pawn (your character, the Third Person template's) the nearest one in reach shows the plugin's prompt and answers the Use keys of Project Settings > Loto Save & Menu, exactly like a save point. It takes part in the  |
 | `ALotoSaveDemoBaseBlock` | Actor | LotoSaveDemoBase | - | A piece of the demo set: an engine shape with a demo material (Material) or the body material in a colour. |
 | `ALotoSaveDemoBaseCharacter` | Actor | LotoSaveDemoBase | - | The player of every Loto demo: the UE5 mannequin in third person (camera behind the shoulder, like the Combat demo). WASD / left stick move, mouse / right stick look, Space / A jump, E / X use the thing in reach. The input is made in code: a demo adds its own keys in AddInput and binds them in BindI |
 | `ALotoSaveDemoBaseHUD` | Actor | LotoSaveDemoBase | - | The HUD of every Loto demo, like a game's: counters, a prompt, a strip of keys. A demo gives its numbers in GetCounters and its own keys in GetKeyHints. |
@@ -42,13 +43,14 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 | `ULotoSaveMenuAssetsCommandlet` | Object | LotoSaveEditor | - | Makes the plugin's menu assets from code: /LotoSave/UI/WBP_LotoMenu (the menu as a Widget Blueprint, its layout in the Designer) and /LotoSave/UI/EUW_LotoMenuStyler (the Loto Menu Styler). Editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoSaveMenuAssets [-Overwrite] Assets already ther |
 | `ULotoMenuStylerWidget` | Widget | LotoSaveEditor | - | The Loto Menu Styler: an Editor Utility Widget (Tools > Loto Menu Styler, or run EUW_LotoMenuStyler) that shows every colour, font, size, word and sound of the menus beside a live preview of each page. Changes show at once; Save To Project writes them to the project's settings (the same values as Pr |
 
-### Structs and enums (7)
+### Structs and enums (8)
 
 | Type | Kind | Module | What it is |
 |---|---|---|---|
 | `ELotoMenuPage` | Enum | LotoSave |  |
 | `ELotoMenuPosition` | Enum | LotoSave | Where the menu panel sits on the screen. |
 | `ELotoMenuPreset` | Enum | LotoSave | Starting points for a theme: each fills every colour, size and the font in one go. |
+| `FLotoMenuButtons` | Struct | LotoSave | Which standard buttons the menus show: untick one and it is off its page. Continue and Load show only when there is a save, whatever is ticked here. With the pages as tabs, Load and Settings here also remove their tab. |
 | `FLotoMenuStyle` | Struct | LotoSave | How the menus look: colours, where the panel sits, sizes, font. Set it for the whole project here, or per menu in a Widget Blueprint made from Loto Menu Widget (untick Use Project Style there): the designer shows every change live. |
 | `FLotoMenuTexts` | Struct | LotoSave | Every word the menus show. English by default; translate here or with Unreal's localization. |
 | `FLotoSaveSlotInfo` | Struct | LotoSave | What a save slot shows in a load menu without reading the whole save. |

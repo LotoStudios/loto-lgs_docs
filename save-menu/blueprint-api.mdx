@@ -30,6 +30,20 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 |---|---|---|---|
 | `ReceivePressed` | event (override in Blueprint) | Loto\|Save Demo | The button was pressed, after the crate (or the wall) was spawned or cleared. |
 
+### ULotoSaveDemoUse
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetUseTarget` | pure | Loto\|Save Demo | The lever or button the Use key would work right now, or none. |
+| `UseTarget` | callable | Loto\|Save Demo | Uses it as the key would. False when there is none. |
+| `GetLotoUseClaim` | pure | Loto\|Save Demo | What this subsystem wants from the Use key (see Loto Save Use Subsystem > Get Loto Use Claim). |
+
+### ALotoSaveDemoCharacter
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `OnGameOverKey` | event (override in Blueprint) | Loto\|Save Demo | The game over key was pressed. By default the game over screen opens (Show Game Over on the Loto Pause Menu component) unless a menu is already open. A Blueprint answers it to do the same from its own graph: in a game of yours this is the moment the player dies. |
+
 ### ALotoMainMenuDirector
 
 | Node | Type | Category | What it does |

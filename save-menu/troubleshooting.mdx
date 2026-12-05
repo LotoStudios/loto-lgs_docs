@@ -8,7 +8,7 @@ description: "Symptoms, causes and fixes."
 | Symptom | Cause and fix |
 |---|---|
 | "Missing modules... rebuild?" then the build fails | Visual Studio 2022 with the *Game development with C++* workload is needed for a zip install, also in a Blueprint-only project. |
-| The plugin's content is not in the Content Browser | Turn on **Settings > Show Plugin Content**, or use **Tools > Loto Save & Menu: Open Demo Map**. |
+| The plugin's content is not in the Content Browser | Turn on **Settings > Show Plugin Content**, or use **Loto > Loto Save & Menu: Open Demo Map** (also under **Tools**). |
 | Errors about duplicate modules | The plugin is both in the engine and in the project's `Plugins` folder. Keep one copy. |
 | After an update the editor does not start | Delete the plugin's `Binaries` and `Intermediate` folders and rebuild. |
 
@@ -23,6 +23,7 @@ description: "Symptoms, causes and fixes."
 | A **second player** (or companion, enemy) appears after loading | The game spawns that actor itself and the save spawns it again. Set a fixed *Save Id* on its Loto Saveable or untick *Respawn*. |
 | **On Save Failed** fires | The file could not be written: disk full or no write access. The previous save of the slot is kept. |
 | The picture of a save shows the menu | Your own menu opened before the save. Call `Capture Thumbnail` just before opening it. |
+| The picture of a save is darker or brighter than the game | Fixed in 1.0.0: the picture now uses the camera's post process and a settled exposure. Pictures of older saves stay as they were: save again. |
 | The picture of a save is missing | *Save Thumbnails* is off, or the frame was black (nothing rendered). |
 | A hitch when saving | The state capture runs in one frame. Save fewer actors (*Save Enabled*), keep less data in SaveGame variables, or save at calm moments. |
 
@@ -42,6 +43,9 @@ description: "Symptoms, causes and fixes."
 |---|---|
 | Esc closes the play session in the editor | That is the editor's own key: use **P** in the editor. In a packaged game Esc pauses. |
 | The pause menu does not open | The **Loto Pause Menu** component is not on the possessed pawn, or *Pause Keys* is empty. |
+| A variable of my player is not restored | Its Loto Saveable has no fixed *Save Id* (set `Player`), or the variable is not ticked **SaveGame**. |
+| The lever or button of the demo shows no prompt with my player | *Built In Use* is off in Project Settings, or a save point nearer to the player has the key. |
+| The coin counter of the demo is missing with my player | It is part of the demo's own HUD, shown only with the demo Game Mode. |
 | My style change does not show | *Theme* is set in Project Settings and wins over *Style*; or your menu Widget Blueprint has *Use Project Style* off. |
 | My Designer layout is restyled | *Style Layout* is on. Untick it to keep the layout exactly as drawn. |
 | A widget I renamed is no longer filled | The menu finds widgets by name: see the list in [Custom Widget Blueprints](/save-menu/custom-widgets). |

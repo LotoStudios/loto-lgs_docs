@@ -3,7 +3,7 @@ title: "Demo Map"
 description: "A room with six stations that shows every feature working."
 ---
 
-Choose **Tools > Loto Save & Menu: Open Demo Map**, or open `Plugins > Loto Save & Menu Content > Demo > Maps > L_LotoSave_Demo` (turn on *Show Plugin Content*), then press Play.
+Choose **Loto > Loto Save & Menu: Open Demo Map** (the **Loto** menu on the editor's menu bar; the same command is also under **Tools**), or open `Plugins > Loto Save & Menu Content > Demo > Maps > L_LotoSave_Demo` (turn on *Show Plugin Content*), then press Play.
 
 Keys: WASD / left stick move, mouse / right stick look, Space / A jump, **E / X** use, **Esc / P / Start** pause, **G** game over, **T / LB** next menu style.
 
@@ -35,10 +35,39 @@ Every object of the demo is one Blueprint in `Demo/Blueprints`, with its event a
 | `BP_LotoSave_DemoGate` | **Lever Pulled** | Open Height, Door Speed |
 | `BP_LotoSave_DemoCrate` | **Restored** | - |
 | `BP_LotoSave_DemoSpawner` | **Button Pressed** | Crate Class, Wall Count |
+| `BP_LotoSave_DemoCharacter` | **On Game Over Key**, **Restored** | The demo player: see below |
 
 <Frame caption="BP_LotoSave_DemoBed: the Rested event, ready for your own nodes.">
   <img src="/images/save-menu/bp-bed.jpg" alt="The demo bed Blueprint" />
 </Frame>
+
+## The demo player is a Blueprint too
+
+`BP_LotoSave_DemoCharacter` (`Demo/Blueprints`) is the player of the demo room. Its graph has three commented boxes with real, wired nodes: copy a box (select it, Ctrl+C) and paste it into your own character Blueprint.
+
+| Box | What it shows | What your character needs |
+|---|---|---|
+| 1. Pause menu | **Toggle Pause** on the Loto Pause Menu component, for a key or button of your own | A **Loto Pause Menu** component |
+| 2. Game over | The game over key, then *Is Menu Open*, then **Show Game Over** | The same component; call it from your death event |
+| 3. Saved variables | The variable `Health` ticked **SaveGame**, and the **Restored** event of Loto Saveable | A **Loto Saveable** component with *Save Id* `Player`, *Respawn* off, *Remember Destroyed* off |
+
+The pasted nodes look for components named `PauseMenu` and `LotoSaveable`. If yours have other names, rename them or replace the *Get* node with your own component. The room uses this Blueprint as its player (*Player Blueprint* on the demo Game Mode), so what you change in its graph is what plays.
+
+## Using the demo objects with your own player
+
+Drag the demo Blueprints into any level and play with your own character: they do not need the demo player or the demo Game Mode.
+
+| Object | With your own player |
+|---|---|
+| Bed (save point) | Shows its prompt and answers the Use key. |
+| Lever, crate button | Show the same prompt and answer the same Use key (*Project Settings > Loto Save & Menu > Use Keys*). When a save point and a lever are both in reach, only the nearer one answers. |
+| Coins | Picked up by walking through them. |
+| Crates | Pushed around; saved and loaded like in the demo. |
+| Coin counter and key hints on screen | Not shown: they belong to the demo's own HUD. |
+
+To build on one of them, make a child Blueprint (right-click > *Create Child Blueprint Class*) and add your nodes to its event: **Lever Pulled**, **Button Pressed**, **Collected**, **Rested**, **Restored**.
+
+The lever and button prompt always shows the first Use key; the save point's prompt follows the device in use (keyboard or gamepad). With *Built In Use* off in Project Settings your own interaction system decides, as for save points.
 
 ## Removing the demo
 

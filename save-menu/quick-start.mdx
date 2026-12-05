@@ -18,7 +18,7 @@ Use this when you have the plugin as a zip (source) instead of installing it fro
 2. Unzip and copy the `LotoSave` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is not there). You should end with `YourProject/Plugins/LotoSave/LotoSave.uplugin`.
 3. Open the `.uproject`. The editor says the plugin's modules are missing and asks to rebuild them: answer **Yes**. This needs Visual Studio 2022 with the *Game development with C++* workload, also in a Blueprint-only project.
 4. **Edit > Plugins**, search **Loto**: **Loto Save & Menu** is ticked. If it is not, tick it and restart.
-5. In the Content Browser turn on **Settings > Show Plugin Content** to see the plugin's folder, or choose **Tools > Loto Save & Menu: Open Demo Map** and press Play to try everything first.
+5. In the Content Browser turn on **Settings > Show Plugin Content** to see the plugin's folder, or choose **Loto > Loto Save & Menu: Open Demo Map** (the **Loto** menu on the editor's menu bar; the same commands are also under **Tools**) and press Play to try everything first.
 6. Go on with sections 2 to 6 below: main menu, pause, a save point, what to save, the look.
 
 | Good to know | |
@@ -38,8 +38,9 @@ Use this when you have the plugin as a zip (source) instead of installing it fro
 ## 3. Pause and game over (2 minutes)
 
 1. Open your player character Blueprint and add the **Loto Pause Menu** component.
-2. Play and press **Esc** (gamepad **Start**): Resume, Save game, Load, Settings, Main menu, Quit. (*Load Last Save In Pause Menu* in Project Settings adds a one-press "Load last save".)
+2. Play and press **Esc** or **P** (gamepad **Start**; in the editor use **P**, because Esc stops the play session): Resume, Save game, Load, Settings, Main menu, Quit. (*Load Last Save In Pause Menu* in Project Settings adds a one-press "Load last save".)
 3. On your death event, call **Show Game Over** on the Loto Pause Menu component: Load last save or Main menu.
+4. A key or button of your own for pause: call **Toggle Pause** on the component.
 
 ## 4. A save point (2 minutes)
 
@@ -57,6 +58,9 @@ Use this when you have the plugin as a zip (source) instead of installing it fro
 
 - **Actors**: add **Loto Saveable** to an actor you want to persist. Every variable ticked **SaveGame** (variable details > Advanced) on the
   actor and its components is saved and restored; optionally its position too.
+- **Your player**: its position and view are saved by themselves, for any pawn. To keep its own variables too, add **Loto Saveable**
+  to your character with *Save Id* `Player`, *Respawn* off and *Remember Destroyed* off (the game spawns the player at every start: a
+  fixed id lets the save find it, and loading must not spawn a second one), then tick **SaveGame** on the variables.
 - **Systems without actors** (quests, money, story flags): keep them in a Game Instance or World subsystem as `SaveGame`
   variables and they are saved with no setup. Functions named `OnNewGame`, `OnBeforeSave` and `OnGameLoaded` are called
   on them by name.
@@ -75,10 +79,18 @@ into your Content and change it. Each graph has its event already wired to a *Pl
 | `BP_LotoSave_DemoGate` | A lever and its door: a SaveGame variable | **Lever Pulled** | Open Height, Door Speed |
 | `BP_LotoSave_DemoCrate` | Spawned in play, it comes back after loading | **Restored** | - |
 | `BP_LotoSave_DemoSpawner` | The button that drops crates or builds the speed-test wall | **Button Pressed** | Crate Class, Wall Count |
+| `BP_LotoSave_DemoCharacter` | The demo player: pause from your own key, game over, a saved variable | **On Game Over Key**, **Restored** | Player of the demo room |
+
+The objects work with your own player too: dragged into your level, the lever and the buttons show the same prompt as a save point
+and answer the same Use key (when two are in reach, only the nearer one answers). The coin counter and the key hints on screen belong to
+the demo's own HUD. To build on one, make a child Blueprint and add your nodes to its event.
+
+`BP_LotoSave_DemoCharacter` has three commented boxes with wired nodes (*Pause menu*, *Game over*, *Saved variables*): copy a box into
+your character Blueprint. The pasted nodes look for components named `PauseMenu` and `LotoSaveable`.
 
 ## 6. Make it yours
 
-To see everything working first, choose **Tools > Loto Save & Menu: Open Demo Map**: it opens the example room and shows the plugin's folder in the Content Browser.
+To see everything working first, choose **Loto > Loto Save & Menu: Open Demo Map** (menu bar; also under **Tools**): it opens the example room and shows the plugin's folder in the Content Browser.
 
 The plugin has **10 menu styles**: the built-in Default (used when no theme is picked) and 9 Loto Menu Theme assets in the plugin's *Themes* folder: Modern Minimal, Fantasy RPG, Sci-Fi Survival, two drawn with pictures, **Fantasy Parchment** and **Sci-Fi Hologram**, and four that fill the screen (below). Their pictures are in *Themes/Textures*: swap them for your own in *Panel Image* and *Button Image* (the *Image Margin* values keep the frame sharp at any size).
 
@@ -101,7 +113,7 @@ Everything drawn is a slot in the Style (category *Full Screen*, *Background* an
 
 The pictures in the box (*Themes/Textures*) are generic placeholders: the logo reads "GAME TITLE", the plates and icons are white so the Style's colours tint them.
 
-Open **Tools > Loto Menu Styler**: change colours, fonts, sizes and words and watch every page change beside them, then press *Save To Project*. To change the layout itself, copy `WBP_LotoMenu` (plugin content, UI folder), edit it in the Designer and pick it in *Project Settings > Loto Save & Menu > Menu Widget Class*.
+Open **Loto > Loto Menu Styler** (menu bar; also under **Tools**): change colours, fonts, sizes and words and watch every page change beside them, then press *Save To Project*. To change the layout itself, copy `WBP_LotoMenu` (plugin content, UI folder), edit it in the Designer and pick it in *Project Settings > Loto Save & Menu > Menu Widget Class*.
 
 The menu is three Widget Blueprints, each with a commented graph that says what to wire where:
 
