@@ -43,10 +43,14 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 | `ULotoSaveMenuAssetsCommandlet` | Object | LotoSaveEditor | - | Makes the plugin's menu assets from code: /LotoSave/UI/WBP_LotoMenu (the menu as a Widget Blueprint, its layout in the Designer) and /LotoSave/UI/EUW_LotoMenuStyler (the Loto Menu Styler). Editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoSaveMenuAssets [-Overwrite] Assets already ther |
 | `ULotoMenuStylerWidget` | Widget | LotoSaveEditor | - | The Loto Menu Styler: an Editor Utility Widget (Tools > Loto Menu Styler, or run EUW_LotoMenuStyler) that shows every colour, font, size, word and sound of the menus beside a live preview of each page. Changes show at once; Save To Project writes them to the project's settings (the same values as Pr |
 
-### Structs and enums (8)
+### Structs and enums (12)
 
 | Type | Kind | Module | What it is |
 |---|---|---|---|
+| `ELotoLoadingFit` | Enum | LotoSave | How the picture of the loading screen fills a screen of another shape. It is never deformed unless Stretch is chosen. |
+| `ELotoLoadingIndicator` | Enum | LotoSave | What moves on the loading screen while the level loads. |
+| `ELotoLoadingPlace` | Enum | LotoSave | Where the text and the wheel (or bar) of the loading screen sit. |
+| `ELotoLoadingStyle` | Enum | LotoSave | A ready-made layout of the loading screen. Picture, colours, words and times stay yours in every one. |
 | `ELotoMenuPage` | Enum | LotoSave |  |
 | `ELotoMenuPosition` | Enum | LotoSave | Where the menu panel sits on the screen. |
 | `ELotoMenuPreset` | Enum | LotoSave | Starting points for a theme: each fills every colour, size and the font in one go. |

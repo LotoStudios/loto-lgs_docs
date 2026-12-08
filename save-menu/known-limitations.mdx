@@ -1,6 +1,6 @@
 ---
 title: "Known Limitations"
-description: "What Loto Save & Menu 1.0.0 does not support, stated plainly."
+description: "What Loto Save & Menu 1.1.0 does not support, stated plainly."
 ---
 
 Read this page before you build on the plugin. Items marked *not tested* may work in part, but we do not list them as supported and cannot help with them yet.
@@ -51,7 +51,7 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 |---|---|
 | State capture | Runs on the game thread, in one frame. Its cost grows with the number of saved actors and the size of the data; very large worlds can show a hitch. Measure it in your game. |
 | File write | On a background thread. |
-| Loading | Not asynchronous: it reopens the level. No loading screen is included. |
+| Loading | Not asynchronous: it reopens the level, behind the [loading screen](/save-menu/loading-screen). In the editor's Play the loading screen stands still while the level loads; in a standalone or packaged game its wheel turns. |
 | Save file format | Unreal's SaveGame format; actor data inside it is readable JSON. **Not encrypted, not protected against editing.** |
 | Compression | None beyond Unreal's own. |
 | Cloud saves, platform save APIs | Not included. |
@@ -70,4 +70,4 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 
 ## Proposed improvements
 
-These are ideas, not promises: World Partition and streaming support, a Blueprint node for the look settings, a timed autosave option, a loading screen, save encryption. Tell us which matter to you: [Support](/support).
+These are ideas, not promises: World Partition and streaming support, a Blueprint node for the look settings, a timed autosave option, save encryption. Tell us which matter to you: [Support](/support).

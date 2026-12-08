@@ -12,15 +12,15 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `Texts` | Menus | `FLotoMenu` | - |  |
 | `Buttons` | Menus | `FLotoMenu` | - | The standard buttons of the main menu, the pause menu and the game over page: untick one to remove it. |
 | `Style` | Menus | `FLotoMenu` | - |  |
-| `Theme` | Menus | `TSoftObjectPtr<UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes): five panel looks, three full screen looks and one console look with tabs. |
-| `MenuWidgetClass` | Menus | `TSoftClassPtr<UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
+| `Theme` | Menus | `TSoftObjectPtr&lt;UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes): five panel looks, three full screen looks and one console look with tabs. |
+| `MenuWidgetClass` | Menus | `TSoftClassPtr&lt;UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
 | `bShowSavedNotice` | Saving | `bool` | `true` | "Game saved" on screen for a moment after resting at a save point. |
 | `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points. |
-| `NewGameLevel` | Saving | `TSoftObjectPtr<UWorld>` | - | Level New Game and Start Over open. Empty = the level the menu is shown in. |
+| `NewGameLevel` | Saving | `TSoftObjectPtr&lt;UWorld>` | - | Level New Game and Start Over open. Empty = the level the menu is shown in. |
 | `bBuiltInUse` | Saving | `bool` | `true` | Save points are used by walking up and pressing a Use key. Untick when another interaction system calls Use. |
-| `UseKeys` | Saving | `TArray<FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
+| `UseKeys` | Saving | `TArray&lt;FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
 | `UsePriority` | Saving | `int32` | `0` | When several things in reach answer the same Use key (a save point beside a merchant), the one with the highest priority shows its prompt and takes the key; equal priorities go to the nearest. Anything that answers Get Loto Use Claim takes part (see Loto Save Use Subsystem), so one press never start |
-| `BackKeys` | Keys | `TArray<FKey>` | `{ EKeys::Escape, EKeys::Gamepad_FaceButton_Right, EKeys::Gam` | Back from Load and Settings, and resume from the pause menu. Choosing is Enter / Space / gamepad A, as everywhere in Unreal. |
+| `BackKeys` | Keys | `TArray&lt;FKey>` | `{ EKeys::Escape, EKeys::Gamepad_FaceButton_Right, EKeys::Gam` | Back from Load and Settings, and resume from the pause menu. Choosing is Enter / Space / gamepad A, as everywhere in Unreal. |
 | `SlotPrefix` | Saving | `FString` | - | Only saves whose slot name starts with this show in the lists, and saves made from the menu get it. Two games or demos sharing a save folder keep their saves apart this way. Empty: every save. |
 | `LevelNames` | Saving | `TMap<FString, FText>` | - | Names the load list shows for levels (key: the level's short name, e.g. "Map_Village"). Unlisted levels show their file name. |
 | `SaveGameVersion` | Saving | `int32` | `1` | Raise it when an update of your game changes what it saves. Loading an older save then calls OnMigrateSave(FromVersion) on your subsystems and the save subsystem's OnMigrate event, so old saves keep working. |
@@ -31,5 +31,21 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `ThumbnailWidth` | Saving | `int32` | `640` | Width in pixels of the picture kept with each save (its height follows the screen's shape). |
 | `bSaveFromPauseMenu` | Saving | `bool` | `true` | The pause menu offers Save (new save, overwrite, delete) and Load. Untick to save only at save points. |
 | `bLoadLastSaveInPauseMenu` | Menus | `bool` | `false` | The pause menu also has "Load last save", one press back to the newest save. Off: Load alone, with its list. |
+| `bLoadingScreen` | Loading Screen | `bool` | `true` | A waiting page covers the screen while New Game, Continue, Load, Start Over and Main Menu open a level, then fades away once the level is ready to be seen (the save applied, its first textures in). Nothing is seen loading. |
+| `LoadingStyle` | Loading Screen | `ELoto` | `ELotoLoadingStyle::Classic` | The layout of the loading screen: Classic, Cinematic, Minimal or Tips. Each uses the picture, colours, words and times set here. |
+| `LoadingTips` | Loading Screen | `TArray&lt;FText>` | - | The Tips style shows one of these lines, and the next every Loading Tip Seconds. Empty: the panel shows the level's name alone. The level's name comes from Level Names (Saving); a level not listed there shows none. |
+| `LoadingTipSeconds` | Loading Screen | `float` | `6.f` |  |
+| `LoadingImage` | Loading Screen | `TSoftObjectPtr&lt;UObject>` | - | The picture of the waiting page, filling the screen. Empty: the look's Screen Image, or black when it has none. |
+| `LoadingImageFit` | Loading Screen | `ELotoLoadingFit` | `ELotoLoadingFit::Cover` | How the picture fills a screen of another shape: Cover (cut, never deformed), Contain (whole, with bands), Stretch. |
+| `LoadingImageFocus` | Loading Screen | `FVector2D` | `FVector2D(0.5, 0.5)` | With Cover: the point of the picture that stays on screen when its sides or its top and bottom are cut. X 0 = left edge, 1 = right edge; Y 0 = top, 1 = bottom; 0.5 = the middle. |
+| `LoadingImageShade` | Loading Screen | `float` | `0.f` | A dark veil over the picture, so the text reads on a bright one. 0 = none, 1 = black. |
+| `LoadingIndicator` | Loading Screen | `ELoto` | `ELotoLoadingIndicator::Wheel` | What moves while the level loads: a turning wheel, a bar, or nothing. The words beside it: Texts > Loading. |
+| `LoadingPlace` | Loading Screen | `ELoto` | `ELotoLoadingPlace::BottomRight` | Where the text and the wheel (or bar) sit. |
+| `bLoadingLookColors` | Loading Screen | `bool` | `true` | On: the wheel (or bar) has the look's Accent Bright colour and the text its Text colour. Off: the two colours below. |
+| `LoadingIndicatorColor` | Loading Screen | `FLinearColor` | `FLinearColor(0.95f, 0.82f, 0.5f, 1.f)` |  |
+| `LoadingTextColor` | Loading Screen | `FLinearColor` | `FLinearColor(0.92f, 0.9f, 0.86f, 1.f)` |  |
+| `LoadingWidgetClass` | Loading Screen | `TSoftClassPtr&lt;UUserWidget>` | - | A Widget Blueprint of yours shown as the waiting page, in place of the picture and the wheel. While the level loads the game does not tick: use Slate-driven widgets (Throbber, Circular Throbber), not widget animations. |
+| `LoadingMinSeconds` | Loading Screen | `float` | `1.f` | The waiting page stays at least this long, so a level that opens at once does not flash it. |
+| `LoadingFadeSeconds` | Loading Screen | `float` | `0.6f` | Seconds the waiting page takes to fade away over the level. |
 | `bPackagePluginThemes` | Packaging | `bool` | `true` | The plugin's nine theme assets and their pictures go into the packaged game even when nothing of yours refers to them, so a look chosen while the game runs (loto.Menu.Theme, or a theme you load by path) keeps its pictures. About 12 MB. Untick when your game only uses the theme set above, or its own. |
 | `bPackagePluginDemo` | Packaging | `bool` | `false` | The plugin's demo map and what it uses (its Blueprints, materials and player) go into the packaged game. Leave it off for a release. |

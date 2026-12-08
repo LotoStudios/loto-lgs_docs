@@ -9,14 +9,28 @@ The newest version is first. Each entry gives the plugin version, its date, the 
 
 | | |
 |---|---|
-| Plugin version | **1.0.0** |
-| Date | 5 December 2026 |
+| Plugin version | **1.1.0** |
+| Date | 8 December 2026 |
 | For Unreal Engine | 5.8 |
 | Platform | Windows (Win64) |
 | Save file format | 1 |
-| This documentation | Written for 1.0.0, last updated 5 December 2026 |
+| This documentation | Written for 1.1.0, last updated 8 December 2026 |
 
 To see which version you have: *Edit > Plugins*, search **Loto Save & Menu**; the version is under the plugin's name. It is also the `VersionName` in `LotoSave.uplugin`.
+
+## v1.1.0 (8 December 2026)
+
+**For UE:** 5.8
+
+| | |
+|---|---|
+| **New** | [Loading screen](/save-menu/loading-screen): New Game, Continue, Load, Start Over and Main Menu open their level behind a waiting page that fades away when the level is ready. On by default. |
+| **New** | Four ready loading styles: Classic, Cinematic, Minimal and Tips (with your own rotating tips). The picture keeps its shape on 16:9, ultrawide and 4:3 (Cover, Contain or Stretch). |
+| **New** | The Menu Styler shows the loading screen live and has a button for each style. |
+| **New** | Blueprint nodes *Open Level Behind Loading Screen*, *Show Loading Screen*, *Hide Loading Screen*, *Is Loading Screen Up* (92 nodes in all), and the console command `loto.Loading.Preview`. |
+| **Changed** | The plugin now needs only **Enhanced Input** (an engine plugin, enabled automatically). Control Rig and Full Body IK are no longer required. |
+| **Changed** | Unused demo assets were removed from the plugin (an Animation Blueprint, a Control Rig and extra mannequin animations). The demo plays as before. |
+| **Save files** | Saves made with 1.0.0 load as before. Save file format is still 1. |
 
 ## v1.0.0 (5 December 2026)
 

@@ -131,6 +131,10 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `IsLookYInverted` | pure | Loto\|Settings | True when the player ticked Invert Y in the settings page: flip the sign of your vertical look input. |
 | `GetMasterVolume` | pure | Loto\|Settings | The volume the player chose in the settings page, 0 to 1. The plugin already applies it to the sound engine. |
 | `IsRestoring` | pure | Loto\|Save | True from a LoadGame until the saved state has been applied to the new level. |
+| `OpenLevelBehindLoadingScreen` | callable | Loto\|Loading | Opens a level behind the loading screen of Project Settings > Loto Save & Menu > Loading Screen: the page shows, the level loads, and the page fades away once the level is ready. New Game, Continue and Load already use it; call it for your own level changes. With the loading screen off it is a plain |
+| `ShowLoadingScreen` | callable | Loto\|Loading | Shows the loading screen now. It leaves by itself after the next level has loaded; when no level is opened, call Hide Loading Screen. False when it cannot show (switched off, or nothing is drawn). |
+| `HideLoadingScreen` | callable | Loto\|Loading | Fades the loading screen away over the Loading Fade Seconds of the settings. |
+| `IsLoadingScreenUp` | pure | Loto\|Loading |  |
 | `ConsumeMenuSkip` | callable | Loto\|Save | True once right after New Game or Load reopened the level: a start menu should not show again. |
 | `GetPlayTime` | pure | Loto\|Save | Seconds played, across sessions of the loaded game. |
 | `SetSystemData` | callable | Loto\|Save | Data for systems without an actor (quests, money...): stored in the save under Key. |

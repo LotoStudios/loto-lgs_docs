@@ -17,6 +17,7 @@ Loto Save & Menu gives a single-player project a save system and the menus aroun
 | Loto Saveable component | Add it to an actor you want to persist: its variables marked **SaveGame** are saved and restored, optionally with its transform. |
 | Save points | An actor the player uses to rest. It saves the game and fires **On Rested**; healing or any other effect is your own logic wired to that event. |
 | Menus | Main menu over a live scene, pause, save and load pages, settings, game over. |
+| Loading screen | A waiting page between the menu and the level, with 4 ready styles: Classic, Cinematic, Minimal, Tips. See [Loading Screen](/save-menu/loading-screen). |
 | 10 menu styles | The built-in Default plus 9 Theme Data Assets. |
 | Loto Menu Styler | An editor panel that changes colours, fonts, sizes and texts with a live preview. |
 
@@ -24,14 +25,14 @@ Loto Save & Menu gives a single-player project a save system and the menus aroun
 
 | | |
 |---|---|
-| Plugin version | **1.0.0** (5 December 2026): [Update History](/save-menu/changelog) |
+| Plugin version | **1.1.0** (8 December 2026): [Update History](/save-menu/changelog) |
 | Engine | Unreal Engine 5.8 |
 | Platform | Windows (Win64). Other platforms are not tested. |
 | Game type | Single-player. Nothing is replicated. |
 | Code | Full C++ source; everyday use needs Blueprint only |
-| Dependencies | No other Loto plugin, no third-party plugin |
+| Dependencies | Enhanced Input (engine plugin, turned on automatically). No other Loto plugin, no third-party plugin |
 
-This documentation is written for version 1.0.0 and is updated with every plugin version.
+This documentation is written for version 1.1.0 and is updated with every plugin version.
 
 Read [Known Limitations](/save-menu/known-limitations) before you plan around World Partition, level streaming or multiplayer.
 

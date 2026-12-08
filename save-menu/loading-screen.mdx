@@ -1,0 +1,99 @@
+---
+title: "Loading Screen"
+description: "A waiting page between the menu and the level, with four ready styles. New in 1.1.0."
+---
+
+**New Game**, **Continue**, **Load**, **Start Over** and **Main Menu** open their level behind a loading screen. It fades away once the level is ready. It is on by default: there is nothing to set up.
+
+<Note>
+  The loading screen is new in version **1.1.0**. See [Update History](/save-menu/changelog).
+</Note>
+
+## The four styles
+
+Pick one in *Project Settings > Game > Loto Save & Menu > Loading Screen > Loading Style*, or with the **Loading style** buttons of the [Menu Styler](/save-menu/menu-styler).
+
+| Style | What it shows |
+|---|---|
+| **Classic** | Your picture, with "Loading..." and a turning wheel (or a bar) where *Loading Place* puts them. |
+| **Cinematic** | Your picture, the level's name and the words bottom left, a thin bar along the bottom edge. |
+| **Minimal** | No picture: a plain colour, the logo or the level's name, a ring and the words. |
+| **Tips** | Your picture under a dark veil; on the right a panel with the level's name and a tip that changes. |
+
+<Frame caption="Cinematic.">
+  <img src="/images/save-menu/loading-cinematic.jpg" alt="Cinematic loading screen" />
+</Frame>
+
+<Frame caption="Minimal.">
+  <img src="/images/save-menu/loading-minimal.jpg" alt="Minimal loading screen" />
+</Frame>
+
+<Frame caption="Tips.">
+  <img src="/images/save-menu/loading-tips.jpg" alt="Loading screen with tips" />
+</Frame>
+
+Picture, colours, words and times stay yours in every style.
+
+## Set it up
+
+<Steps>
+  <Step title="Pick a picture">
+    Set *Loading Image*. Empty: the menu look's *Screen Image* is used, or black when it has none.
+  </Step>
+  <Step title="Pick a style">
+    Set *Loading Style*: Classic, Cinematic, Minimal or Tips.
+  </Step>
+  <Step title="Name your levels">
+    Cinematic and Tips show the level's name. It comes from *Level Names* (group *Saving*): for example `Map_Village` shows as "The village". A level not listed there shows no name.
+  </Step>
+  <Step title="Write your tips">
+    For the Tips style, add lines to *Loading Tips*. One is shown, and the next every *Loading Tip Seconds* (6 by default).
+  </Step>
+  <Step title="Look at it">
+    In the Menu Styler press **Loading screen** beside the page buttons: the preview is live. In the game, type `loto.Loading.Preview` in the console to show it for a few seconds.
+  </Step>
+</Steps>
+
+## The picture keeps its shape
+
+*Loading Image Fit* says how the picture fills a screen of another shape (16:9, ultrawide, 4:3):
+
+| Fit | Result |
+|---|---|
+| **Cover** (default) | Fills the screen; what does not fit is cut off. Never deformed. *Loading Image Focus* chooses the point that stays on screen. |
+| **Contain** | The whole picture, with bands at the sides or at top and bottom. |
+| **Stretch** | Fills the screen and deforms the picture. |
+
+*Loading Image Shade* puts a dark veil over the picture, so the text reads on a bright one (0 = none, 1 = black).
+
+## Other options
+
+| Setting | What it does |
+|---|---|
+| *Loading Screen* | Turns the loading screen on or off. |
+| *Loading Indicator* | A turning wheel, a bar, or nothing. |
+| *Loading Place* | Where the words and the wheel (or bar) sit, in the Classic style. |
+| *Loading Look Colors* | On: the colours of the menu look. Off: your own *Loading Indicator Color* and *Loading Text Color*. |
+| *Loading Min Seconds* | The page stays at least this long, so a level that opens at once does not flash it (1 by default). |
+| *Loading Fade Seconds* | How long the page takes to fade away (0.6 by default). |
+| *Loading Widget Class* | A Widget Blueprint of yours shown in place of the built-in page. |
+| *Texts > Loading* | The words beside the wheel ("Loading..."). |
+
+The full list is in [Project Settings](/save-menu/project-settings).
+
+## Your own level changes
+
+To open any level behind the loading screen, call **Open Level Behind Loading Screen** on the Loto Save Subsystem.
+
+| Node | Does |
+|---|---|
+| `Open Level Behind Loading Screen` | Shows the page, opens the level, fades the page away when the level is ready. |
+| `Show Loading Screen` | Shows the page now. It leaves by itself after the next level has loaded. |
+| `Hide Loading Screen` | Fades the page away. |
+| `Is Loading Screen Up` | True while the page is on screen. |
+
+## Good to know
+
+- In a standalone or packaged game the wheel turns during the load. In the editor's Play the page stands still while the level loads.
+- With your own *Loading Widget Class*: the game does not tick while the level loads. Use Throbber or Circular Throbber widgets, not widget animations.
+- Loading itself is not asynchronous: the level is reopened behind the page.
