@@ -1,0 +1,67 @@
+---
+title: "With Save & Menu"
+description: "Use Loto Dialogue with Loto Save & Menu, with another save system, or with neither."
+---
+
+Loto Dialogue and Loto Save & Menu are two separate plugins. Each installs and works alone, and neither needs the other. This page is for the project that has both, or that has Dialogue and its own save system.
+
+## What is saved
+
+The dialogue system saves one thing: its **story flags** (`SetFlag:MetSmith` and the flags you set from Blueprint or the console). They live in the Loto Dialogue subsystem as `SaveGame` variables. The table, the camera and the screen are not saved: they are in your project and settings.
+
+A loaded game never resumes inside a conversation. If one is open when a game is loaded, or when a new game starts, it is closed.
+
+## With Loto Save & Menu
+
+Install both plugins and play. There is nothing to set up.
+
+| When | What happens |
+|---|---|
+| The player saves | The flags are stored in the save, with the rest of the game. |
+| The player loads | The flags come back. A character whose Start Row ends with `*` starts from the row its flags now allow. |
+| New Game | The flags are cleared. |
+
+This works because Loto Save & Menu saves every `SaveGame` variable of every Game Instance subsystem with no setup. The same rule is how you save your own systems: see the Quick Start of Save & Menu, [Save what matters](/save-menu/quick-start), and [Custom Game Data](/save-menu/custom-game-data). To add Save & Menu to a project that already has characters and a HUD, follow its [Integration](/save-menu/integration) page.
+
+### Test it from the console
+
+1. In Play, set a flag: `loto.Dialogue.Flag MetSmith`.
+2. Save: `loto.Save.Slot Test`.
+3. Clear the flag: `loto.Dialogue.Flag MetSmith 0`.
+4. Load: `loto.Save.Load Test`, then `loto.Dialogue.Flags`. The flag is listed again.
+
+### Things to know
+
+| Topic | What to do |
+|---|---|
+| Both use the **E** key by default | Dialogue's Talk prompt and a save point both answer E. Keep them out of each other's reach, or use Save's priorities and claims: see *Share the Use key* in [Input & Gamepad](/save-menu/input-gamepad). With your own interaction system, untick **Built In Use** in each plugin's settings and call each one's `Use` yourself. |
+| A save point during a conversation | Save's Input & Gamepad page suggests switching its Use key off during a dialogue: call **Set Enabled** (false) on the Loto Save Use Subsystem from **On Dialogue Started**, and (true) from **On Dialogue Ended**. |
+| Your own conditions and events | Words such as `Coins:3` and `Pay:3` belong to your game. Save the data they read as Save's [Custom Game Data](/save-menu/custom-game-data) page shows. |
+
+## With another save system
+
+Call two nodes on the Loto Dialogue subsystem:
+
+| Node | Does |
+|---|---|
+| **Export State** | Returns the saved state as JSON text. Put it in your save. |
+| **Import State** | Puts back what Export State returned. Call it after your game is loaded. |
+
+When a new game starts, call **Reset Flags**, and **End Dialogue** if a conversation is open.
+
+## With no save system
+
+Flags then last until the game closes. Everything else works as described in these pages.
+
+## Both plugins in one project: checklist
+
+| Check | Why |
+|---|---|
+| Both are ticked in **Edit > Plugins** | Each is its own plugin. |
+| The player has a way to save | Dialogue only holds the flags: the save itself is Save & Menu's job. |
+| A flag you rely on is set with `SetFlag:` and checked with `Flag:` | These are the words that are saved. |
+| The input mode after a conversation | **Input After Dialogue** in Project Settings decides it; a menu that paused the game meanwhile is never touched. |
+
+## Other Loto plugins
+
+Every Loto plugin works on its own. The Loto Action RPG Kit (Complete) contains every Loto system in one plugin, already wired together.

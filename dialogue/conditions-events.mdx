@@ -1,0 +1,58 @@
+---
+title: "Conditions and Events"
+description: "Lines that depend on the story, lines that change it, and words of your own."
+---
+
+The **Condition** column decides whether a row exists; the **Event** column says what a line causes. Both are plain words, several per cell separated by `;`.
+
+## Built in
+
+| Entry | Kind | Does |
+|---|---|---|
+| `SetFlag:X` / `ClearFlag:X` | event | Sets / clears story flag X (saved with the game) |
+| `Flag:X` or `HasFlag:X` | condition | Flag X is set |
+| `NotFlag:X` | condition | Flag X is not set |
+| `!Anything` | condition | Negates any condition, yours too: `!QuestCompleted:Q2` |
+
+Events run in order when their line appears. On the **last line** of a conversation they run right after it closes (**On Dialogue Ended** fires first), so a shop or a cutscene they open gets the screen.
+
+Flags are saved with the game: see [With Save & Menu](/dialogue/with-save-menu).
+
+## Words of your own
+
+Your game, or another Loto plugin, teaches the dialogue new words. The dialogue never calls your systems: they register with it.
+
+**Blueprint:** on the Loto Dialogue subsystem, **Register Condition** (bind a function that takes a String and returns a Boolean) and **Register Event** (bind an event that takes a String).
+
+**C++**, for example in your own Game Instance subsystem:
+
+```cpp
+void UMyDialogueBridge::Initialize(FSubsystemCollectionBase& Collection)
+{
+	ULotoDialogueSubsystem* Dialogue = Collection.InitializeDependency<ULotoDialogueSubsystem>();
+	Dialogue->RegisterCondition(TEXT("QuestActive"), [this](const FString& Args) { return MyQuests->IsActive(FName(*Args)); });
+	Dialogue->RegisterEvent(TEXT("GiveMoney"), [this](const FString& Args) { MyWallet->Add(FCString::Atoi(*Args)); });
+}
+```
+
+`Args` is everything after the first `:`, trimmed: `CompleteObjective:Q1.O4` gives `Q1.O4`. The demo room's merchant works this way: `Coins:3` and `Pay:3` are registered by the room's Game Mode.
+
+## Events nobody registered
+
+An event without a handler arrives at **On Dialogue Event** (Name, Args): handy for one-off Blueprint reactions. `OpenShop:Smithy` arrives as (OpenShop, Smithy).
+
+An unknown condition counts as false, also when negated with `!`, so a typo never shows what it guards. Both are logged once.
+
+## Other events to bind
+
+| Event | When |
+|---|---|
+| On Dialogue Started | A conversation begins (with the Speaker) |
+| On Line Shown | A line is on screen, with its choices |
+| On Cutscene Started / On Cutscene Ended | Around a row's Sequence |
+| On Dialogue Ended | The conversation closed; the last line's events run right after |
+| On Game UI Hidden | A conversation took the screen (true) or gave it back (false) |
+
+## Test words from the console
+
+`loto.Dialogue.Check <condition cell>` and `loto.Dialogue.Event <event cell>` run a cell without a conversation. See [Console Commands](/dialogue/console-commands).

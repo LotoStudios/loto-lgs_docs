@@ -1,0 +1,45 @@
+---
+title: "Cutscenes"
+description: "A Level Sequence between two lines of a conversation."
+---
+
+Put a Level Sequence in the **Sequence** column of a row. When the conversation reaches that row:
+
+1. The dialogue panel steps aside. The cinematic bars stay.
+2. The sequence plays.
+3. When it ends, the row's line appears.
+
+The Advance key (E, Space, gamepad A) skips the cutscene. The sequence of the next rows is loaded while the current line is read, so it starts without a hitch.
+
+## A cutscene with nothing to say
+
+A row with a Sequence and no Text is a cutscene only: the conversation goes on to its Next row by itself. So a cutscene can sit between any two lines, before the first, or after the last.
+
+```
+Name,Speaker,Text,Next,Event,Sequence
+GUARD_YES,Guard,"Then we never spoke.",GATE_OPENS,,
+GATE_OPENS,,,GUARD_END,OpenGate,/Game/Cinematics/LS_GateOpens.LS_GateOpens
+GUARD_END,Narrator (V.O.),"Some gates open only once.",,,
+```
+
+The row's Event cell runs as usual, when the row is reached.
+
+A sheet whose silent rows go round in a circle ends with an error instead of hanging.
+
+## Blueprint
+
+| Node | Does |
+|---|---|
+| On Cutscene Started / On Cutscene Ended | Events on the Loto Dialogue subsystem: duck the music, start your own effect |
+| Is In Cutscene | True while one plays |
+| Skip Cutscene | Ends it now and shows its line |
+| Set Cutscene (on the dialogue screen) | Called with true, then false. Override it in a screen of your own to animate the panel out and in; call the parent to keep the keys' behaviour. |
+
+To hide your HUD during cutscenes, see [Hide the HUD during a conversation](/dialogue/dialogue-screen#hide-the-hud-during-a-conversation): the HUD stays hidden for the cutscene too.
+
+## Good to know
+
+| Topic | Behaviour |
+|---|---|
+| No local player (a dedicated server) | No cutscene plays; the conversation runs as before |
+| A sheet without the column | Nothing changes: the column is optional |

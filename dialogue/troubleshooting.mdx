@@ -1,0 +1,75 @@
+---
+title: "Troubleshooting"
+description: "Symptoms, causes and fixes."
+---
+
+## Installing
+
+| Symptom | Cause and fix |
+|---|---|
+| "Missing modules... rebuild?" then the build fails | Visual Studio 2022 with the *Game development with C++* workload is needed when the editor rebuilds the plugin (zip install), also in a Blueprint-only project. |
+| The plugin's content is not in the Content Browser | Turn on **Settings > Show Plugin Content**, or use **Loto > Loto Dialogue: Open Demo Map** (also under **Tools > Loto Studios**). |
+| Errors about duplicate modules | The plugin is both in the engine and in the project's `Plugins` folder. Keep one copy. |
+| After an update the editor does not start | Delete the plugin's `Binaries` and `Intermediate` folders and rebuild. |
+
+## Talking to a character
+
+| Symptom | Cause and fix |
+|---|---|
+| No "E  Talk" prompt near the character | **Dialogue Table** or **Start Row** is empty, **Can Talk** is off, you are outside **Use Radius**, or **Built In Use** is off in Project Settings (your own interaction system must call `Use`). |
+| The prompt shows but nothing starts | No row is available: every row the Start Row can reach has a Condition that is false. Test it with `loto.Dialogue.Check <condition cell>`. |
+| Esc closes the play session in the editor | That is the editor's own key. **Backspace** leaves a conversation in the editor. |
+| The fourth choice cannot be picked with the 4 key | Your project's settings override **Choice Keys** with three keys: add the fourth. |
+| E starts the conversation and another system of yours at once | Untick **Built In Use** and call `Use` from your own system, or move the two out of each other's reach. |
+
+## The sheet
+
+| Symptom | Cause and fix |
+|---|---|
+| **Import Dialogue CSV** changes nothing and lists problems | That is the safety check: fix what it lists (a row name written twice, a row cut short, a quotation mark never closed, a Next or choice pointing at a row that does not exist) and import again. |
+| A choice is missing | The row it leads to has a Condition that is false. |
+| The conversation ends where it should go on | A **Next** pointing at a row whose Condition is false ends the conversation. |
+| A condition you wrote never holds | An unknown condition counts as false, also when negated with `!`. The Output Log (filter `LogLotoDialogue`) names it once: look for a typo or a missing **Register Condition**. |
+| An event does nothing | Nobody registered it. It arrives at **On Dialogue Event** and is logged once. |
+| A column of your own is ignored | That is intended. A column one or two letters away from ours ("Nexx") gives a warning. |
+| The same line starts every time | The Start Row has no `*`, or the first row of its prefix has no Condition. Put the most specific rows first and a fallback last. |
+| A scene hangs or ends with an error | A sheet whose silent rows (a Sequence and no Text) go round in a circle is stopped with an error. Check the Next of those rows. |
+
+## Voices and cutscenes
+
+| Symptom | Cause and fix |
+|---|---|
+| A line is silent | The path in the **Voice** column does not name a sound asset (use `/Game/Folder/Asset.Asset`), or the asset is not in the project. |
+| The demo voices are the wrong language or voice | They are English examples made with an AI voice generator. Point the Voice column at your own sounds: see [Voices](/dialogue/voices). |
+| Voices are too quiet or too loud | **Voice Volume** in Project Settings (group *Voice*), 1 = as recorded. |
+| A cutscene does not play | The path in **Sequence** is wrong, or there is no local player (a dedicated server plays no cutscene). |
+| E skips my cutscene | By design: the Advance key skips a cutscene. |
+
+## Screen and camera
+
+| Symptom | Cause and fix |
+|---|---|
+| My screen is not used | **Widget Class** in Project Settings is empty or points elsewhere. Any subclass of the built-in screen works. |
+| The Styler shows the built-in screen instead of a theme | The theme is not in the project: run `-run=LotoDialogueAssets -Overwrite` (see [Dialogue Screen](/dialogue/dialogue-screen#make-the-plugins-assets-again)). |
+| A Widget Blueprint of mine lost its pieces | Widgets with the screen's names (`NameText`, `LineText`...) are now the screen's own pieces: check their types match. |
+| My choice row is not filled | It needs a Button named `ChoiceButton` and a Text named `ChoiceText`. |
+| The text is hard to read in the bars | With **Text In Bars** and the Paper theme the unselected choices stay dark. Choose another theme or colours. |
+| The panel sits over the bar | **Panel Above Bars** is off, or your layout has a larger margin of its own. |
+| My HUD is still on screen | **Hide HUD During Dialogue** is off, the widget is in **Widgets To Keep** (or is a child of one), or it was added after the conversation started. |
+| The mouse is missing after a conversation | Set **Input After Dialogue** to *Game And UI*, or to *Untouched* and set the mode on **On Dialogue Ended**. |
+| The camera is in the wrong place | The shot is blocked by a wall and the camera took the next framing that works. See [Camera](/dialogue/camera). Try a different **Camera Offset** on the character. |
+| The camera frames the chest, not the face | **Head Socket** does not exist on the character: set the name of its head bone or socket. |
+| The camera does not move at all | **Cinematic Camera** is off in Project Settings, or **Use Camera** is off on the component. |
+| The picture is shaking or too still | Raise or lower **Camera Drift Distance** and **Camera Drift Angle**; 0 is perfectly still. |
+| Everything is sharp (or too soft) | **Background Blur** is 0 by default: raise it up to 1. |
+
+## Translations
+
+| Symptom | Cause and fix |
+|---|---|
+| A line shows in English after a new sheet | Its words changed: a translation is shown only while the words it was made for are the ones in the table. Translate it again. See [Translations](/dialogue/translations). |
+| Two tables share translations | They have the same name and the same row names. Give each table its own name. |
+
+## Still stuck
+
+Open the **Output Log** and filter by `LogLotoDialogue`: the plugin explains what it skipped. Then see [Support](/support).

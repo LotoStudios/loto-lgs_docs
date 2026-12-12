@@ -1,0 +1,44 @@
+---
+title: "Demo Room"
+description: "A room with four stations that shows every part of the plugin working."
+---
+
+Choose **Loto > Loto Dialogue: Open Demo Map** (the **Loto** menu on the editor's menu bar; the same command is also under **Tools > Loto Studios**), or open `Plugins > Loto Dialogue Content > Demo > Maps > L_LotoDialogue_Demo` (turn on *Show Plugin Content*), then press Play.
+
+Keys: WASD / left stick move, mouse / right stick look, **E / X** talk, **T** next dialogue screen (Blueprint, Paper, built in code), **C** automatic direction on and off.
+
+| Station | What to do | What it shows |
+|---|---|---|
+| 1. The traveller | Ask who he is, then ask about the bag | Choices, a choice hidden until another is picked, a greeting that changes at the second visit. He gives you three coins. |
+| 2. The merchant | Talk to him without coins, then with the three coins | A condition and two events that belong to *your game*, not to the plugin: `Coins:3`, `Pay:3`. The lantern can be bought only with the coins. |
+| 3. The guard | Answer his request | A short story whose answer opens the gate (`OpenGate`), or not. Come back afterwards: he remembers. |
+| 4. The milestone | Walk up and press E | A voice-over: no face, the camera holds. |
+
+Every line is voiced: see [Voices](/dialogue/voices). Every line of the room is a row of `Docs/Samples/DemoRoom.csv`: open it beside the room to see how each behaviour is written.
+
+## Copy and extend the room's objects
+
+Everything you talk to in the room is a Blueprint in `Content/Demo/Blueprints`. Duplicate one into your own folder, or drag it into a level of yours.
+
+| Blueprint | What it is | What you change |
+|---|---|---|
+| `BP_LotoDialogue_DemoNpc` | Somebody to talk to | Table and Start Row on its Loto Dialogue component, Body Color |
+| `BP_LotoDialogue_DemoMilestone` | A thing that is read: a voice-over, no camera | Mesh, table, Start Row, the prompt |
+| `BP_LotoDialogue_DemoGate` | The gate the guard opens | Travel, Seconds; the **Opened** event is the place for a sound or a light |
+| `BP_LotoDialogue_DemoCharacter` | The player of the room | Its keys |
+
+For a character without the demo's mannequin, start from `Content/Sample/BP_DialogueCharacter`: a plain Character made of the engine's basic shapes, with a Loto Dialogue component. To make it yours, duplicate it into your project, give it your Skeletal Mesh (the **Mesh** component) and delete Body, Head and Nose. The sheet its table came from is `Docs/Samples/SampleDialogue.csv`: a starting point for your own.
+
+The demo mannequin plays its animations straight on the mesh: no Animation Blueprint, no other plugin.
+
+## During a conversation
+
+| Key | Does |
+|---|---|
+| E, Space, Enter, left click, gamepad A | Show the whole line, then go on |
+| 1 2 3 4, arrows, D-pad, left stick, mouse | Pick a choice (E / A confirms) |
+| Esc, Backspace, gamepad B | Leave, where the line allows it |
+
+## Shipping without the room
+
+The room lives in two modules, `LotoDialogueDemo` and `LotoDialogueDemoBase`, and in `Content/Demo`. Nothing else uses them. To ship without it, delete those two `Source` folders, their two entries in `LotoDialogue.uplugin` and the `Content/Demo` folder.

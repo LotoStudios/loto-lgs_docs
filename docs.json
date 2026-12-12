@@ -71,6 +71,51 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "Dialogue",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["dialogue/overview", "dialogue/installation", "dialogue/quick-start", "dialogue/demo-room"]
+          },
+          {
+            "group": "Writing Conversations",
+            "pages": [
+              "dialogue/the-sheet",
+              "dialogue/conditions-events",
+              "dialogue/voices",
+              "dialogue/cutscenes",
+              "dialogue/translations"
+            ]
+          },
+          {
+            "group": "Screen and Camera",
+            "pages": ["dialogue/dialogue-screen", "dialogue/camera", "dialogue/styler"]
+          },
+          {
+            "group": "Developer Reference",
+            "pages": [
+              "dialogue/unreal-way",
+              "dialogue/blueprint-api",
+              "dialogue/cpp-api",
+              "dialogue/events",
+              "dialogue/project-settings",
+              "dialogue/console-commands",
+              "dialogue/with-save-menu"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "dialogue/troubleshooting",
+              "dialogue/faq",
+              "dialogue/known-limitations",
+              "dialogue/changelog",
+              "support"
+            ]
+          }
+        ]
       }
     ]
   },

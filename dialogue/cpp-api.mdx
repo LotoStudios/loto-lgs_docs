@@ -1,0 +1,50 @@
+---
+title: "C++ API"
+description: "Generated from the code: every C++ class, struct and enum of the plugin."
+---
+
+| Class | Kind | Module | Blueprint | What it does |
+|---|---|---|---|---|
+| `ALotoDialogueCamera` | Actor | LotoDialogue | - | The camera of a conversation, spawned by the dialogue subsystem: over the shoulder of the one listening onto the one speaking (both shots on the same side of the line between them), or a wide two-shot. Cuts between shots, holds its framing with a light hand-held drift (it does not copy the character |
+| `ULotoDialogueComponent` | Component | LotoDialogue | add in Blueprint | Makes any character (or object) talk: point it at a dialogue table and a start row. Near it the player sees "E Talk" (Project Settings > Game > Loto Dialogue); any interaction system can call Use instead. The character can say different things as the story advances: a Start Row ending with * (or the |
+| `ULotoDialogueClick` | Object | LotoDialogue | - | Routes one choice's clicks and hovers to the dialogue screen. |
+| `ULotoDialogueTable` | Object | LotoDialogue | yes | A dialogue table that remembers the order of its rows as written in the spreadsheet. A Start Row ending with * (SMITH_HELLO_*) tries the rows in that order, in the editor and in a packaged game alike: writers put the most specific greeting first and the fallback last. A plain Data Table of Loto Dial |
+| `ULotoDialogueTestProbe` | Object | LotoDialogue | - | Stands in for a game in the tests: it listens to the dialogue's events and writes down what it heard, in order. |
+| `ULotoDialogueSettings` | Project Settings page | LotoDialogue | - |  |
+| `ULotoDialogueSubsystem` | Subsystem | LotoDialogue | - | Runs the conversations: shows lines, checks conditions, runs events and stages the scene (dialogue screen, camera on whoever speaks, the player's controls held, the world keeps running). Other systems add their own condition and event prefixes (RegisterCondition, RegisterEvent) and hear what happens |
+| `ULotoDialogueUseSubsystem` | Subsystem | LotoDialogue | - | The built-in way to talk: the nearest character in reach with something to say shows its prompt and the Use keys start the conversation. Off when Project Settings > Loto Dialogue > Built In Use is unticked (another interaction system calls Use instead). |
+| `ULotoDialogueChoiceWidget` | Widget | LotoDialogue | - | One choice of a dialogue screen laid out as a Widget Blueprint (WBP_DialogueChoice is one). The screen makes a row per choice, fills it and tells it when it is the selected one. Name the pieces in the Designer as below; override the two events in the graph to animate or decorate a row. |
+| `ULotoDialogueUsePrompt` | Widget | LotoDialogue | - | "E Talk" at the bottom of the screen, built in code. |
+| `ULotoDialogueWidget` | Widget | LotoDialogue | - | The conversation on screen, built in code: letterbox bars, the speaker's name, the line typed out (any advance key shows it whole), the choices (keys 1-4, arrows / D-pad, mouse) and a hint of the keys. Reads the dialogue keys itself, so no input asset is needed. Words, colours and typing speed from  |
+| `ALotoDialogueDemoCharacter` | Actor | LotoDialogueDemo | - | The demo player: the mannequin of the Loto demos in third person. E / X talks to whoever is in reach (the plugin's own prompt and keys), T / LB changes the dialogue screen, C / RB turns the camera's auto direction on and off. |
+| `ALotoDialogueDemoGameMode` | Actor | LotoDialogueDemo | - | The demo room's game mode: set in its World Settings. While the room plays, the dialogue uses the screen and camera chosen with the room's keys, not the ones your project set in Project Settings (they come back when the room closes). It also plays the part of "your game": it keeps a purse of coins a |
+| `ALotoDialogueDemoGate` | Actor | LotoDialogueDemo | - | The gate the guard keeps: the event OpenGate, written in the table, slides it into the ground. |
+| `ALotoDialogueDemoHUD` | Actor | LotoDialogueDemo | - | The coins, the keys and which screen and camera are in use. Hidden while a conversation runs. |
+| `ALotoDialogueDemoNpc` | Actor | LotoDialogueDemo | - | Somebody to talk to in the demo room: the mannequin of the Loto demos in its own colour, standing where it is put, with a Loto Dialogue component. Table and start row are set on the component, per character. |
+| `ALotoDialogueDemoScreens` | Actor | LotoDialogueDemo | - | The dialogue screens the room's T key goes through, placed in the room: the map holds them, so a packaged game that cooks the room has them. An empty entry is the screen built in code. Add your own screen here to try it in the room. |
+| `ALotoDialogueDemoStone` | Actor | LotoDialogueDemo | - | A thing that is read, not a person: a block with a Loto Dialogue component whose lines are a voice-over, and no camera. |
+| `ULotoDialogueDemoBuildCommandlet` | Object | LotoDialogueDemo | - | Builds the demo map /LotoDialogue/Demo/Maps/L_LotoDialogue_Demo from code, in the arena of the Loto demos. Editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoDialogueDemoBuild Run it again after changing the layout below; the map is overwritten. The sample character comes from -run=Loto |
+| `ALotoDialogueDemoBaseBlock` | Actor | LotoDialogueDemoBase | - | A piece of the demo set: an engine shape with a demo material (Material) or the body material in a colour. |
+| `ALotoDialogueDemoBaseCharacter` | Actor | LotoDialogueDemoBase | - | The player of every Loto demo: the UE5 mannequin in third person (camera behind the shoulder, like the Combat demo). WASD / left stick move, mouse / right stick look, Space / A jump, E / X use the thing in reach. The input is made in code: a demo adds its own keys in AddInput and binds them in BindI |
+| `ALotoDialogueDemoBaseHUD` | Actor | LotoDialogueDemoBase | - | The HUD of every Loto demo, like a game's: counters, a prompt, a strip of keys. A demo gives its numbers in GetCounters and its own keys in GetKeyHints. |
+| `ALotoDialogueDemoBaseMarker` | Actor | LotoDialogueDemoBase | - | The green circle on the floor that marks a place to try something. |
+| `ALotoDialogueDemoBaseUsable` | Actor | LotoDialogueDemoBase | - | Something the demo player uses with the use key when it stands near it. |
+| `ULotoDialogueDemoBaseHudWidget` | Widget | LotoDialogueDemoBase | - | What the demo HUD draws, as a widget built in code: the product name top left, the counters top right, and at the bottom the prompt of the thing in reach over a strip of keys (keyboard or gamepad names, whichever is in use). Text is drawn at its own size, so it stays sharp on any screen. |
+| `ULotoDialogueImport` | Blueprint function library | LotoDialogueEditor | - | Brings the writers' spreadsheet (a CSV) into a table of dialogue lines, all or nothing: the sheet is read aside and checked first, and the table changes only when nothing is wrong. A sheet with a mistake leaves the table exactly as it was, lines and order, and says what to fix. On a Loto Dialogue Ta |
+| `ULotoDialogueAssetsCommandlet` | Object | LotoDialogueEditor | - | Makes the plugin's own assets from code, so they can be made again the same at any time: the dialogue screen as Widget Blueprints, in two themes (/LotoDialogue/UI/WBP_Dialogue + WBP_DialogueChoice, and /LotoDialogue/UI/Paper/WBP_Dialogue_Paper + WBP_DialogueChoice_Paper), and the sample: a conversat |
+| `ULotoDialogueStylerClick` | Object | LotoDialogueEditor | - | Routes one button of the styler to what it does. |
+| `ULotoDialogueTableFactory` | Object | LotoDialogueEditor | - | Content Browser > Add > Miscellaneous > Loto Dialogue Table: an empty table of dialogue lines, ready for a CSV. |
+| `ULotoDialogueStylerWidget` | Widget | LotoDialogueEditor | - | The Loto Dialogue Styler: an Editor Utility Widget (Loto > Loto Dialogue Styler on the menu bar, or run EUW_LotoDialogueStyler) that shows every colour, size, word, key and camera value of the conversations beside a live preview of the dialogue screen. Changes show at once; Save To Project writes th |
+
+### Structs and enums (8)
+
+| Type | Kind | Module | What it is |
+|---|---|---|---|
+| `ELotoDialogueInputAfter` | Enum | LotoDialogue | What the player's mouse and input mode are when a conversation ends. |
+| `FLotoDialogueChoice` | Struct | LotoDialogue | A choice on screen. |
+| `FLotoDialogueEntry` | Struct | LotoDialogue | Where a character's conversation may start, tried in order. |
+| `FLotoDialogueLine` | Struct | LotoDialogue | One line of a conversation: one row of the writers' spreadsheet, whose Name column is the row name. Up to four choices; a line without Next and without choices closes the conversation. Event and Condition take several entries separated by " |
+| `FLotoDialogueState` | Struct | LotoDialogue | What the dialogue system saves. |
+| `FLotoDialogueStyle` | Struct | LotoDialogue | Colours and sizes of the dialogue screens. |
+| `FLotoDialogueTexts` | Struct | LotoDialogue | Every word the dialogue screens show besides the table's own lines. English by default; translate here or with Unreal's localization. |
+| `FLotoDialogueView` | Struct | LotoDialogue | The line on screen, ready to show: what the built-in dialogue screen (or your own) displays. |

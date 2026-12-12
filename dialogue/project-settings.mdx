@@ -1,0 +1,44 @@
+---
+title: "Project Settings"
+description: "Generated from the code: every field of the plugin's Project Settings page."
+---
+
+Edit > Project Settings > Game > the page named below. Values are stored in your project's `Config/DefaultGame.ini`.
+
+### Loto Dialogue (`ULotoDialogueSettings`)
+
+| Field | Group | Type | Default | What it does |
+|---|---|---|---|---|
+| `Texts` | Dialogue | `FLotoDialogue` | - |  |
+| `Style` | Dialogue | `FLotoDialogue` | - |  |
+| `TypingSpeed` | Dialogue | `float` | `45.f` | Letters per second of the typewriter; 0 shows each line at once. |
+| `PlayerSpeakers` | Speakers | `TArray<FString>` | `{ TEXT("Player") }` | Speaker names that mean the player (case does not matter): the camera turns to the player on their lines. |
+| `NarrationMarkers` | Speakers | `TArray<FString>` | `{ TEXT("(V.O.)"), TEXT("(v.f.c.)") }` | A Speaker ending with one of these is a voice-over: italic, shown without the marker, and the camera holds. |
+| `bBuiltInUse` | Use | `bool` | `true` | Talking works out of the box: near a character a prompt shows and the Use Keys start the conversation. Turn it off when your own interaction system calls Use on the Loto Dialogue component. |
+| `UseKeys` | Use | `TArray<FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
+| `bCinematicCamera` | Camera | `bool` | `true` | The dialogue camera frames whoever speaks; off = the game's camera stays. Characters can opt out one by one. |
+| `bAutoDirection` | Camera | `bool` | `false` | The dialogue camera directs scenes with two people by itself: it opens wide when both faces can be seen, cuts to whoever speaks, keeps the framing while the same person goes on, and falls back to a framing that works when a wall is in the way. The Camera column still wins. Off = every line gets the  |
+| `CameraBlendTime` | Camera | `float` | `0.6f` | Seconds to blend from the game's camera to the dialogue camera and back. |
+| `CameraFieldOfView` | Camera | `float` | `40.f` |  |
+| `CameraDistance` | Camera | `float` | `1.f` | How far the dialogue camera stands, as a multiple of each character's Camera Offset: 1 = as authored, 1.5 = half as far again (more of the bodies and of the place in the picture). Walls still stop it. |
+| `CameraReframeDistance` | Camera | `float` | `35.f` | The camera holds its framing while the two breathe, sway or shift their weight, and frames again only when a head has moved further than this from where it was when the shot was set. |
+| `CameraDriftDistance` | Camera | `float` | `0.6f` | Hand-held life of the dialogue camera: how far it drifts. 0 = perfectly still. |
+| `CameraDriftAngle` | Camera | `float` | `0.25f` | Hand-held life of the dialogue camera: how much it turns. 0 = perfectly still. |
+| `CameraDriftSpeed` | Camera | `float` | `0.25f` | How fast the hand-held drift moves (cycles per second, roughly). |
+| `HeadSocket` | Camera | `FName` | `TEXT("head")` | Bone or socket the camera aims at; characters without it are framed at eye height. |
+| `WideShotFrame` | Camera | `float` | `0.5f` | How much of the frame's width the two heads take in a wide shot: lower = the camera stands further back and both bodies are in the picture. 0.5 is a good value for full figures. |
+| `BackgroundBlur` | Camera | `float` | `0.f` | How strongly the dialogue camera blurs what is behind (and in front of) the one it frames, as a lens does: 0 = everything sharp (as before), 1 = a strong blur. The focus stays on the face of who is framed. |
+| `VoiceVolume` | Voice | `float` | `1.f` | How loud the recorded voices of the Voice column play (1 = as recorded). |
+| `AdvanceKeys` | Keys | `TArray<FKey>` | `{ EKeys::E, EKeys::SpaceBar, EKeys::Enter, EKeys::Gamepad_Fa` | Show the whole line, then go on. Mouse buttons count only where there are no choices to click. |
+| `UpKeys` | Keys | `TArray<FKey>` | `{ EKeys::Up, EKeys::Gamepad_DPad_Up, EKeys::Gamepad_LeftStic` |  |
+| `DownKeys` | Keys | `TArray<FKey>` | `{ EKeys::Down, EKeys::Gamepad_DPad_Down, EKeys::Gamepad_Left` |  |
+| `ChoiceKeys` | Keys | `TArray<FKey>` | `{ EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four }` | Pick the first, second, third, fourth choice at once. |
+| `LeaveKeys` | Keys | `TArray<FKey>` | `{ EKeys::Escape, EKeys::BackSpace, EKeys::Gamepad_FaceButton` | Esc stops a play session inside the editor, so Backspace leaves there too. |
+| `WidgetClass` | Screen | `TSoftClassPtr<ULotoDialogueWidget>` | - | The dialogue screen; any subclass of the built-in one works. Empty = the built-in one. |
+| `WidgetZOrder` | Screen | `int32` | `50` | Above the game's HUD, below its menus. The use prompt sits one lower. |
+| `bPanelAboveBars` | Screen | `bool` | `true` | The panel sits above the lower cinematic bar instead of over it. A margin of your own layout that is larger is kept. |
+| `bTextInBars` | Screen | `bool` | `false` | Cinema subtitles: the name, the line, the choices and the keys are written inside the lower cinematic bar, centred, with no panel behind them. The bar grows by itself to hold them, up to Text In Bars Max Height. Off by default; when on, Panel Above Bars is not used. |
+| `TextInBarsMaxHeight` | Screen | `float` | `0.36f` | How tall the lower bar may grow to hold the text, as a part of the screen's height. Taller text goes over the picture. |
+| `InputAfterDialogue` | Screen | `ELotoDialogueInputAfter` | `ELotoDialogueInputAfter::Auto` | The mouse and the input mode the player gets back when a conversation ends. A menu that paused the game meanwhile is never touched. |
+| `bHideHUDDuringDialogue` | Screen | `bool` | `false` | Hides the game's own interface (every widget on the viewport and the HUD actor's drawing) while a conversation or its cutscenes play, and gives each piece back as it was when the conversation ends. Off by default: projects that already hide their HUD themselves see no change. |
+| `WidgetsToKeep` | Screen | `TArray<TSoftClassPtr<UUserWidget>>` | - | Widgets that stay on screen with Hide HUD During Dialogue: these classes and their children (subtitles, a fade, a pause menu). |

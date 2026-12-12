@@ -1,0 +1,100 @@
+---
+title: "Blueprint API"
+description: "Generated from the code: every Blueprint node, grouped by class."
+---
+
+Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = a function you can override in a Blueprint child.
+
+### ALotoDialogueDemoGate
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `Open` | callable | Loto\|Dialogue Demo |  |
+| `IsOpen` | pure | Loto\|Dialogue Demo |  |
+| `ReceiveOpened` | event (override in Blueprint) | Loto\|Dialogue Demo | The gate has started to open: in its Blueprint, wire here a sound, a light, a camera shake. |
+
+### ALotoDialogueDemoGameMode
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `NextScreen` | callable | Loto\|Dialogue Demo | The next dialogue screen: used from the next conversation on. |
+| `ResetRoom` | callable | Loto\|Dialogue Demo | Back to the first screen and auto direction on, as the room starts. |
+| `GetScreenName` | pure | Loto\|Dialogue Demo | The name of the screen in use, for the HUD. |
+| `ToggleAutoDirection` | callable | Loto\|Dialogue Demo |  |
+
+### ULotoDialogueImport
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ImportCsvText` | callable | Loto\|Dialogue\|Editor | Replaces every row of the table with the rows of the CSV text. Returns false, and changes nothing, when the text cannot be read, has no rows, repeats a row name, leaves a quotation mark open or points at rows that do not exist. Out Problems lists what was found: lines starting with "Error:" stopped  |
+| `ImportCsvFile` | callable | Loto\|Dialogue\|Editor | The same, from a .csv file (UTF-8, with or without BOM). |
+| `CanImportInto` | pure | Loto\|Dialogue\|Editor | A Data Table or a Loto Dialogue Table whose rows are dialogue lines. Other kinds of table are left alone. |
+| `ValidateTable` | callable | Loto\|Dialogue\|Editor | Checks a table without changing it. Returns true when no line starts with "Error:". |
+
+### ULotoDialogueChoiceWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetChoice` | event (override in Blueprint) | Loto\|Dialogue | Fills the row: Index counts from 0, Label is the text as the screen lists it ("2. Pay the toll"). |
+| `SetSelected` | event (override in Blueprint) | Loto\|Dialogue | The row is, or is no longer, the selected one. Style holds the colours of the screen that owns the row. |
+| `GetChoiceIndex` | pure | Loto\|Dialogue |  |
+
+### ULotoDialogueComponent
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `CanUse` | callable | Loto\|Dialogue | User may start a conversation now: the character is willing, has something to say, and no conversation is running. |
+| `Use` | callable | Loto\|Dialogue | Starts the conversation with User (usually the player's pawn). |
+| `GetUsePrompt` | pure | Loto\|Dialogue |  |
+| `GetEntryRow` | callable | Loto\|Dialogue | The row the conversation would start from now; None = nothing to say. |
+
+### ULotoDialogueSubsystem
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `StartDialogue` | callable | Loto\|Dialogue | Starts a conversation at StartRow (ending it with * starts from the first available row with that prefix). Speaker is the character the player talks to; null = narration only, the camera stays. Listener defaults to the first local player's pawn. False when no row is available or a conversation is al |
+| `Advance` | callable | Loto\|Dialogue | Goes on from a line without choices: its Next row, or the end. |
+| `Choose` | callable | Loto\|Dialogue | Picks one of the choices on screen (0 = the first shown). |
+| `Leave` | callable | Loto\|Dialogue | What Esc / B do: pick the choice that ends the conversation, or close its last line. False where the line does not allow it. |
+| `EndDialogue` | callable | Loto\|Dialogue | Closes the conversation now and gives the controls back. The last line's events still run. |
+| `IsInDialogue` | pure | Loto\|Dialogue |  |
+| `IsBusy` | pure | Loto\|Dialogue | A conversation is running or has just ended (the key that closed it must not open it again). |
+| `IsInCutscene` | pure | Loto\|Dialogue | A cutscene (the Sequence column of the current line) is playing: the line appears when it ends. |
+| `SkipCutscene` | callable | Loto\|Dialogue | Ends the cutscene now and shows its line. Advance does the same while one plays. |
+| `GetCurrentLine` | pure | Loto\|Dialogue | The line on screen; empty outside conversations. |
+| `GetSpeaker` | pure | Loto\|Dialogue | The character being talked to, if any. |
+| `FindEntryRow` | callable | Loto\|Dialogue | The row a conversation would start from: the first Entry that holds, or StartRow when there are none. None = nothing to say. |
+| `IsRowAvailable` | callable | Loto\|Dialogue | The row exists and its Condition holds. |
+| `CheckCondition` | callable | Loto\|Dialogue | Evaluates a Condition cell: entries separated by ";" must all hold, "!" in front negates one. Empty = true. A word nobody registered (a typo, a system that is not there) fails with or without "!": it never shows what it guards. |
+| `RunEvents` | callable | Loto\|Dialogue | Runs an Event cell: entries separated by ";", in order. |
+| `RegisterConditionHandler` | callable | Loto\|Dialogue | Blueprint version of RegisterCondition: bind a function that takes the arguments (String) and returns a Boolean. |
+| `RegisterEventHandler` | callable | Loto\|Dialogue | Blueprint version of RegisterEvent: bind an event that takes the arguments (String). |
+| `Unregister` | callable | Loto\|Dialogue | Removes the condition and the event registered under Prefix. |
+| `SetFlag` | callable | Loto\|Dialogue |  |
+| `HasFlag` | pure | Loto\|Dialogue |  |
+| `ResetFlags` | callable | Loto\|Dialogue |  |
+| `ExportState` | callable | Loto\|Dialogue | The saved state as JSON, for other save systems. |
+| `ImportState` | callable | Loto\|Dialogue | Puts back what ExportState returned. |
+| `HideGameUI` | callable | Loto\|Dialogue | Hides the widgets on this player's viewport (but the dialogue screen and the Widgets To Keep of the settings) and the HUD actor's drawing, remembering how each was. The conversation calls it when Hide HUD During Dialogue is on; call it yourself for a cutscene of your own. |
+| `RestoreGameUI` | callable | Loto\|Dialogue | Gives back what Hide Game UI hid, each as it was. A widget the game changed meanwhile is left alone. |
+| `IsUsingGamepad` | pure | Loto\|Dialogue | Whether the player last used a gamepad: hints and prompts show its buttons. |
+
+### ULotoDialogueTable
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetOrderedRowNames` | pure | Loto\|Dialogue | The row names of any dialogue table in the order a Start Row ending with * tries them: the remembered order for a Loto Dialogue Table (rows added since come last), the table's own order for a plain Data Table. |
+| `GetRowOrder` | pure | Loto\|Dialogue | The order as remembered. |
+| `SetRowOrder` | callable | Loto\|Dialogue | Remembers this order (the spreadsheet's). Names that are not rows are skipped; rows left out come last. |
+| `CaptureRowOrder` | callable | Loto\|Dialogue | Remembers the rows in the order the table holds them now: right after an import, the spreadsheet's. Saving the table in the editor does this by itself when its rows were moved, added or reimported since the order was last remembered; an order given with Set Row Order is kept as long as the table its |
+
+### ULotoDialogueWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ShowLine` | callable | Loto\|Dialogue | Shows a line (the dialogue subsystem calls it). |
+| `SkipTyping` | callable | Loto\|Dialogue | Shows the whole line at once. |
+| `IsTyping` | pure | Loto\|Dialogue |  |
+| `SetCutscene` | event (override in Blueprint) | Loto\|Dialogue | A cutscene starts (true) or has ended (false): the panel steps aside and comes back, the bars stay. While it plays the Advance and Leave keys skip it. Override it in a Widget Blueprint (Set Cutscene) to animate your own layout out and in; call the parent to keep the keys' behaviour. |
+| `Close` | callable | Loto\|Dialogue | Bars out, then off the screen. |
+| `GetStyle` | pure | Loto\|Dialogue | The colours and sizes this screen uses: its own when Use Own Style is on, else the project's. |

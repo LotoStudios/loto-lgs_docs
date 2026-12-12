@@ -1,0 +1,70 @@
+---
+title: "Quick Start"
+description: "From install to a character that talks, in 10 minutes."
+---
+
+Unreal Engine 5.8, Windows. No C++, no widget assets and no input assets needed.
+
+## 1. Install (1 minute)
+
+1. Epic Games Launcher: **Fab Library > Loto Dialogue > Install to Engine** (5.8).
+2. **Edit > Plugins**, search **Loto**, tick **Loto Dialogue**, restart the editor.
+
+To see a conversation before you write one, choose **Loto > Loto Dialogue: Open Demo Map** and press Play ([Demo Room](/dialogue/demo-room)). Or, in the Content Browser, tick **Settings > Show Plugin Content**, open **Loto Dialogue Content > Sample** and drag **BP_DialogueCharacter** into any level. Play and walk up to it: a greeting that changes at the second visit, four choices (one hidden until another is picked) and a close-up. It needs nothing but this plugin.
+
+For a zip install see [Installation](/dialogue/installation).
+
+## 2. Write the lines (3 minutes)
+
+In Excel or Google Sheets, then save as CSV (UTF-8):
+
+```
+Name,Speaker,Text,Next,Choice1Text,Choice1Next,Choice2Text,Choice2Next,Choice3Text,Choice3Next,Event,Condition
+SMITH_HELLO_01,Smith,"Back again? The forge is hot.",,"Can you fix my sword?",SMITH_FIX_01,"Nothing, thanks",,,,,Flag:MetSmith
+SMITH_HELLO_02,Smith,"A new face. I make swords, not friends.",SMITH_HELLO_03,,,,,,,,
+SMITH_HELLO_03,Player,"Then let's talk swords.",,,,,,,,SetFlag:MetSmith,
+SMITH_FIX_01,Smith,"Leave it on the anvil.",,,,,,,,,
+```
+
+Every column is explained in [Writing the Sheet](/dialogue/the-sheet).
+
+## 3. Import it (1 minute)
+
+Drag the CSV into the Content Browser and pick **Loto Dialogue Line** as the row type. Reimport whenever the writers change the sheet. For a safer import that changes nothing when the sheet has a mistake, right-click the table > **Import Dialogue CSV...** (see [Writing the Sheet](/dialogue/the-sheet#importing-safely)).
+
+## 4. Make a character talk (2 minutes)
+
+1. Select the character in your level.
+2. **Add Component > Loto Dialogue**.
+3. Set **Dialogue Table** to the table and **Start Row** to `SMITH_HELLO_*`.
+
+The `*` picks the first row whose Condition holds, so the second visit starts elsewhere.
+
+## 5. Play (1 minute)
+
+Walk up: "E  Talk" appears at the bottom of the screen. Press **E** (gamepad: X, the left face button). The camera frames whoever speaks, letterbox bars slide in, the text types out. During the conversation the player's movement and combat stop; the world keeps running.
+
+| Key | Does |
+|---|---|
+| E, Space, Enter, left click, gamepad A | Show the whole line, then go on |
+| 1 2 3 4, arrows, D-pad, left stick, mouse | Pick a choice (E / A confirms) |
+| Esc, Backspace, gamepad B | Leave, where the line allows it |
+
+In the editor press **Backspace** to leave, because Esc stops the play session.
+
+## 6. Connect your game (2 minutes)
+
+Events and conditions are plain words in the sheet. Built in: `SetFlag:X`, `ClearFlag:X`, `Flag:X`, `NotFlag:X`, and `!` to negate. Teach it your own words with **Register Event** and **Register Condition** on the Loto Dialogue subsystem (for example `GiveMoney:40` or `QuestActive:Q2`), or catch any unknown event in **On Dialogue Event**. See [Conditions and Events](/dialogue/conditions-events).
+
+## 7. Make it yours
+
+| You want | Go to |
+|---|---|
+| A voice for every line | [Voices](/dialogue/voices) |
+| A Level Sequence between two lines | [Cutscenes](/dialogue/cutscenes) |
+| Other languages | [Translations](/dialogue/translations) |
+| Another look, words and keys | [Dialogue Styler](/dialogue/styler) and [Dialogue Screen](/dialogue/dialogue-screen) |
+| Other shots, a calmer camera, blurred background | [Camera](/dialogue/camera) |
+| Your own HUD out of the way | [Dialogue Screen](/dialogue/dialogue-screen#hide-the-hud-during-a-conversation) |
+
+Next: [the manual](/dialogue/overview), [the reference](/dialogue/blueprint-api) (every node and setting), [the FAQ](/dialogue/faq).

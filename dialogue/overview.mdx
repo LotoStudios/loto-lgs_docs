@@ -1,0 +1,78 @@
+---
+title: "Dialogue"
+description: "Conversations written in a spreadsheet, played with a cinematic camera, voices and cutscenes, for single-player Unreal Engine games."
+---
+
+Loto Dialogue plays conversations that writers keep in a spreadsheet. One component makes any character talk. The camera frames whoever speaks, the text types out, the player picks among up to four choices, and plain words in two columns decide what a line needs and what it causes.
+
+No widget assets, no input assets: the dialogue screen is built in code and styled from Project Settings. You can also restyle it as a Widget Blueprint.
+
+## What is in it
+
+| Piece | What it does |
+|---|---|
+| The sheet | One row per line: speaker, text, next row, choices, condition, event. Written in Excel or Google Sheets, imported as CSV. |
+| Loto Dialogue component | Add it to a character: table, start row, prompt, how the two face each other. |
+| Dialogue screen | Letterbox bars, typed text, choices with keyboard, mouse and gamepad. Built in code, or a Widget Blueprint you restyle. Optional cinema subtitles inside the bars, optional hiding of your HUD. |
+| Cinematic camera | Over-the-shoulder shots, reaction shots, wide and close, a steady hand-held feel, optional background blur and automatic direction for two people. |
+| Conditions and events | `Flag:MetSmith`, `SetFlag:MetSmith`, and your own words (`Coins:3`, `OpenShop:Forge`) registered from Blueprint or C++. |
+| Voices | A sound per line, played from whoever speaks, with a volume setting. |
+| Cutscenes | A Level Sequence per line, played before the line appears. |
+| Story flags | Saved with the game by Loto Save & Menu, or by any save system through two nodes. See [With Save & Menu](/dialogue/with-save-menu). |
+| Loto Dialogue Styler | An editor panel with every colour, size, word and key beside a live preview. |
+| Demo room | Four characters to walk up to, each showing one part of the plugin, fully voiced. |
+
+## At a glance
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** (first release): [Update History](/dialogue/changelog) |
+| Engine | Unreal Engine 5.8 |
+| Platform | Windows (Win64). Other platforms are not tested. |
+| Game type | Single-player. Nothing is replicated. |
+| Code | Full C++ source; everyday use needs the spreadsheet and Blueprint only |
+| Dependencies | Enhanced Input (engine plugin, turned on automatically). No other Loto plugin, no third-party plugin |
+
+This documentation is written for version 1.0.0 and is updated with every plugin version.
+
+Read [Known Limitations](/dialogue/known-limitations) before you plan around multiplayer or more than four choices.
+
+## Two ways to work
+
+Everything can be done the spreadsheet way or the classic Unreal way; they mix freely. See [The Unreal Way](/dialogue/unreal-way).
+
+| You want to... | Spreadsheet way | Classic Unreal way |
+|---|---|---|
+| Write lines | CSV, **Import Dialogue CSV** | Edit the Data Table rows in the editor |
+| Restyle the screen | Loto Dialogue Styler | Project Settings, or your own Widget Blueprint |
+| React to the story | Words in the Event column | **On Dialogue Event**, **On Line Shown** in Blueprint |
+| Start a conversation | The component and the Talk prompt | The **Start Dialogue** node |
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/dialogue/installation">
+    From Fab or from a zip, into a new or existing project.
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/dialogue/quick-start">
+    Ten minutes from install to a character that talks.
+  </Card>
+  <Card title="Demo Room" icon="door-open" href="/dialogue/demo-room">
+    Press Play and talk to four characters.
+  </Card>
+  <Card title="Writing the Sheet" icon="table" href="/dialogue/the-sheet">
+    Every column, with examples.
+  </Card>
+  <Card title="Conditions and Events" icon="code-branch" href="/dialogue/conditions-events">
+    Lines that depend on the story, and lines that change it.
+  </Card>
+  <Card title="Camera" icon="video" href="/dialogue/camera">
+    Shots, framing, blur and automatic direction.
+  </Card>
+  <Card title="With Save & Menu" icon="plug" href="/dialogue/with-save-menu">
+    Using Dialogue with Loto Save & Menu, or with any save system.
+  </Card>
+  <Card title="Known Limitations" icon="triangle-exclamation" href="/dialogue/known-limitations">
+    What is not supported.
+  </Card>
+</CardGroup>

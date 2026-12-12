@@ -1,0 +1,81 @@
+---
+title: "Camera"
+description: "Over-the-shoulder shots, the Camera column, framing, distance, a steady hand-held feel, background blur and automatic direction."
+---
+
+During a conversation with a character the view goes to a dialogue camera and comes back when it ends. It frames whoever speaks, cuts between shots, follows small moves, and never ends up inside a wall.
+
+Turn it off for one character with **Use Camera** on the component, or for the project with **Cinematic Camera** in the settings (off = the game's camera stays). All camera settings are in **Project Settings > Game > Loto Dialogue**, group *Camera*, and in the [Styler](/dialogue/styler).
+
+## The Camera column
+
+| Value | Shot |
+|---|---|
+| *(empty)* or `Speaker` | Over the shoulder, on whoever speaks |
+| `Listener` | The one who listens: a reaction shot |
+| `Wide` | Both |
+| `Close` | The same angle, nearer |
+| `Solo` | The one speaking alone, from the front |
+| `Narration` | A voice-over: the camera holds |
+
+## Where the camera looks
+
+The camera aims at the head of the one it frames: the bone or socket named in **Head Socket** (default `head`). A character without it is framed at eye height.
+
+When a character's own mesh is hidden and it wears another body, the camera takes the highest Head Socket among the visible skeletal meshes on the character and on the actors attached to it. A MetaHuman on a gameplay skeleton is framed at the face people see, not at the chest.
+
+A shot of one person is used only if the face is turned to the camera at least in profile and the other one's body is not between the camera and the mouth. Otherwise the camera takes the usual way out: wide with both faces, then the speaker alone from the front.
+
+## Camera settings
+
+| Setting | Default | What it does |
+|---|---|---|
+| Cinematic Camera | on | The dialogue camera frames whoever speaks. Off = the game's camera stays. |
+| Auto Direction | off | The camera directs scenes with two people by itself (below). |
+| Camera Blend Time | 0.6 s | Seconds to blend from the game's camera to the dialogue camera and back. |
+| Camera Field Of View | 40 | Field of view of the dialogue camera (10 to 120). |
+| Camera Distance | 1 | How far the camera stands, as a multiple of each character's **Camera Offset**. 1 = as set, 1.5 = half as far again, so more of the bodies and the place are in the picture. 0.5 to 4. Walls still stop it. |
+| Wide Shot Frame | 0.5 | How much of the frame's width the two heads take in a wide shot (0.2 to 0.9). Lower = the camera stands further back and both bodies are in the picture. 0.5 is a good value for full figures. |
+| Head Socket | `head` | Bone or socket the camera aims at. |
+| Camera Reframe Distance | 35 cm | See below. |
+| Camera Drift Distance | 0.6 cm | See below. |
+| Camera Drift Angle | 0.25 deg | See below. |
+| Camera Drift Speed | 0.25 | See below. |
+| Background Blur | 0 | See below. |
+
+Each character also has a **Camera Offset** on its Loto Dialogue component: the over-the-shoulder framing, X along the line (negative = behind the listener), Y sideways, Z up. Camera Distance multiplies it, so you can move every shot back or forward from one place instead of editing each character.
+
+## A steady camera with a hand-held feel
+
+The camera holds the framing it set at the cut. It does not copy the idle animation of the characters one to one, so breathing and swaying do not shake the picture. It adds a light hand-held drift of its own, and frames again only when a head has moved more than **Camera Reframe Distance** from where it was.
+
+| Setting | Range | Does |
+|---|---|---|
+| Camera Reframe Distance | 0 and up, in cm | Frame again only when a head has moved further than this from where it was when the shot was set |
+| Camera Drift Distance | 0 to 10 cm | How far the hand-held drift moves the camera. 0 = still |
+| Camera Drift Angle | 0 to 5 deg | How much the drift turns the camera. 0 = still |
+| Camera Drift Speed | 0.01 to 3 | How fast it drifts, in cycles per second, roughly |
+
+Set Drift Distance and Drift Angle to 0 for a perfectly still camera.
+
+## Background blur
+
+**Background Blur** (0 to 1, default 0) makes the picture behind the one who speaks soft, with the strength set from the settings. 0 = everything sharp; 1 = a strong blur.
+
+The dialogue camera behaves as a lens. The focus follows the face of who is framed. In a wide shot it sits at the point between the two faces, and the blur is halved. A cut refocuses at once, and what is nearer or further goes soft. The value drives the lens aperture (f/8 to f/1.2) and the sensor width (24.89 to 60 mm).
+
+## Automatic direction
+
+Off by default: every line gets the plain over-the-shoulder shot on whoever speaks, unless the Camera column says otherwise. Turn on **Auto Direction** and the camera directs a scene with two people by itself, in one sober style. In the demo room, **C** turns it on and off.
+
+1. What you write in the Camera column wins, when that framing has room where the two stand.
+2. The first spoken line opens wide, when both faces can be seen.
+3. A new speaker gets the plain shot; shot and reverse shot stay on the same side of the two.
+4. While the same person goes on, the framing is kept (a wide opening stays wide until the other answers).
+5. A close-up only when you ask for it: `Close`, `Listener` and `Solo` last one line.
+
+When a wall leaves no room for a shot (someone with their back against it), the camera takes the next framing that works: the plain shot, the wide one if it shows both faces, the speaker alone.
+
+### Limits
+
+It is made for two people. It checks walls and props that block the Camera channel. A wall that moves into a shot in the middle of a line is handled at the next line.

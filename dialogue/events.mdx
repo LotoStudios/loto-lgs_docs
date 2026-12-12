@@ -1,0 +1,14 @@
+---
+title: "Events"
+description: "Generated from the code: every event dispatcher you can bind."
+---
+
+| Class | Event | What it reports |
+|---|---|---|
+| `ULotoDialogueSubsystem` | `OnDialogueStarted` |  |
+| `ULotoDialogueSubsystem` | `OnLineShown` | A line appeared: who speaks, the text, the visible choices. |
+| `ULotoDialogueSubsystem` | `OnCutsceneStarted` | A cutscene started before the line of this row; the line is not on screen yet. |
+| `ULotoDialogueSubsystem` | `OnCutsceneEnded` | The cutscene ended or was skipped; its line is shown right after. |
+| `ULotoDialogueSubsystem` | `OnGameUIHidden` | A conversation took the screen (true) or gave it back (false). Called for every conversation with a local player, whether Hide HUD During Dialogue is on or not: bind it to hide and show your interface your own way. |
+| `ULotoDialogueSubsystem` | `OnDialogueEnded` | The conversation closed; the events of its last line run right after. |
+| `ULotoDialogueSubsystem` | `OnDialogueEvent` | An event no handler is registered for: "OpenShop:Smithy" arrives as (OpenShop, Smithy). |

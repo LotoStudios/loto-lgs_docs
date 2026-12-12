@@ -1,0 +1,64 @@
+---
+title: "FAQ"
+description: "Common questions and fixes."
+---
+
+**Do writers need Unreal?**
+No. They work in Excel or Google Sheets; you reimport the CSV. Extra columns (notes, status) are ignored.
+
+**Can a line play a voice or an animation?**
+Yes: optional columns *Voice* (a sound asset path) and *Emote* (a montage from the component's Emotes map). *Camera* picks Speaker, Listener, Wide, Close, Solo or Narration. With *Auto Direction* on (settings) the camera picks by itself.
+
+**Can I start a scene from code or a trigger?**
+`Start Dialogue (none, Table, "INTRO_01")` plays rows as narration, with no character. From the console: `loto.Dialogue.Start <Table> <Row>`.
+
+**Are story flags saved?**
+They live in the Loto Dialogue subsystem as SaveGame variables: Loto Save & Menu saves them with no setup; other save systems use `ExportState()` / `ImportState()`. See [With Save & Menu](/dialogue/with-save-menu).
+
+**Can the player skip important lines?**
+No. Esc leaves only on a line with a choice that ends the conversation and on the last line; lines in the middle of a scene must be read (E shows them whole at once). A cutscene can be skipped with the Advance key.
+
+**Is it localizable?**
+The table's texts are FText: the Localization Dashboard gathers them like any DataTable. The UI words are in Project Settings > Game > Loto Dialogue. See [Translations](/dialogue/translations).
+
+**The writers sent a new sheet. Do I lose the translations?**
+No. A translation is tied to the row's name and the column, so rows that were moved, and rows left alone while others changed, keep theirs. Only a text whose words changed shows as written until it is translated again.
+
+**Is there something ready to try?**
+The [Demo Room](/dialogue/demo-room): four characters, fully voiced. Or `Sample/BP_DialogueCharacter` in the plugin's Content: drag it into a level and play. Both need nothing but this plugin.
+
+**The demo voices sound like a computer. Can I ship them?**
+They are 21 English example lines made with an AI voice generator, there to show how the Voice column works. Replace them with your own recordings. See [Voices](/dialogue/voices).
+
+**My interaction system already has a prompt.**
+Untick *Built In Use* in Project Settings > Game > Loto Dialogue and call `Use` on the component from your system.
+
+**Can the camera be blurred, steadier, or further away?**
+Yes: **Background Blur**, **Camera Reframe Distance** and the **Camera Drift** settings, **Camera Distance**. See [Camera](/dialogue/camera).
+
+**Can my HUD hide during a conversation?**
+Yes: turn on **Hide HUD During Dialogue**, and list the widgets that must stay in **Widgets To Keep**. See [Dialogue Screen](/dialogue/dialogue-screen).
+
+**Can the text go inside the black bars?**
+Yes: turn on **Text In Bars**.
+
+**Can I change how the dialogue screen looks?**
+Colours, sizes and words: the [Styler](/dialogue/styler) or Project Settings > Game > Loto Dialogue. Layout and fonts: duplicate `WBP_Dialogue` and `WBP_DialogueChoice` from the plugin's Content (two themes are included), change them in the Designer and set your copy as *Widget Class*.
+
+**Is it multiplayer / replicated?**
+No. It is made for single-player games; nothing in it replicates.
+
+**Which platforms?**
+Windows (Win64) is the tested and supported platform. The code is plain UE C++ with no platform-specific calls, but other platforms are not tested and are not listed as supported.
+
+**Does it need another Loto plugin?**
+No. It works on its own and depends only on engine modules. The Loto Action RPG Kit (Complete) contains every Loto system in one plugin, already wired together.
+
+**Does it work with Loto Save & Menu?**
+Yes, with no setup: the story flags are saved and restored with the game. See [With Save & Menu](/dialogue/with-save-menu).
+
+**How do I translate the texts?**
+Every word on screen is in its Project Settings page with English defaults. Override them in your `DefaultGame.ini` (`INVTEXT("...")`) or gather them with Unreal's Localization Dashboard.
+
+**Where do I get help?**
+The **Questions** tab of the product page on Fab, or [Support](/support).

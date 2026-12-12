@@ -1,0 +1,33 @@
+---
+title: "Translations"
+description: "Translate the screen's own words and the lines of your tables, and keep the translations when the writers send a new sheet."
+---
+
+## The screen's words
+
+Prompt, hints and the choice format are in **Project Settings > Game > Loto Dialogue > Texts** (or in the [Styler](/dialogue/styler)). English by default. Override them in your `Config/DefaultGame.ini`:
+
+```ini
+[/Script/LotoDialogue.LotoDialogueSettings]
+Texts=(TalkPrompt=INVTEXT("Parla"),ContinueHint=INVTEXT("E  Continua"),LeaveHint=INVTEXT("Esc  Esci"))
++PlayerSpeakers=Marco
+```
+
+The hint texts take the key names in `{0}` and `{1}`. The keys line under the conversation and the "E  Talk" prompt name the buttons of the device in use and switch as soon as the player touches the other one. A name in **Player Speakers** is how the camera knows a line is the player's: add the player's name in your language.
+
+## The lines
+
+The table's texts are FText: Unreal's **Localization Dashboard** gathers them like any Data Table.
+
+A translation is tied to the table's name, the row's name and the column (`DT_Smith` / `SMITH_HELLO_01_Text`), and to the words it translates. When the writers send a new sheet and you import it again:
+
+| The writers... | The translation... |
+|---|---|
+| move rows around, add rows, change other rows | stays where it was |
+| change the words of a line or a choice | of that text only is no longer shown: the new words appear as written until it is translated again |
+| swap two choices of a row between columns | of those two choices is no longer shown (each column now holds other words); a choice never shows the other one's translation |
+| rename a row | of that row has to be made again: to a translator it is a new row |
+
+A text is never shown with a translation made for other words: Unreal uses a translation only while the words it was made for are still the ones in the table. Gather again in the Localization Dashboard after an import to see what is left to translate.
+
+Give each dialogue table its own name: two tables with the same name and the same row names share their translations.

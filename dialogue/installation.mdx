@@ -1,0 +1,77 @@
+---
+title: "Installation"
+description: "Install Loto Dialogue from Fab or from a zip, and update it later."
+---
+
+## Requirements
+
+| | |
+|---|---|
+| Unreal Engine | 5.8 |
+| Platform | Windows (Win64) |
+| Visual Studio 2022 | Only if the editor asks to rebuild the plugin (zip install): *Game development with C++* workload |
+
+## Engine plugin it turns on
+
+| Engine plugin | Needed by |
+|---|---|
+| Enhanced Input | The core |
+
+It ships with the engine and is turned on automatically. No other Loto plugin and no third-party plugin is required. The demo mannequin needs no Animation Blueprint.
+
+## Install from Fab
+
+<Steps>
+  <Step title="Install to the engine">
+    In the Epic Games Launcher open **Fab Library**, find **Loto Dialogue** and choose **Install to Engine** (5.8).
+  </Step>
+  <Step title="Enable it">
+    In your project open **Edit > Plugins**, search **Loto**, tick **Loto Dialogue** and restart the editor.
+  </Step>
+  <Step title="Try the demo">
+    Open the **Loto** menu on the editor's menu bar and choose **Loto Dialogue: Open Demo Map**, then press Play. The same command is also under **Tools > Loto Studios**. See [Demo Room](/dialogue/demo-room).
+  </Step>
+</Steps>
+
+## Install from a zip into an existing project
+
+Nothing of your project is changed: the plugin adds its own folder and does nothing until you add its component to a character.
+
+<Steps>
+  <Step title="Close the editor" />
+  <Step title="Copy the folder">
+    Unzip and copy the `LotoDialogue` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is missing). You should end with `YourProject/Plugins/LotoDialogue/LotoDialogue.uplugin`.
+  </Step>
+  <Step title="Open the project">
+    If the editor says the plugin's modules are missing and asks to rebuild them, answer **Yes**. That needs Visual Studio 2022 with the *Game development with C++* workload, also in a Blueprint-only project.
+  </Step>
+  <Step title="Check it is enabled">
+    **Edit > Plugins**, search **Loto**: **Loto Dialogue** is ticked.
+  </Step>
+</Steps>
+
+<Note>
+  Plugin content is hidden in the Content Browser until you turn on **Settings > Show Plugin Content**. The *Open Demo Map* command shows the folder for you.
+</Note>
+
+<Warning>
+  Keep one copy only: either in the engine (launcher install) or in the project's `Plugins` folder, not both.
+</Warning>
+
+## Updating the plugin
+
+| Installed from | How to update |
+|---|---|
+| Fab / launcher | Update it from the launcher's library, then open the project. |
+| Zip in the project | Close the editor, replace the `LotoDialogue` folder, delete its `Binaries` and `Intermediate` folders, open the project and rebuild. |
+
+Before you update:
+
+1. Back up your project (or commit it to source control).
+2. Keep your changes in **your own copies**. A dialogue screen or theme you edited inside the plugin's folder is overwritten by an update: copy `WBP_Dialogue` and `WBP_DialogueChoice` into your own `Content` folder first and point **Widget Class** in Project Settings to the copies (see [Dialogue Screen](/dialogue/dialogue-screen)).
+3. Your Project Settings are stored in your project's `Config/DefaultGame.ini` and are kept.
+4. Read the [Update History](/dialogue/changelog).
+
+## Using it with other Loto plugins
+
+Each Loto plugin installs alone. If you also own Loto Save & Menu, see [With Save & Menu](/dialogue/with-save-menu).

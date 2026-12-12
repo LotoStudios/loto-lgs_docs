@@ -1,0 +1,57 @@
+---
+title: "Known Limitations"
+description: "What Loto Dialogue 1.0.0 does not support, stated plainly."
+---
+
+Read this page before you build on the plugin. Items marked *not tested* may work in part, but we do not list them as supported and cannot help with them yet.
+
+## Engine, platform and game type
+
+| Topic | Status |
+|---|---|
+| Unreal Engine | 5.8 only. |
+| Platform | Windows (Win64) only. Other platforms are not tested. |
+| Multiplayer | **Not supported.** Nothing is replicated; the conversation is the first local player's. |
+| Split screen / several local players | Not tested, not supported. |
+| A packaged game | Not verified yet: build a packaged game early and test it. |
+
+## Conversations
+
+| Topic | Status |
+|---|---|
+| Choices | Up to four per line. |
+| Editor for the story | None: conversations are rows of a table, written in a spreadsheet or the Data Table editor. There is no node graph. |
+| Variables inside a line (such as a player name) | Not included. |
+| Rich text inside a line | Not included. |
+| Portraits | Not included. |
+| Leaving | Esc / B leave only on a line with a choice that ends the conversation and on the last line. The player cannot skip lines in the middle of a scene. |
+| A saved game | Never resumes inside a conversation: it is closed when a game is loaded. |
+
+## Camera
+
+| Topic | Status |
+|---|---|
+| Automatic direction | Made for two people. |
+| Walls and props | The camera avoids what blocks the Camera channel. A wall that moves into a shot in the middle of a line is handled at the next line. |
+| Close shots | Only when you ask for them (`Close`, `Listener`, `Solo`); they last one line. |
+
+## Voices and cutscenes
+
+| Topic | Status |
+|---|---|
+| Voice | The player advances; the line does not go on by itself when the voice ends. |
+| Lip sync | Not supported. |
+| The demo voices | 21 English examples made with an AI voice generator: replace them with your own recordings. |
+| Cutscenes | Played for a local player. With no local player (a dedicated server) none plays. |
+
+## Screen
+
+| Topic | Status |
+|---|---|
+| Text In Bars with the Paper theme | The choices that are not selected stay dark and are hard to read on the bar. |
+| Hide HUD During Dialogue | A widget added to the screen while a conversation is already open is not hidden. Split screen is not tested. |
+| Artwork | The two themes are generic examples to copy from. |
+
+## Something missing?
+
+Tell us what matters to you: [Support](/support).

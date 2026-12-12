@@ -1,0 +1,46 @@
+---
+title: "The Unreal Way"
+description: "Use the plugin with Data Tables, Widget Blueprints and Blueprint nodes only, without a spreadsheet or the Styler."
+---
+
+The spreadsheet and the Styler are shortcuts. Everything they do is a standard Unreal asset or setting underneath, and you can work on those directly.
+
+| Shortcut | What it is underneath | Work on it directly |
+|---|---|---|
+| CSV import | A Data Table of **Loto Dialogue Line** rows | Open the table, add and edit rows in the Data Table editor |
+| Loto Dialogue Styler | A Developer Settings class | **Project Settings > Game > Loto Dialogue**, or `Config/DefaultGame.ini` |
+| Built-in screen | A `UUserWidget` class, **Loto Dialogue Widget** | Make a Widget Blueprint from it and set **Widget Class** |
+| Talk prompt and the E key | `CanUse`, `Use`, `GetUsePrompt` on the component | Call them from your interaction system and untick **Built In Use** |
+| Event and Condition words | Handlers registered on the Loto Dialogue subsystem | **Register Event**, **Register Condition**; bind **On Dialogue Event**, **On Line Shown**, **On Dialogue Ended** |
+| Story flags | `SaveGame` variables on the subsystem | **Set Flag**, **Has Flag**, **Export State**, **Import State** |
+| Hiding your HUD | A setting plus an event | **Hide Game UI**, **Restore Game UI**, **On Game UI Hidden** |
+
+## A conversation without the component
+
+```
+Get Game Instance Subsystem (Loto Dialogue Subsystem)
+  -> Start Dialogue (Speaker, Table, Start Row)
+```
+
+Speaker empty plays the rows as narration: no character, the camera stays. A **Start Row** ending with `*` starts from the first available row with that prefix.
+
+## A screen of your own from scratch
+
+Make a Widget Blueprint whose parent is **Loto Dialogue Widget**, or use any widget of yours and drive it from the subsystem:
+
+| Node | Use |
+|---|---|
+| On Line Shown | Fill your text and your choice buttons from the line it gives |
+| Advance | Your Continue button |
+| Choose (index) | Your choice buttons |
+| Leave | Your Close button |
+| Get Current Line | The line on screen at any moment |
+| Is In Cutscene, Skip Cutscene | Your Skip button during a cutscene |
+
+## Testing from the console
+
+`loto.Dialogue.Talk`, `loto.Dialogue.Start <Table> <Row>`, `.Next`, `.Choose <n>`, `.Leave`, `.End`, `.Flag <Name> [0]`, `.Flags`, `.Check <condition cell>`, `.Event <event cell>`. See [Console Commands](/dialogue/console-commands).
+
+## Reference
+
+Every node, event and setting: [Blueprint API](/dialogue/blueprint-api), [Events](/dialogue/events), [Project Settings](/dialogue/project-settings), [C++ API](/dialogue/cpp-api).

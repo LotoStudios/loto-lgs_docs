@@ -1,0 +1,108 @@
+---
+title: "Dialogue Screen"
+description: "The conversation on screen: the built-in screen, cinema subtitles in the bars, hiding your HUD, and your own Widget Blueprint."
+---
+
+The dialogue screen shows the letterbox bars, the speaker's name, the line typed out, the choices and a line with the keys. It reads the dialogue keys itself, so no input asset is needed. The "E  Talk" prompt near a character is built in code too.
+
+With **Widget Class** empty (Project Settings > Game > Loto Dialogue > Screen) the screen is the built-in one, drawn in code and coloured from the settings. For a look of your own, use one of the Widget Blueprint themes below.
+
+## Screen settings
+
+All of these are in **Project Settings > Game > Loto Dialogue**, group *Screen*, and in the [Styler](/dialogue/styler). The full list is in [Project Settings](/dialogue/project-settings).
+
+| Setting | Default | What it does |
+|---|---|---|
+| Widget Class | empty | The dialogue screen. Any subclass of the built-in one works. Empty = the built-in one. |
+| Widget Z Order | 50 | Above the game's HUD, below its menus. The use prompt sits one lower. |
+| Panel Above Bars | on | The panel sits above the lower cinematic bar instead of over it. A margin of your own layout that is larger is kept. |
+| Text In Bars | off | Cinema subtitles: see below. |
+| Text In Bars Max Height | 0.36 | How tall the lower bar may grow, as a part of the screen's height. |
+| Hide HUD During Dialogue | off | Hides your own interface during a conversation: see below. |
+| Widgets To Keep | empty | Widget classes that stay on screen when the HUD is hidden. |
+| Input After Dialogue | Auto | The mouse and the input mode the player gets back when a conversation ends. |
+
+The look itself (colours, bar height, panel width, text sizes) is in the group *Dialogue*, with the typing speed (0 shows each line at once).
+
+## Text inside the cinematic bars
+
+Turn on **Text In Bars** and the name, the line, the choices and the keys are written inside the lower black bar, centred like cinema subtitles, with no panel behind them. The bar grows to hold the text, up to **Text In Bars Max Height**. Text taller than that goes over the picture.
+
+It works with the built-in screen and with the Widget Blueprint themes. A theme with dark ink gets light text on the bar. **Panel Above Bars** is not used while it is on. With it off, everything looks as it did before.
+
+<Note>
+With the Paper theme, the choices that are not selected stay dark and are hard to read on the bar. Check them before you ship.
+</Note>
+
+## Hide the HUD during a conversation
+
+Turn on **Hide HUD During Dialogue**. While a conversation and its cutscenes play, every widget on the player's viewport and the HUD actor's drawing go away, and each comes back exactly as it was when the conversation ends. It is off by default, so existing projects do not change.
+
+List under **Widgets To Keep** the widget classes that must stay (subtitles, a fade, a pause menu). Their children stay too.
+
+To do it your own way, leave the option off and bind **On Game UI Hidden** on the Loto Dialogue subsystem: it is called with true when a conversation takes the screen and false when it gives it back, for every conversation with a local player. The nodes **Hide Game UI** and **Restore Game UI** do the same job on request, for a cutscene of your own.
+
+A widget added to the screen while a conversation is already open is not hidden.
+
+## The mouse after a conversation
+
+**Input After Dialogue** decides what the player gets back when a conversation ends.
+
+| Value | Result |
+|---|---|
+| Auto | The mouse as it was before the conversation: hidden = game only, on screen = game and UI |
+| Game Only | Mouse hidden, game only: an action game |
+| Game And UI | Mouse on screen, game and UI: a game played with the mouse |
+| Untouched | Nothing is touched: your game sets its own input mode on **On Dialogue Ended** |
+
+A menu that paused the game meanwhile is never touched.
+
+## The screen as a Widget Blueprint (themes)
+
+The plugin's Content has the same screen as Widget Blueprints, in two themes:
+
+| Theme | Screen | Choice row |
+|---|---|---|
+| Ember (dark glass, warm gold) | `UI/WBP_Dialogue` | `UI/WBP_DialogueChoice` |
+| Paper (light page, dark ink, red accent) | `UI/Paper/WBP_Dialogue_Paper` | `UI/Paper/WBP_DialogueChoice_Paper` |
+
+<Steps>
+  <Step title="Duplicate">
+    Duplicate a screen and its choice row into your own folder. Turn on **Settings > Show Plugin Content** to see the plugin's folders.
+  </Step>
+  <Step title="Restyle in the Designer">
+    Open your copy: move, resize and restyle the pieces. Keep their names: `NameText`, `LineText`, `GhostText`, `HintText`, `ChoiceList`, `Panel`, `TopBar`, `BottomBar`. Only `LineText` is needed; delete what you do not want.
+  </Step>
+  <Step title="Set the theme">
+    In its Class Defaults, **Loto Dialogue > Theme**: *Own Style* holds the colours the screen sets while it runs (names and the selected choice take Accent, lines Text, voice-over Narration, the selected row Selection, the bars Letterbox Height). *Choice Class* is your copy of the choice row. *Line Wrap Width* is the width of the line of text.
+  </Step>
+  <Step title="Point the project to it">
+    Project Settings > Game > Loto Dialogue > **Widget Class**: your screen.
+  </Step>
+</Steps>
+
+### The choice row
+
+A choice row needs a Button named `ChoiceButton` and a Text named `ChoiceText`. A Border named `ChoiceBack` lights up on the selected row.
+
+To animate a row, override **Set Selected** in its graph (add a call to the parent function to keep the colouring). An override of **Set Choice** without the parent call has to write the label itself.
+
+### Good to know
+
+| Topic | Behaviour |
+|---|---|
+| Fonts and sizes | The ones you set in the Designer |
+| Voice-over | Only turns the line italic, on fonts that have a face named Italic |
+| A new screen for each conversation | The screen is made new every time |
+| A Blueprint made from `LotoDialogueWidget` with widgets of these names | They are now the screen's own pieces: check their types match |
+| A cutscene | Override **Set Cutscene** to animate your layout out and in |
+
+### Make the plugin's assets again
+
+If you changed the plugin's own screens and want them as they shipped, close the editor and run:
+
+```
+UnrealEditor-Cmd.exe YourProject.uproject -run=LotoDialogueAssets -Overwrite
+```
+
+It makes all six again: the four screen Blueprints and the sample table and character, so changes made to them inside the plugin are lost. Work on copies in your project.

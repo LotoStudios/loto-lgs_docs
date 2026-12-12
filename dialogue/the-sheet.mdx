@@ -1,0 +1,90 @@
+---
+title: "Writing the Sheet"
+description: "Every column of a dialogue spreadsheet, and how to import it safely."
+---
+
+A conversation is a table of **Loto Dialogue Line** rows. Writers keep it in Excel or Google Sheets and save it as CSV (UTF-8). They do not need Unreal: you reimport the CSV when they send a new one.
+
+```
+Name,Speaker,Text,Next,Choice1Text,Choice1Next,Choice2Text,Choice2Next,Choice3Text,Choice3Next,Event,Condition
+SMITH_HELLO_01,Smith,"Back again? The forge is hot.",,"Can you fix my sword?",SMITH_FIX_01,"Nothing, thanks",,,,,Flag:MetSmith
+SMITH_HELLO_02,Smith,"A new face. I make swords, not friends.",SMITH_HELLO_03,,,,,,,,
+SMITH_HELLO_03,Player,"Then let's talk swords.",,,,,,,,SetFlag:MetSmith,
+SMITH_FIX_01,Smith,"Leave it on the anvil.",,,,,,,,OpenShop:Forge,
+```
+
+## Columns
+
+| Column | Meaning |
+|---|---|
+| Name | Row id, used by Next and by the choices |
+| Speaker | Name shown. Names listed in **Player Speakers** (settings) are the player: the camera turns to them. A name ending with a **Narration Marker** such as `(V.O.)` is a voice-over. |
+| Text | The line |
+| Next | Row after this one. Empty and no choices = the conversation ends |
+| Choice1Text ... Choice4Text, Choice1Next ... Choice4Next | Up to four choices. A choice with an empty Next ends the conversation. The fourth pair is optional: older sheets work unchanged. |
+| Event | What happens when the line appears. See [Conditions and Events](/dialogue/conditions-events). |
+| Condition | The row exists only while this holds. Choices leading to it are hidden; a Next to it ends the conversation. |
+| Voice *(optional)* | A sound asset path. See [Voices](/dialogue/voices). |
+| Emote *(optional)* | A name from the component's **Emotes** map: that montage plays on whoever speaks |
+| Camera *(optional)* | `Speaker` (default), `Listener`, `Wide`, `Close`, `Solo`, `Narration`. See [Camera](/dialogue/camera). |
+| Sequence *(optional)* | A Level Sequence asset path. See [Cutscenes](/dialogue/cutscenes). |
+
+Several events or conditions go in one cell separated by `;`. Columns of your own (notes, status) are ignored.
+
+## A character that says different things as the story moves on
+
+End the component's **Start Row** with `*`: `SMITH_HELLO_*` tries `SMITH_HELLO_01`, `_02`... in the sheet's order and starts from the first whose Condition holds. Put the most specific rows first and a fallback without a condition last. Writers add rows to the sheet; nothing changes in the level.
+
+For full control use **Entries** on the component instead: a list of rows, each with an extra condition.
+
+## Leaving
+
+Esc / B leave only where nothing the story needs is skipped: on a line with a choice that ends the conversation (Esc picks that choice) and on the last line. Lines in the middle of a scene must be read (E shows them whole at once).
+
+## Narration and scenes started from code
+
+`Start Dialogue (none, Table, "INTRO_01")` plays rows as pure narration: no character, the camera stays. A line whose Speaker ends with a narration marker, or whose Camera is `Narration`, is shown in italic as a voice-over.
+
+## The component
+
+| Property | |
+|---|---|
+| Dialogue Table, Start Row, Entries | What the character says |
+| Speaker Name | Shown on its lines instead of the Speaker column |
+| Prompt, Use Radius | "Talk to the smith", how close |
+| Can Talk | Off = nothing to say (dead, hostile, busy) |
+| Face Interactor / Player Faces Character / Turn Speed | They turn to each other; the character turns back afterwards |
+| Use Camera, Camera Offset | Over-the-shoulder framing: X along the line (negative = behind the listener), Y sideways, Z up |
+| Emotes | Montages the Emote column can name |
+
+`CanUse(User)`, `Use(User)` and `GetUsePrompt()` follow the Loto "use" convention: any interaction system can call them. When yours does, untick **Built In Use** in the settings.
+
+## Importing safely
+
+Create the table with **Add > Miscellaneous > Loto Dialogue Table**, then right-click it > **Import Dialogue CSV...** and pick the writers' file. The sheet is read aside and checked first; the table changes only when nothing is wrong.
+
+| The sheet... | What happens |
+|---|---|
+| has a mistake (a row name written twice, a row cut short, a quotation mark never closed, a Next or a choice pointing at a row that does not exist) | Nothing changes: lines and order stay. You get the list of what to fix. |
+| is right | Every row is replaced in one step. Ctrl+Z takes it back. Lines keep the same translation keys at every import, so translations stay attached. |
+| has a column one or two letters away from ours ("Nexx") | A warning |
+
+**Loto Dialogue Table** also remembers the order of the rows as written in the sheet, which decides who wins when a Start Row ends with `*`. A plain Data Table of Loto Dialogue Line rows imports the same way; its `*` order stays the table's own.
+
+**Check Dialogue**, in the same menu, lists every Next and every choice that leads nowhere without changing anything.
+
+The engine's own Reimport still works but is not all-or-nothing: prefer **Import Dialogue CSV**.
+
+### From Blueprint or Python (editor only)
+
+`Loto Dialogue Import > Import Csv File`, `Import Csv Text` and `Validate Table`.
+
+### From a script
+
+With the editor closed:
+
+```
+UnrealEditor-Cmd.exe MyGame.uproject -run=pythonscript -script="<Project>/Plugins/LotoDialogue/Scripts/import_dialogue_csv.py /Game/Data/DT_Dialogue C:/Writers/Dialogue.csv"
+```
+
+It creates the table if missing, replaces its rows otherwise, saves it, and warns about Next or choices that point at rows that do not exist.

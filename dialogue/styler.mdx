@@ -1,0 +1,31 @@
+---
+title: "Dialogue Styler"
+description: "Every colour, size, word, key and camera value beside a live preview."
+---
+
+Choose **Loto > Loto Dialogue Styler** on the editor's menu bar (also under **Tools > Loto Studios**).
+
+The panel shows the project's dialogue settings on one side and the dialogue screen on the other. Change a value: the preview follows.
+
+| Button | Shows |
+|---|---|
+| Built-in / Blueprint / Paper | The screen drawn in code, or one of the two Widget Blueprint themes (Blueprint is the Ember theme) |
+| Open Blueprint | The previewed theme in the Designer. The built-in screen has none. |
+| Line / Choices / Voice-over / Player | The four kinds of line, to check each one |
+| Type it | The line typing out |
+| Save To Project | Writes the values to `Config/DefaultGame.ini` |
+| Revert | Back to what is saved |
+
+The values are the same as **Project Settings > Game > Loto Dialogue**: use either. Nothing is kept in the project until you press **Save To Project**.
+
+If a theme is missing from your project, the Styler shows the built-in screen. See *Make the plugin's assets again* in [Dialogue Screen](/dialogue/dialogue-screen#make-the-plugins-assets-again).
+
+## What to restyle where
+
+| You want to change | Where |
+|---|---|
+| Colours, bar height, panel width, text sizes, typing speed | The Styler or Project Settings, group *Dialogue* |
+| Every word on the screen (prompt, hints, choice format) | The Styler or Project Settings > Texts. See [Translations](/dialogue/translations). |
+| Keys | Project Settings, group *Keys* |
+| The look of the shots | Project Settings, group *Camera*. See [Camera](/dialogue/camera). |
+| The layout and the fonts | A Widget Blueprint: see [Dialogue Screen](/dialogue/dialogue-screen) |

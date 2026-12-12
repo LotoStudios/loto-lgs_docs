@@ -1,0 +1,41 @@
+---
+title: "Voices"
+description: "A recorded voice for every line."
+---
+
+The **Voice** column takes any sound asset (Sound Wave, Sound Cue, MetaSound). It plays from whoever speaks, so it is heard in the world, and stops when the line changes. A line with nobody to play it from, such as a voice-over, plays in 2D. The voices of the rows that can come next are loaded while the line is read, so they start without a hitch.
+
+## In the sheet
+
+Write the asset's path in the Voice column:
+
+```
+Name,Speaker,Text,Next,Voice
+SMITH_HELLO_01,Smith,"Back again?",,/Game/Audio/VO/VO_SMITH_HELLO_01.VO_SMITH_HELLO_01
+```
+
+Naming the sound after the row (`VO_<row name>`) keeps sheet and audio folder in step.
+
+## In the editor
+
+Open the table and pick the sound in the row's **Voice** field, like any asset.
+
+## Volume
+
+**Voice Volume** in Project Settings > Game > Loto Dialogue (group *Voice*) sets how loud the recorded voices play: 1 = as recorded, up to 4. Raise it if your recordings are quiet next to the game's music and effects.
+
+## The demo room's voices
+
+The demo room is fully voiced so you can hear how the Voice column works. There are **21 English example lines made with an AI voice generator**. They are examples only: they are not recordings of actors.
+
+<Note>
+You replace them with your own recordings. Point the Voice column at your own sounds and the demo voices are no longer used. The demo's sounds are in `Content/Demo/Voices`, their source files in `Docs/Samples/Voices`; both go away with the demo room (see [Demo Room](/dialogue/demo-room#shipping-without-the-room)).
+</Note>
+
+## Not included
+
+| Topic | Status |
+|---|---|
+| Going on by itself when the voice ends | The player advances: the line does not go on by itself |
+| Lip sync | Not supported |
+| A Sound Class set from the plugin's settings | Set it on your sound assets |

@@ -1,0 +1,77 @@
+---
+title: "Update History"
+description: "Every version of Loto Dialogue: the Unreal Engine version it is for and what changed."
+---
+
+The newest version is first. Each entry gives the plugin version, the Unreal Engine version it is built for, and what was added, changed or fixed.
+
+## Current version
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** |
+| Date | First release |
+| For Unreal Engine | 5.8 |
+| Platform | Windows (Win64) |
+| This documentation | Written for 1.0.0 |
+
+To see which version you have: *Edit > Plugins*, search **Loto Dialogue**; the version is under the plugin's name. It is also the `VersionName` in `LotoDialogue.uplugin`. The Loto Dialogue Styler shows it in its title too.
+
+## v1.0.0 (first release)
+
+**For UE:** 5.8
+
+First release.
+
+| Area | Included |
+|---|---|
+| Writing | Conversations in a spreadsheet (CSV): speaker, text, next row, up to four choices, condition, event, and the optional columns Voice, Emote, Camera and Sequence. Safe import that changes nothing when the sheet has a mistake, **Check Dialogue**, a script import, and a table that remembers the sheet's row order. |
+| Characters | The **Loto Dialogue** component: table, start row (a `*` picks the first row whose condition holds), prompt, use radius, characters and player turn to each other, emotes. The built-in Talk prompt, or your own interaction system through `Use`. |
+| Conditions and events | Plain words in two columns. Built in: `SetFlag`, `ClearFlag`, `Flag`, `HasFlag`, `NotFlag` and `!`. Your own words through **Register Condition** and **Register Event**, or **On Dialogue Event**. |
+| Story flags | Saved and restored by Loto Save & Menu with no setup, and by any save system with **Export State** and **Import State**. |
+| Screen | Letterbox bars, typed text, choices with keyboard, mouse and gamepad, built in code and styled from Project Settings. Two Widget Blueprint themes (Ember and Paper). **Panel Above Bars**, **Text In Bars** (cinema subtitles), **Hide HUD During Dialogue** with **Widgets To Keep**, **Input After Dialogue**. |
+| Camera | Over-the-shoulder, reaction, wide, close and solo shots, automatic direction for two people, **Camera Distance**, **Wide Shot Frame**, a camera that holds its framing with a light hand-held drift (**Camera Reframe Distance**, **Camera Drift Distance / Angle / Speed**), **Background Blur**, and aim at the head of the body people see. |
+| Voices | The Voice column, played from whoever speaks, with **Voice Volume**. The next lines' voices are loaded ahead. |
+| Cutscenes | A Level Sequence per row, played before the line appears; a row with no text is a cutscene only. |
+| Translations | Texts are FText for the Localization Dashboard; translations stay attached when the sheet is imported again. |
+| Blueprint | Nodes and events on the Loto Dialogue subsystem, the component and the screen, including **Hide Game UI**, **Restore Game UI**, **On Game UI Hidden**, **On Cutscene Started / Ended**. |
+| Editor | A **Loto** menu on the editor's menu bar (also under **Tools > Loto Studios**) with **Loto Dialogue: Open Demo Map** and the **Loto Dialogue Styler**. |
+| Demo | A demo room with four stations and four Blueprints to copy, 21 English example voices made with an AI voice generator, and a sample character with its table. |
+| Console | `loto.Dialogue.Talk`, `.Start`, `.Next`, `.Choose`, `.Leave`, `.End`, `.Flag`, `.Flags`, `.Check`, `.Event`. |
+
+See [Known Limitations](/dialogue/known-limitations) for what this version does not support.
+
+## How to read an entry
+
+| Part | Meaning |
+|---|---|
+| **New** | Something the plugin could not do before. |
+| **Changed** | Something that works differently. Read these before you update. |
+| **Fixed** | A bug that is gone. |
+
+## How versions are numbered
+
+| Change | Example | What to expect |
+|---|---|---|
+| Third number | 1.0.0 to 1.0.1 | Fixes only. |
+| Second number | 1.0.x to 1.1.0 | New features. Your Blueprints keep working. |
+| First number | 1.x to 2.0 | Changes that can need work in your project; the entry says which. |
+
+A version made for a new Unreal Engine release keeps the same number: the entry lists the engine versions it is available for.
+
+## Before you update
+
+<Steps>
+  <Step title="Back up your project">
+    Or commit it to source control.
+  </Step>
+  <Step title="Read the entries between your version and the new one">
+    Above all the **Changed** lines.
+  </Step>
+  <Step title="Replace the plugin">
+    From Fab, update the plugin in the Epic Games Launcher. With a zip install, close the editor, delete `Plugins/LotoDialogue` in your project and copy the new folder in its place. Assets you changed inside the plugin's folder are replaced: keep your own screens and Widget Blueprints in your project's `Content` folder.
+  </Step>
+  <Step title="Play a conversation">
+    Play one conversation of your game, and one with a cutscene if you use them.
+  </Step>
+</Steps>

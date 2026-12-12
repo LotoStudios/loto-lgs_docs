@@ -1,0 +1,19 @@
+---
+title: "Console Commands"
+description: "Generated from the code: every console command of the plugin."
+---
+
+Open the console in Play (the ` key) and type the command. *First player* = the local player's pawn.
+
+| Command | Kind | Module | What it does |
+|---|---|---|---|
+| `loto.Dialogue.Check` | command | LotoDialogue | Evaluates a Condition cell: loto.Dialogue.Check QuestActive:Q2; !Flag:MetSmith |
+| `loto.Dialogue.Choose` | command | LotoDialogue | Picks a choice on screen: loto.Dialogue.Choose 2 |
+| `loto.Dialogue.End` | command | LotoDialogue | Closes the conversation now. |
+| `loto.Dialogue.Event` | command | LotoDialogue | Runs an Event cell: loto.Dialogue.Event SetFlag:MetSmith; StartQuest:Q2 |
+| `loto.Dialogue.Flag` | command | LotoDialogue | Sets (or with 0 clears) a story flag: loto.Dialogue.Flag MetSmith [0] |
+| `loto.Dialogue.Flags` | command | LotoDialogue | Logs every story flag that is set. |
+| `loto.Dialogue.Leave` | command | LotoDialogue | Leaves the conversation where the line allows it. |
+| `loto.Dialogue.Next` | command | LotoDialogue | Goes on to the next line. |
+| `loto.Dialogue.Start` | command | LotoDialogue | Plays rows of a table as narration: loto.Dialogue.Start /Game/Data/DT_Dialogue ROW_01 |
+| `loto.Dialogue.Talk` | command | LotoDialogue | The first player talks to the nearest character with a Loto Dialogue component, at any distance. |
