@@ -5,6 +5,13 @@ description: "Generated from the code: every Blueprint node, grouped by class."
 
 Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = a function you can override in a Blueprint child.
 
+### ULotoSaveDemoState
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetMission` | pure | Loto\|Save Demo | The demo's mission, read from what is left to do in the room: coins to collect, the door to open, a crate to drop, then free play. The HUD shows it and every save keeps it (see Update Mission). |
+| `UpdateMission` | callable | Loto\|Save Demo | Hands the mission to the save system with Set Save Detail, so the next save shows it in the load page and in the pause menu's last save box. The coin, the lever and the button call it when they change the room: in your game, call Set Save Detail the same way when the player's quest or chapter change |
+
 ### ALotoSaveDemoCoin
 
 | Node | Type | Category | What it does |
@@ -43,6 +50,12 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | Node | Type | Category | What it does |
 |---|---|---|---|
 | `OnGameOverKey` | event (override in Blueprint) | Loto\|Save Demo | The game over key was pressed. By default the game over screen opens (Show Game Over on the Loto Pause Menu component) unless a menu is already open. A Blueprint answers it to do the same from its own graph: in a game of yours this is the moment the player dies. |
+
+### ULotoControlsLibrary
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetControls` | callable | Loto\|Controls | One line per action, with the first key for this device. The plugin's pause action is left out. |
 
 ### ALotoMainMenuDirector
 
@@ -119,6 +132,9 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `DeleteSave` | callable | Loto\|Save |  |
 | `DoesSaveExist` | pure | Loto\|Save | True when SlotName holds a save that can be loaded. |
 | `GetSaveInfo` | callable | Loto\|Save | What the load list shows of one slot (name, date, play time, level). Found is false when the slot is empty. |
+| `GetLatestSaveInfo` | callable | Loto\|Save | The newest save's information in one call. Found is false when there is no save. |
+| `SetSaveDetail` | callable | Loto\|Save | A line written with every save from now on, including autosaves and save points. New Game clears it. |
+| `GetSaveDetail` | pure | Loto\|Save |  |
 | `GetCurrentSlot` | pure | Loto\|Save | The slot of the game being played: the last one loaded or saved. Empty in a new game not saved yet. |
 | `GetLatestSlot` | pure | Loto\|Save | The slot of the most recent save. Empty when there is none. |
 | `SaveCurrentSlot` | callable | Loto\|Save | Saves over the slot of the game being played (Fallback Slot when it has none yet). |

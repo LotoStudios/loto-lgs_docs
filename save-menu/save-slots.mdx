@@ -59,3 +59,15 @@ Every node below belongs to the **Loto Save Subsystem**. In any Blueprint: right
 | *Autosave Slot* | The slot used by save points. |
 
 Full list: [Project Settings](/save-menu/project-settings).
+
+## Save detail
+
+A line of your own written into every save: the mission, the chapter, "Before the boss".
+
+| Node (save subsystem, *Loto \| Save*) | What it does |
+|---|---|
+| **Set Save Detail** | The line written with every save from now on, including autosaves and save points. New Game clears it; loading a save puts back the line of that save. |
+| **Get Save Detail** | The current line. |
+| **Get Latest Save Info** | The newest save's information in one call (its *Detail* too). *Found* is false when there is no save. |
+
+The Load page shows the detail under each save, and the [two-column pause menu](/save-menu/pause-menu#two-columns-last-save-and-controls) shows it in the last save box. Call *Set Save Detail* whenever the quest or chapter changes. Saves made before 1.2.0 have no detail and load as before.

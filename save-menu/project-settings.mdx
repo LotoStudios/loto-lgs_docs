@@ -12,7 +12,7 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `Texts` | Menus | `FLotoMenu` | - |  |
 | `Buttons` | Menus | `FLotoMenu` | - | The standard buttons of the main menu, the pause menu and the game over page: untick one to remove it. |
 | `Style` | Menus | `FLotoMenu` | - |  |
-| `Theme` | Menus | `TSoftObjectPtr&lt;UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships nine, ready to use or copy (Content/Themes): five panel looks, three full screen looks and one console look with tabs. |
+| `Theme` | Menus | `TSoftObjectPtr&lt;UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships eleven ready-made looks plus Full Screen Text, ready to use or copy (Content/Themes). |
 | `MenuWidgetClass` | Menus | `TSoftClassPtr&lt;UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
 | `bShowSavedNotice` | Saving | `bool` | `true` | "Game saved" on screen for a moment after resting at a save point. |
 | `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points. |
@@ -31,6 +31,8 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `ThumbnailWidth` | Saving | `int32` | `640` | Width in pixels of the picture kept with each save (its height follows the screen's shape). |
 | `bSaveFromPauseMenu` | Saving | `bool` | `true` | The pause menu offers Save (new save, overwrite, delete) and Load. Untick to save only at save points. |
 | `bLoadLastSaveInPauseMenu` | Menus | `bool` | `false` | The pause menu also has "Load last save", one press back to the newest save. Off: Load alone, with its list. |
+| `PauseControls` | Pause Page | `TArray<TSoftObjectPtr&lt;UInputAction>>` | - | The actions listed on the pause page, in this order. Empty: every action with a description. |
+| `MaxPauseControls` | Pause Page | `int32` | `8` |  |
 | `bLoadingScreen` | Loading Screen | `bool` | `true` | A waiting page covers the screen while New Game, Continue, Load, Start Over and Main Menu open a level, then fades away once the level is ready to be seen (the save applied, its first textures in). Nothing is seen loading. |
 | `LoadingStyle` | Loading Screen | `ELoto` | `ELotoLoadingStyle::Classic` | The layout of the loading screen: Classic, Cinematic, Minimal or Tips. Each uses the picture, colours, words and times set here. |
 | `LoadingTips` | Loading Screen | `TArray&lt;FText>` | - | The Tips style shows one of these lines, and the next every Loading Tip Seconds. Empty: the panel shows the level's name alone. The level's name comes from Level Names (Saving); a level not listed there shows none. |
@@ -47,5 +49,5 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `LoadingWidgetClass` | Loading Screen | `TSoftClassPtr&lt;UUserWidget>` | - | A Widget Blueprint of yours shown as the waiting page, in place of the picture and the wheel. While the level loads the game does not tick: use Slate-driven widgets (Throbber, Circular Throbber), not widget animations. |
 | `LoadingMinSeconds` | Loading Screen | `float` | `1.f` | The waiting page stays at least this long, so a level that opens at once does not flash it. |
 | `LoadingFadeSeconds` | Loading Screen | `float` | `0.6f` | Seconds the waiting page takes to fade away over the level. |
-| `bPackagePluginThemes` | Packaging | `bool` | `true` | The plugin's nine theme assets and their pictures go into the packaged game even when nothing of yours refers to them, so a look chosen while the game runs (loto.Menu.Theme, or a theme you load by path) keeps its pictures. About 12 MB. Untick when your game only uses the theme set above, or its own. |
+| `bPackagePluginThemes` | Packaging | `bool` | `true` | The plugin's theme assets and their pictures go into the packaged game even when nothing of yours refers to them, so a look chosen while the game runs (loto.Menu.Theme, or a theme you load by path) keeps its pictures. About 12 MB. Untick when your game only uses the theme set above, or its own. |
 | `bPackagePluginDemo` | Packaging | `bool` | `false` | The plugin's demo map and what it uses (its Blueprints, materials and player) go into the packaged game. Leave it off for a release. |

@@ -9,14 +9,29 @@ The newest version is first. Each entry gives the plugin version, its date, the 
 
 | | |
 |---|---|
-| Plugin version | **1.1.1** |
-| Date | 10 December 2026 |
+| Plugin version | **1.2.0** |
+| Date | 15 December 2026 |
 | For Unreal Engine | 5.8 |
 | Platform | Windows (Win64) |
 | Save file format | 1 |
-| This documentation | Written for 1.1.1, last updated 10 December 2026 |
+| This documentation | Written for 1.2.0, last updated 15 December 2026 |
 
 To see which version you have: *Edit > Plugins*, search **Loto Save & Menu**; the version is under the plugin's name. It is also the `VersionName` in `LotoSave.uplugin`.
+
+## v1.2.0 (15 December 2026)
+
+**For UE:** 5.8
+
+| | |
+|---|---|
+| **New** | [Pause menu in two columns](/save-menu/pause-menu#two-columns-last-save-and-controls): the buttons on the left; on the right the latest save (picture, name, place, detail, time played, how long ago) and the controls. Style option *Pause Details*. |
+| **New** | Controls list read from the player's active Enhanced Input mappings, for keyboard or gamepad: node *Get Controls*; Project Settings *Pause Controls* and *Max Pause Controls* (8). |
+| **New** | [Save detail](/save-menu/save-slots#save-detail): *Set Save Detail* writes a line (the mission, the chapter) into every save from then on; the Load page and the pause page show it. *Get Save Detail*, *Get Latest Save Info*. |
+| **New** | Four new looks: **Bronze Engraved**, **Tabula Papyrus**, **Bronze Sunset** and **Sci-Fi Nebula** (15 in all: the Default plus 14 theme assets). See [All Menu Styles](/save-menu/menu-styles). |
+| **New** | New drawn style options, off in the older looks: inner frame, corner diamonds, focus bar, focus and frame colours, a colour and ink for the details page, round markers. |
+| **New** | Demo: a mission line on screen and in every save; the pause menu in two columns. |
+| **Fixed** | The Discord link in the plugin's FAQ. |
+| **Save files** | Same format (1). Saves from 1.0.0, 1.1.0 and 1.1.1 load as before; they have no detail line. |
 
 ## v1.1.1 (10 December 2026)
 

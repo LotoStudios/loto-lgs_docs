@@ -63,3 +63,21 @@ The page offers *Load last save* (when a save exists), *Start over* and *Main me
 ## The picture of the save
 
 The pause menu takes the picture for the next save just before it opens, so a save made from the menu shows the game, not the menu.
+
+## Two columns: last save and controls
+
+Turn on *Pause Details* in the style (*Project Settings > Game > Loto Save & Menu > Style > Tabs and Details*, or in your theme asset). The pause menu then has two columns:
+
+| Left | Right |
+|---|---|
+| The pause buttons | The latest save: picture, name, place, [detail](/save-menu/save-slots#save-detail), time played, how long ago (or "No save yet") |
+| | The controls, read from the player's active Enhanced Input mappings, for the device in use |
+
+The right column takes no focus: keyboard and gamepad move only through the buttons. It works with and without page tabs. The looks Bronze Engraved, Tabula Papyrus and Bronze Sunset have it on.
+
+| Setting (Project Settings, *Pause Page*) | Default | What it does |
+|---|---|---|
+| *Pause Controls* | empty | The input actions listed, in this order. Empty: every action that has a description. |
+| *Max Pause Controls* | 8 | The most lines shown. |
+
+Each line is the action's *Action Description* (or the asset's name without `IA_`) and its first key for keyboard or gamepad. The plugin's own pause action is left out. The node **Get Controls** (*Loto | Controls*) gives the same list to your own widgets.
