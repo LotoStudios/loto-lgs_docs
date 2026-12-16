@@ -116,6 +116,45 @@
             ]
           }
         ]
+      },
+      {
+        "tab": "VR Configurator",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["vr-configurator/overview", "vr-configurator/installation", "vr-configurator/quick-start", "vr-configurator/configurator-panel"]
+          },
+          {
+            "group": "Building the Experience",
+            "pages": [
+              "vr-configurator/variants-and-menu",
+              "vr-configurator/actions-and-openable-parts",
+              "vr-configurator/hotspots",
+              "vr-configurator/viewpoints",
+              "vr-configurator/material-values",
+              "vr-configurator/prices-and-total",
+              "vr-configurator/saving-configurations",
+              "vr-configurator/multiple-products"
+            ]
+          },
+          {
+            "group": "Visitor and Director",
+            "pages": ["vr-configurator/vr-visitor", "vr-configurator/director-window"]
+          },
+          {
+            "group": "Developer Reference",
+            "pages": ["vr-configurator/project-settings", "vr-configurator/blueprint-api"]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "vr-configurator/troubleshooting",
+              "vr-configurator/faq",
+              "vr-configurator/changelog",
+              "support"
+            ]
+          }
+        ]
       }
     ]
   },

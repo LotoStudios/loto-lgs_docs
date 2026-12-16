@@ -1,0 +1,98 @@
+---
+title: "Overview"
+description: "Turn any Variant Manager setup into a VR product configurator: furniture, machines, fashion, vehicles, anything you can switch between variants."
+---
+
+Loto VR Product Configurator builds a 3D menu around the visitor from the variants you already have in Unreal's Variant Manager. The visitor points a laser (or touches with a hand), the product changes. One editor panel walks you from an empty level to a working experience, and a desktop window lets someone guide the visit from outside the headset.
+
+It is for any product that has options: a sofa in six fabrics, a machine with three tool heads, a jacket in two cuts, a bicycle with a basket or without. The plugin has two demo products, an original concept car (the GT-46) and a bicycle, but nothing in it is specific to either.
+
+<Frame caption="The demo map: the GT-46 concept car with its VR menu around the visitor.">
+  <img src="/images/vr-configurator/demo-gt46.png" alt="The GT-46 demo car in the demo map" />
+</Frame>
+
+## What is in it
+
+| Piece | What it does |
+|---|---|
+| Loto VR Configurator panel | One editor panel with seven sections, from the checklist of what the level needs to Play in VR. Red rows have a button that fixes them. |
+| VR menu (dashboard) | A 3D menu built by itself from the Variant Manager: a button per Variant Set, an item per variant, with thumbnails, material spheres or your own meshes. |
+| Variants | Click a choice in the panel, with the laser or with a finger, and the product changes. |
+| Actions | Menu buttons that are not variants: open a door, switch on a light, run a console command, or anything you build in Blueprint. |
+| Openable parts | A component that opens and closes doors, drawers, lids and covers, driven by a menu action. |
+| Hotspots | Objects in the scene the visitor presses: lights, screens, video, music, console commands, chained one to another. |
+| Viewpoints | Places the visitor can be taken to, from the menu, from a floor disc or from the Director window. |
+| Director window | A desktop window for the person guiding the visit: switch variants, show or hide the menu, move the visitor, laser and audio. |
+| VR visitor | A ready pawn with headset camera, two controllers, laser and snap turn. Or add the Loto VR Laser component to your own pawn. |
+| Prices and total | A price per option, with the running total shown in the VR menu and in the Director window. See [Prices and Total](/vr-configurator/prices-and-total). |
+| Saved configurations | Save what the visitor chose, load it back, or read it from Blueprint. See [Saving Configurations](/vr-configurator/saving-configurations). |
+| Several products | A menu button that opens another product, and each product keeps the visitor's choices. See [Multiple Products](/vr-configurator/multiple-products). |
+| Material Values | A component that lets a Variant Set change gloss, metal or other values without one material per combination. See [Material Values](/vr-configurator/material-values). |
+| Demo maps | Two finished examples: a concept car and a bicycle, ready to open and play. |
+
+<Frame caption="The second demo product: a bicycle, with its floor hotspots and the VR menu.">
+  <img src="/images/vr-configurator/demo-velo-studio.png" alt="The bicycle demo map" />
+</Frame>
+
+<Frame caption="The panel on the Start section: every red row has its own button.">
+  <img src="/images/vr-configurator/panel-start.png" alt="The Loto VR Configurator panel, section 1 Start" />
+</Frame>
+
+## At a glance
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** (first release): [Update History](/vr-configurator/changelog) |
+| Engine | Unreal Engine 5.8 |
+| Platform | Windows (Win64) |
+| Code | Full C++ source; everyday use needs the panel and Blueprint only |
+| Engine plugins it turns on | Variant Manager Content, Enhanced Input, Img Media |
+| Other plugins | None. No other Loto plugin and no third-party plugin is needed. |
+
+This documentation is written for version 1.0.0.
+
+## How it works
+
+1. You set up your product as usual in the **Variant Manager**: Variant Sets such as *Frame Color* or *Rims*, with variants that switch materials, meshes or visibility.
+2. The plugin reads them and builds the VR menu from them. You do not rebuild the options anywhere else.
+3. The visitor chooses with the laser or by touching. The Variant Manager applies the variant, exactly as when you click it in the editor.
+4. Everything else (actions, hotspots, viewpoints, prices) is optional. Most of it is added from the same panel.
+
+<Warning>
+  Prices, viewpoints that react to a Variant Set, saved configurations and menu items find Variant Sets and variants **by name**. If you rename one in the Variant Manager, those links break without an error message. See [Names are links](/vr-configurator/variants-and-menu#names-are-links).
+</Warning>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/vr-configurator/installation">
+    From Fab or from a zip, into a new or existing project.
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/vr-configurator/quick-start">
+    From an empty level to a working VR menu.
+  </Card>
+  <Card title="The Configurator Panel" icon="table-columns" href="/vr-configurator/configurator-panel">
+    The seven sections, one by one.
+  </Card>
+  <Card title="Variants and VR Menu" icon="palette" href="/vr-configurator/variants-and-menu">
+    How the menu is built and how to restyle it.
+  </Card>
+  <Card title="Prices and Total" icon="receipt" href="/vr-configurator/prices-and-total">
+    A price per option and a running total.
+  </Card>
+  <Card title="Multiple Products" icon="shapes" href="/vr-configurator/multiple-products">
+    Switch between products, keep the choices.
+  </Card>
+  <Card title="Hotspots" icon="hand-pointer" href="/vr-configurator/hotspots">
+    Lights, screens, video and music the visitor can press.
+  </Card>
+  <Card title="Director Window" icon="desktop" href="/vr-configurator/director-window">
+    Guide the visit from the computer.
+  </Card>
+  <Card title="VR Visitor" icon="vr-cardboard" href="/vr-configurator/vr-visitor">
+    The ready pawn, or the laser on your own.
+  </Card>
+  <Card title="Troubleshooting" icon="wrench" href="/vr-configurator/troubleshooting">
+    Symptoms, causes and fixes.
+  </Card>
+</CardGroup>

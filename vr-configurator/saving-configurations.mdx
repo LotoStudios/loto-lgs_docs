@@ -1,0 +1,70 @@
+---
+title: "Saving Configurations"
+description: "Save what the visitor chose, load it back, and read or apply a configuration from Blueprint."
+---
+
+A **configuration** is the list of choices made on one product: for each Variant Set, the variant that is active. You can save it, load it later, or read it from Blueprint.
+
+<Warning>
+  A configuration stores **names**: the Variant Set name and the variant name, as written in the Variant Manager. If you rename a set or a variant after a configuration was saved, loading it skips that choice without an error. Rename, then save again.
+</Warning>
+
+## Save and Load in the Director window
+
+The [Director window](/vr-configurator/director-window) has a row with three buttons:
+
+| Button | What it does |
+|---|---|
+| **Save** | Saves the current choices of this product. |
+| Middle button | Shows the total from the [price list](/vr-configurator/prices-and-total), or **No prices** when the style has none. It is not clickable. |
+| **Load** | Puts the saved choices back. It is greyed out until something was saved. |
+
+Both buttons use one slot, named in the plugin settings:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Director Save Slot** | `Director` | The slot name used by the Save and Load buttons. |
+
+There is one save per product and slot. A product is a map, so the bicycle map and the showroom map each have their own. Saving on one never overwrites the other.
+
+## What a load does
+
+- It switches on each saved choice.
+- It does not move the visitor.
+- A name that no longer exists is skipped. The rest are applied.
+- The VR menu and the Director window update.
+
+## From Blueprint
+
+Get the VR subsystem with **Get World Subsystem** (class *Loto VR Subsystem*). The nodes are in the category **Loto VR|Configuration**.
+
+| Node | Type | What it does |
+|---|---|---|
+| `GetCurrentConfiguration` | pure | The active variant of each Variant Set, by name. |
+| `ApplyConfiguration` (`Configuration`) | callable | Switches on every choice found. Returns how many were applied. Does not move the visitor. |
+| `SaveConfiguration` (`Slot`) | callable | Saves the current choices of this product to disk under this slot name. Returns true if it worked. |
+| `LoadConfiguration` (`Slot`) | callable | Loads the choices saved for this product under this slot name. Returns true if at least one choice was applied. |
+| `HasSavedConfiguration` (`Slot`) | pure | Is there a save under this slot. |
+| `GetProductName` | pure | The name of this product: the map, without the Play prefix. |
+| `RememberConfiguration` | callable | Keeps the current choices in memory. See [Multiple products](/vr-configurator/multiple-products). |
+
+You choose the slot name, so you can offer more than one save per product (for example one per customer).
+
+### The configuration data
+
+`GetCurrentConfiguration` returns a **Loto VR Configuration** (`FLotoVRConfiguration`):
+
+| Field | What it is |
+|---|---|
+| **Product** | The map the configuration belongs to, for example `/Game/Maps/L_MyProduct`. |
+| **Choices** | A list of **Loto VR Choice** (`FLotoVRChoice`). |
+
+Each choice has two text fields: **Set** and **Variant**.
+
+Because it is a plain Blueprint struct, you can keep it in your own save game, send it to a web service, or build one by hand and pass it to `ApplyConfiguration`.
+
+## Related
+
+- [Prices and Total](/vr-configurator/prices-and-total)
+- [Multiple products](/vr-configurator/multiple-products)
+- [Project Settings](/vr-configurator/project-settings)

@@ -1,0 +1,66 @@
+---
+title: "Director Window"
+description: "A desktop window to guide the visit from outside the headset."
+---
+
+While the visitor is in the headset, the person guiding the visit works from the computer. The **Director window** is a separate desktop window with the controls for that: switch variants, hide the menu, move the visitor, turn the laser and the audio on or off.
+
+## Opening it
+
+| How | When |
+|---|---|
+| Automatically | At game start, and in Play In Editor, according to the [plugin settings](/vr-configurator/project-settings). |
+| Section **7 Director and Play** of the panel | **Open / Close** under *Director window*. |
+| Console | `LotoVR.Director` opens or closes it. |
+| Blueprint | **Open Director Window** / **Close Director Window** on the VR subsystem. |
+
+By default it prefers a monitor other than the one showing the game, and the operator keeps a free mouse while the visitor controls the experience in VR.
+
+## What is in it
+
+| Area | What it does |
+|---|---|
+| **Variants** | Every choice of the Variant Manager, with thumbnails, in tabs. The active choice is highlighted. The menu in VR follows. |
+| **Dashboard** | Show or hide the VR menu. |
+| **Laser** | Turn the visitor's laser on or off. |
+| **Recenter** | Bring the menu back in front of the visitor. |
+| **- 10 cm**, **+ 10 cm** | Lower or raise the visitor's eyes. Between them the window shows the change so far, for example **Height +20 cm**. The step is **Height Step** in the plugin settings. |
+| **Save**, total, **Load** | **Save** stores the visitor's choices of this product. The middle button shows the [total](/vr-configurator/prices-and-total) (**No prices** when there is no price list). **Load** puts the saved choices back and is greyed out until something was saved. See [Saving Configurations](/vr-configurator/saving-configurations). |
+| **Viewpoints** | One card per viewpoint, with a picture. A click takes the visitor there. |
+| **Actions** | The same buttons as the menu's actions (open a door, switch on a light). |
+| **Command groups** | The same groups as the menu, for example a quality selector. |
+| **Reset** | Shown with the actions, even when the style has none. Puts back the variants, open parts and position of the start. |
+| **Audio** | Mute, and a volume for the background music. |
+
+The window refreshes when anything changes, whether the change came from the Director or from the visitor.
+
+## Organising the variants into tabs
+
+In the **Menu items** panel, each set can name its **Director tab**. With the field empty the window groups sets automatically (exterior and interior sets get their own tabs, the rest go to a general one). A single tab shows no tab bar. The order follows the Variant Manager.
+
+| Setting | Where | Effect |
+|---|---|---|
+| **Director tab (set)** | Menu item of a set | Which tab the set belongs to. |
+| **Director thumbnail (variant)** | Menu item of a variant | A picture used only in the Director, in place of the Variant Manager one. |
+| **Label**, **Hidden** | Menu item | Rename a choice or leave it out. A hidden set hides its variants. |
+
+## Viewpoint cards
+
+A viewpoint can have its own **Director thumbnail**. Without one, the window takes a single snapshot of each of the first 12 viewpoints that have no picture; the camera height is **Preview Height** (155 cm by default), or the exact point with **Head Here**. The snapshots show where the point is, not the current variant, and are not refreshed on every change: reopen the window to take them again.
+
+<Tip>
+  For a demo where the headset needs every bit of GPU, give the viewpoints pictures yourself and turn off **Auto Viewpoint Previews** in the widget defaults.
+</Tip>
+
+## Changing the look
+
+The built-in layout needs nothing. To change it, open the widget defaults and set **Background**, **Button Color**, **Accent Color**, **Text Color**, **Header Color**, **Font**, **Font Size**, **Thumbnail Size**, **Show Variant Names** and **Columns** (0 = the grid fits the window). The texts of the window (title, button names) are properties too, in the group *Texts*.
+
+For a different layout, duplicate `WBP_LotoVR_Director` and select your copy in the [plugin settings](/vr-configurator/project-settings). A widget with an empty Designer uses the built-in layout; a Designer you fill in keeps your own interface.
+
+## A quick check before a demo
+
+1. Start and stop Play twice, also after changing level. The window opens and the first selection is right.
+2. Change one variant from the Director and one from the headset: the highlighted name matches in both.
+3. Check Recenter, laser, viewpoints and actions.
+4. Make the window narrower and check that every control is still reachable.

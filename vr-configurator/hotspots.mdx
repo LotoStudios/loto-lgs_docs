@@ -1,0 +1,85 @@
+---
+title: "Hotspots"
+description: "Switches in the scene the visitor touches or points at: lights, screens, video, music and commands."
+---
+
+A **Loto VR Hotspot** is an object in the scene that the visitor presses with the laser or by touching it. Use it for what belongs to the product itself rather than to the menu: a light switch, a start button, a display, a music player.
+
+<Note>
+  A **hotspot** here is an object in the scene that the visitor presses: a light, a screen, a start button. The round discs on the floor that move the visitor are something else: they are called floor hotspots and belong to [Viewpoints](/vr-configurator/viewpoints).
+</Note>
+
+Add one from section **5 Hotspots** of the panel (**Add hotspot**), or drag `BP_LotoVR_Hotspot` into the level. The panel lists every hotspot with **Switch on / Switch off** and **Details**.
+
+## Press
+
+| Property | What it does |
+|---|---|
+| **Label** | The name shown while the laser is on it. Empty = none. |
+| **Hit Size** | Size of the pressable area in cm. |
+| **Toggles** | On/off: each press flips it. Off = every press is just "on". |
+| **Powered By** | Works only while another hotspot is on. See below. |
+| **On Commands**, **Off Commands** | Console commands when it turns on or off. |
+| **Hover Material** | A glow shown while the laser is on it. |
+
+## Touching with a hand
+
+By default a hotspot can also be pressed by touching it with the **finger tip** of a tracked motion controller or tracked hand. A hand that gets near lights it up, shows its name and gives a light vibration; the touch is the click, with a stronger vibration.
+
+| Property | What it does |
+|---|---|
+| **Press With Hands** | Turn hand touch on or off. |
+| **Finger Tip** | Where the finger tip is, from the controller grip, in cm. |
+| **Touch Distance** | How close the finger tip must get to press. |
+| **Near Distance** | From this distance the hand lights it up. |
+| **Press Haptic**, **Near Haptic** | Vibration strength (0 to 1). |
+| **Press Sound** | A click heard on every press, laser or hand. |
+
+The VR menu can be touched the same way: the dashboard has its own hand settings (group **Hands**).
+
+## Sound
+
+| Property | What it does |
+|---|---|
+| **On Sounds**, **Off Sounds** | Play together when it turns on or off (for example a start-up and a shutdown sound). |
+| **Loop While On** | Loops while on (for example an idle). |
+| **Loop Delay** | Seconds after turning on before the loop starts. |
+| **Volume** | Overall volume. |
+
+## Screen
+
+Give a hotspot a **Screen Size** (cm, greater than zero) and it becomes a screen facing its forward direction. With a Screen Size of zero there is no screen.
+
+| Property | What it does |
+|---|---|
+| **Poster** | The picture waiting to be pressed. |
+| **Video** | A video shown while on (a File Media Source or an image sequence), looped. Needs the Img Media plugin. |
+| **Music**, **Title**, **Artist**, **Cover** | A song with a small player: title, artist, time, progress bar and cover. When the song ends the screen goes back to the picture. |
+| **Player Background** | The player picture (icons, buttons), used when there is no video. |
+| **Cover Rect**, **Text Left**, **Title Top**, **Bar Top** | Where the cover, text and bar sit on the screen. |
+| **Accent Color** | Colour of the bar and highlight. |
+| **Duck Background Music** | Lowers the menu's background music while the song plays (0 = silent, 1 = unchanged). |
+| **Play Icon**, **Screen Material**, **Icon Material** | The play sign and the materials used. |
+
+<Note>
+  Use music and video you own or have the rights to. The demo's music and sounds were generated for the plugin and carry no outside licence.
+</Note>
+
+## Chaining hotspots
+
+**Powered By** links one hotspot to another. A machine's display can work only while the power hotspot is on; switch the power off and the display stops. That is also how you build a light that needs the main switch, or a machine panel that needs the machine running.
+
+## From Blueprint
+
+| Node | Does |
+|---|---|
+| **Press** | Press it as the visitor would. |
+| **Set On** (`bNewOn`) | Switch it on or off directly. |
+| **Is On**, **Is Powered** | Read its state. |
+| **On Switched** (`bNowOn`) | An event to override in a Blueprint child: do your own thing when it switches. |
+
+## Related
+
+- [Viewpoints](/vr-configurator/viewpoints) for places to go.
+- [VR Visitor](/vr-configurator/vr-visitor) for how the laser and the hands reach a hotspot.
+- The console command `lotovr.ShowTouch 1` shows the hand points in light blue and the pressable zones in orange: useful to check where a hand will touch.

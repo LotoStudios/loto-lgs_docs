@@ -1,0 +1,141 @@
+---
+title: "Viewpoints"
+description: "Places where the visitor can be taken: from the menu, from a floor disc, from the Director window."
+---
+
+A **Loto VR Viewpoint** is a place the visitor can be moved to: in front of the product, behind it, inside it, at the entrance of a showroom. The visitor arrives with their head on the point (or standing on it), looking along the actor's arrow.
+
+Add one from section **6 Viewpoints** of the panel (**Add viewpoint**), or drag `BP_LotoVR_Viewpoint` into the level. Place it, turn its arrow the way the visitor should look, and give it a label. Viewpoints are optional.
+
+The panel lists them all, floor discs and Dashboard Targets included. Each row says what the point is (a disc on the floor, which menu groups lead there, the start) and has its buttons:
+
+| Button | When | What it does |
+|---|---|---|
+| **See from here** | In the editor | Puts the editor camera where the visitor's eyes will be, looking the same way. |
+| **Move to my view** | In the editor | Moves the point where the editor camera is now, turned the same way, so the visitor will see what you see. A floor point keeps its floor height; a **Head Here** point goes to the camera itself. Undo works. |
+| **Take the visitor here** | Play running | Moves the visitor to the point. |
+| **Details** | Always | Selects the point and shows its settings. |
+
+## Update a viewpoint
+
+<Steps>
+  <Step title="Look from it">
+    In section **6 Viewpoints**, press **See from here** on the point.
+  </Step>
+  <Step title="Find the better view">
+    Move the editor camera (right mouse button and W A S D) until you like what you see.
+  </Step>
+  <Step title="Move the point there">
+    Press **Move to my view**. The floor disc, the Director card and the menu shortcuts follow the point.
+  </Step>
+</Steps>
+
+**The Unreal way.** Select the point in the Outliner and move it with the gizmo, or use **Snap Object to View** from the actor's right-click menu.
+
+## How a visitor gets to a viewpoint
+
+| From | How |
+|---|---|
+| The VR menu | Numbered shortcut buttons for the viewpoints, with the name shown when pointed at. |
+| A floor disc | A clickable disc on the floor, with the laser (turn on **Show Marker**). |
+| The Director window | A button or picture card per viewpoint. |
+| Opening a Variant Set | Viewpoints can listen to Variant Sets with **Go When Set Opened**: opening *Interior* on the menu can take the visitor to the viewpoint inside the product. See [Floor hotspots and Dashboard Targets](#floor-hotspots-and-dashboard-targets). |
+| Play start | One viewpoint with **Start Here** on moves the visitor there when Play starts. |
+| Blueprint | The **Go To Viewpoint** node. |
+
+## Settings
+
+| Property | What it does |
+|---|---|
+| **Label** | The name on the Director button and the hover text. |
+| **Order** | The order of the buttons (low first). |
+| **Start Here** | Move the visitor here at Play. |
+| **Head Here** | Arrive with the head exactly on this point (for example a seat) instead of standing on it. |
+| **Go When Set Opened** | A list of Variant Set names, as in the Variant Manager. Opening one of them on the menu takes the visitor here. A rename in the Variant Manager breaks the link. |
+| **Dashboard Turn**, **Dashboard Scale**, **Dashboard Drop**, **Dashboard Forward Offset** | How the menu is turned, sized and positioned for a visitor who arrives here, for example smaller when seated. |
+| **Show Marker** | Show a clickable disc on the floor for the laser. |
+| **Marker Text**, colour, diameter, heights, aim height, fill time, sound | The look and feel of that disc. The text defaults to the label. |
+| **Director options** | Whether the viewpoint appears in the Director window (**Show in Director**), a picture for its card (**Director Thumbnail**), and the camera height for the automatic preview (**Preview Height**). |
+
+<Tip>
+  A **Head Here** viewpoint is how you put the visitor in a seat, behind a machine's controls or at a workbench. Combine it with a smaller **Dashboard Scale** so the menu fits.
+</Tip>
+
+## Floor hotspots and Dashboard Targets
+
+There are two kinds of viewpoint. They look the same in the Details panel. They differ in how the visitor reaches them.
+
+| | Floor hotspot | Dashboard Target |
+|---|---|---|
+| Blueprint | `BP_LotoVR_Viewpoint` | `BP_LotoVR_DashboardTarget` |
+| On the floor | A clickable disc when **Show Marker** is on | Nothing. It is invisible. |
+| In the public list and numbered shortcuts | Yes | No |
+| Reached by the laser on the floor | Yes, with **Show Marker** on | No |
+| Reached by opening a Variant Set on the menu | Yes, if it lists the set in **Go When Set Opened** | Yes, if it lists the set in **Go When Set Opened** |
+| Reached by choosing a variant in VR | No | Yes, if it lists the set in **Go When Set Opened** |
+| In the Director window | **Show in Director**, on by default | **Show in Director**, off by default |
+
+A Dashboard Target is a normal viewpoint with the actor tag `LotoVR.DashboardOnly`. `BP_LotoVR_DashboardTarget` has the tag already. The Blueprint node `IsDashboardOnly` tells them apart.
+
+Use a floor hotspot for a place the visitor chooses to go to. Use a Dashboard Target for a place the menu takes the visitor to by itself: a close view of the wheels when the **Rims** set opens, the saddle when the **Saddle & Grips** set opens. The visitor does not see a disc for it and it does not add a button to the menu.
+
+The bicycle demo has both: three floor hotspots, and Dashboard Targets for the close views.
+
+### Go When Set Opened
+
+**Go When Set Opened** is a list of Variant Set names, as written in the Variant Manager. One viewpoint can list several sets.
+
+| What the visitor does | What happens |
+|---|---|
+| Opens a Variant Set with its button on the menu bar | The visitor goes to the viewpoint that lists the set. If a Dashboard Target and a floor hotspot both list it, the Dashboard Target wins. If there are several, the lowest **Order** wins. |
+| Chooses a variant in VR | The visitor goes to the Dashboard Target that lists that set. Floor hotspots are not used here. |
+| The operator chooses a variant in the Director window | Nothing moves. The operator does not move the visitor by changing a variant. |
+
+If the visitor is already at that Dashboard Target, they are not moved again, so choosing a second colour does not turn their head.
+
+If no viewpoint lists a set, its button only opens the choices and the visitor **stays where they are**.
+
+### Choose it from the set: move or stay still
+
+You can set this up from the set's side too. In section **2 Variants** of the panel, next to each set name, the dropdown **on press, the visitor** has:
+
+| Choice | What happens when the visitor presses that set's button |
+|---|---|
+| **Stays still** | The row of choices opens; the visitor does not move. |
+| **Goes to** *a viewpoint* | The visitor is taken to that viewpoint. The list shows floor discs and the points the menu only goes to. |
+
+The dropdown writes the same **Go When Set Opened** lists, so you can still edit a viewpoint by hand. A set goes to one place: choosing a viewpoint removes the set from the others. Undo works.
+
+![On press, the visitor: stays still or goes to a viewpoint](/images/vr-configurator/panel-visitor-on-press.png)
+
+<Warning>
+  **Go When Set Opened** compares the text you typed with the Variant Set name **by name**. If you rename the set in the Variant Manager, the link breaks and the visitor is no longer taken there. There is no error. After a rename, update this list. See [Names are links](/vr-configurator/variants-and-menu#names-are-links).
+</Warning>
+
+### Settings of the Director card
+
+| Property | What it does |
+|---|---|
+| **Show in Director** | Shows this viewpoint as a card in the Director window and lets the operator send the visitor there. It does not change the laser or the VR buttons. |
+| **Director Thumbnail** | A picture for the card. With one, no snapshot is taken. |
+| **Preview Height** | Height of the preview camera above the floor. |
+
+For a Dashboard Target, **Show in Director** is a separate setting and is off by default.
+
+### Menu button for floor hotspots
+
+The round button on the menu that shows or hides the floor discs is labelled **Hotspot**. From Blueprint use **Set Markers Visible**.
+
+## From Blueprint
+
+| Node | Does |
+|---|---|
+| **Go To Viewpoint** (Subsystem) | Moves the visitor so their head ends up on the viewpoint. |
+| **Go To Viewpoint For Set** (`SetName`) | Goes to the viewpoint that lists this Variant Set. |
+| **Get Viewpoints**, **Get Current Viewpoint** | Read the list and the last place reached. |
+| **Set Markers Visible** | Show or hide the floor discs. |
+| **On Visitor Arrived** | An event on the viewpoint, to override: for example open the doors when the visitor gets there. |
+
+## Related
+
+[Director Window](/vr-configurator/director-window) shows each viewpoint as a card with a picture.

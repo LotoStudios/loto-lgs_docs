@@ -1,0 +1,48 @@
+---
+title: "Update History"
+description: "Every version of Loto VR Product Configurator: the Unreal Engine version it is for and what changed."
+---
+
+The newest version is first. Each entry gives the plugin version, the Unreal Engine version it is built for, and what was added, changed or fixed.
+
+## Current version
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** |
+| Release date | To be announced (first release) |
+| For Unreal Engine | 5.8 |
+| Platform | Windows (Win64) |
+| This documentation | Written for 1.0.0 |
+
+To see which version you have: *Edit > Plugins*, search **Loto VR Product Configurator**; the version is under the plugin's name. It is also the `VersionName` in `LotoVRConfigurator.uplugin`.
+
+## v1.0.0 (first release)
+
+**For UE:** 5.8
+
+First release.
+
+| Area | Included |
+|---|---|
+| Panel | One editor panel, **Loto VR Configurator**, from the **Loto** menu (also under **Tools > Loto Studios**), with seven sections: Start, Variants, VR Menu, Actions, Hotspots, Viewpoints, Director and Play. A checklist with a fix button on every red row, and the panel keeps working with Play running. English by default with an **EN \| it** switch. The plugin version next to the title. New style, Save as new style and Save look into style; a warning when a style is shared with other maps. |
+| VR menu | A 3D menu built by itself from the Variant Manager: a button per Variant Set, an item per variant, shown as a material sphere, a thumbnail, a text tile or your own mesh. Selected item enlarged, hover sounds, background music, command groups, round action buttons. A **Reset** button. |
+| Menu items panel | **Loto VR Menu**: name, look, hidden, sounds and Director options for every set and variant, with **Fill from Variant Manager**. |
+| What a variant shows | In section **2 Variants**, a choice under each variant: Name, Picture, Material or 3D model, and one for the whole set. The style setting **Variants Show By Default** (Name or Auto). Blueprint nodes `GetVariantDisplay`, `GetVariantMaterial`. |
+| Viewpoint editing | **See from here** and **Move to my view** for every viewpoint in section **6 Viewpoints**; each point shows its label and its Outliner name. |
+| Style | One Data Asset for the whole look: layout, materials, bar model, item row, round buttons, feedback, music, prices. Three ready looks: Ivory (default), Night and gold (showroom), Workshop (bicycle). A bar made of one piece per button, so it fits any number of sets. Names and icons on the mini dock pick a colour that reads on the dock (**Dock Text Size**, **Dock Text Color**). Names on plates, the selected one too, pick a colour that reads on the plate. |
+| Actions | Menu buttons that are not variants: console commands, on/off buttons with icons, own sounds, a Level Sequence to play, a Custom Event of any Blueprint in the level chosen from the panel, Blueprint events **On Action**, **On Variant Selected**. |
+| Openable parts | The **Loto VR Openable** component and the `BP_LotoVR_OpenablePart` Blueprint for doors, lids, drawers, sliding panels and flaps, with ready movements, driven by an action or by Blueprint. |
+| Hotspots | **Loto VR Hotspot**: objects pressed with the laser or the finger tip, sounds, loops, console commands, optional screen with picture, video or music player, chained with **Powered By**. |
+| Viewpoints | **Loto VR Viewpoint**: places to take the visitor to, from numbered menu shortcuts, floor hotspots, the Director window or when a Variant Set opens. Dashboard Targets (`BP_LotoVR_DashboardTarget`) for places only the menu goes to. Head-on-point arrival, menu size and turn per viewpoint. |
+| VR visitor | **Loto VR Pawn** and a game mode: headset camera, two controllers, laser, snap turn, floor snap. The **Loto VR Laser** component for your own pawn, with pass-through, haptics and a beam only over what can be pressed. |
+| Hands | The menu and hotspots can be touched with the finger tip of a tracked controller or hand, with near-highlight and vibration. |
+| Director window | A desktop window to switch variants, show or hide the menu, move the visitor, laser and audio, with tabs, thumbnails and viewpoint cards. **- 10 cm** and **+ 10 cm** buttons for the visitor's height. **Save** and **Load** buttons with the total. A **Reset** button. Opens at start or with `LotoVR.Director`. |
+| Prices | The **Loto VR Price List** Data Asset: base price, price format, total format, a price per variant. The total shows in the VR menu, on a name plate under the dock, and in the Director window. **Total Position** on the menu moves the total: drag it in the level or the Blueprint viewport, or set it from Blueprint. In VR a currency symbol the font cannot draw is written as its code (EUR). Blueprint nodes `GetTotalPrice`, `GetTotalText`, `GetActivePrices`. |
+| Configurations | `GetCurrentConfiguration`, `ApplyConfiguration`, `SaveConfiguration`, `LoadConfiguration`, `HasSavedConfiguration`. One slot per product. |
+| Several products | Actions that run `open <map>` keep the choices of the product that is left. Coming back shows them again (**Remember Choices Between Products**, on by default). |
+| Material Values | The **Loto VR Material Values** component: a Variant Set changes values of a material through Custom Primitive Data, so a finish does not need a material per colour. |
+| Settings | Project Settings > Plugins > Loto VR Configurator: Director window (including **Height Step**), default style, and configurations (**Remember Choices Between Products**, **Director Save Slot**). |
+| Demo: showroom | `L_LotoVR_Showroom` with an original concept car (the GT-46): Paint (6), Interior (4), Wheels (3), Seats (2), Calipers (2), doors that open with the **Open** action, viewpoints, a price list. The studio is in `Content/Studio`. A minimal map, `L_LotoVR_Demo`, is also included. A library of generic finish materials. |
+| Demo: bicycle | `L_LotoVR_Velo` with a bicycle: frame colour, finish, saddle and grips, rims, basket, bottle, top case and five presets, a price list, floor hotspots and Dashboard Targets, and a menu of round buttons on a rod (`SM_LotoVR_BarPiece_*` and `SM_LotoVR_Bar_*` meshes). |
+| Requirements | Engine plugins Variant Manager Content, Enhanced Input and Img Media (turned on automatically). Windows (Win64). |

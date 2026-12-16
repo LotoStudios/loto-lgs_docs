@@ -1,0 +1,72 @@
+---
+title: "Quick Start"
+description: "From an empty level to a VR menu that changes your product, in about ten minutes."
+---
+
+Unreal Engine 5.8, Windows. No C++ needed. A headset is optional: you can test everything on screen.
+
+## 1. Try the demo first (2 minutes)
+
+1. **Edit > Plugins**, search **Loto**, tick **Loto VR Product Configurator**, restart the editor.
+2. Open the **Loto** menu on the menu bar and choose **Loto VR Configurator: Open Demo Map**. It is `/LotoVRConfigurator/Maps/L_LotoVR_Showroom`.
+3. Press **Play**. The menu is built around you and the **Director window** opens on the desktop.
+
+The demo has an original concept car, the GT-46, with five Variant Sets:
+
+| Variant Set | Choices |
+|---|---|
+| Paint | 6 |
+| Interior | 4 |
+| Wheels | 3 |
+| Seats | 2 |
+| Calipers | 2 |
+
+The doors open and close with the **Open** action, which is a menu button that is not a variant. See [Actions and Openable Parts](/vr-configurator/actions-and-openable-parts).
+
+The demo also has a second product, a bicycle, with its own map: `/LotoVRConfigurator/Maps/L_LotoVR_Velo`. Use the menu button that opens it, or open the map by hand. Both demos show a price total under the menu. See [Multiple Products](/vr-configurator/multiple-products) and [Prices and Total](/vr-configurator/prices-and-total).
+
+Both demo maps use the same studio (meshes, materials, lights and post process), in `/LotoVRConfigurator/Studio`. You can reuse it in your own level.
+
+The Director window can lower or raise the visitor's eyes with the **- 10 cm** and **+ 10 cm** buttons, so you can try the menu at another height.
+
+## 2. Set up your own product (10 minutes)
+
+<Steps>
+  <Step title="Build your variants as usual">
+    Put a **Level Variant Sets** actor in your level and create Variant Sets and variants in the Variant Manager. Nothing special: whatever you can switch there, the visitor will be able to switch.
+  </Step>
+  <Step title="Open the panel">
+    Choose **Loto > Loto VR Configurator** (also under **Tools > Loto Studios**). The panel opens on section **1 Start**.
+  </Step>
+  <Step title="Fix the red rows, top to bottom">
+    Each row has its own button. Link the Variant Manager, add the VR menu, check the menu style, set the VR visitor (the one with the laser), add a Player Start. The two optional rows (viewpoints, hotspots) can stay as they are.
+  </Step>
+  <Step title="Try it on screen">
+    Open section **7 Director and Play** and press **Play**. Click a choice in section **2 Variants**: the product changes in the scene and in the VR menu.
+  </Step>
+  <Step title="Try it in the headset">
+    With a headset connected (for example a Quest with Link), press **Play in VR**. Point the laser at a button and pull the trigger.
+  </Step>
+</Steps>
+
+<Frame caption="Section 1 Start: all rows green means you can press Play.">
+  <img src="/images/vr-configurator/panel-start.png" alt="The Start section of the panel" />
+</Frame>
+
+## 3. Then, as you need them
+
+| You want to... | Go to |
+|---|---|
+| Rename items, change how they look, add sounds | Section **3 VR Menu**, see [Variants and VR Menu](/vr-configurator/variants-and-menu) |
+| Add a button that opens a door or runs a command | Section **4 Actions**, see [Actions and Openable Parts](/vr-configurator/actions-and-openable-parts) |
+| Add a switch the visitor can touch (light, screen, music) | Section **5 Hotspots**, see [Hotspots](/vr-configurator/hotspots) |
+| Take the visitor to a place | Section **6 Viewpoints**, see [Viewpoints](/vr-configurator/viewpoints) |
+| Guide the visit from the computer | Section **7**, see [Director Window](/vr-configurator/director-window) |
+| Show a price for each option and a total | [Prices and Total](/vr-configurator/prices-and-total) |
+| Let the visitor save a choice, or go to another product | [Saving Configurations](/vr-configurator/saving-configurations), [Multiple Products](/vr-configurator/multiple-products) |
+| Change gloss or metal without a material per combination | [Material Values](/vr-configurator/material-values) |
+| Use your own VR pawn | [VR Visitor](/vr-configurator/vr-visitor) |
+
+<Tip>
+  The panel also works while Play is running: its commands then act on the live scene. Use it to try an action, switch a hotspot or take the visitor to a viewpoint without leaving the game.
+</Tip>

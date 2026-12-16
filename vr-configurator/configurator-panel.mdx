@@ -1,0 +1,112 @@
+---
+title: "The Configurator Panel"
+description: "One editor panel for the whole configurator, from an empty level to Play in VR."
+---
+
+Open it from the **Loto** menu on the editor's menu bar: **Loto > Loto VR Configurator** (also under **Tools > Loto Studios**). It is an Editor Utility Widget (`EUW_LotoVR_Configurator`), so you can duplicate it and adapt it.
+
+<Frame caption="The panel on section 1 Start.">
+  <img src="/images/vr-configurator/panel-start.png" alt="The Loto VR Configurator panel" />
+</Frame>
+
+The header says which mode you are in:
+
+| Header | Meaning |
+|---|---|
+| **Editor: commands change the level** | Play is not running. Buttons change your level, as if you did it by hand (and can be undone). |
+| **Play is running: commands act on the scene** | Buttons act on the live scene. Nothing of it is saved to the level. |
+
+The **EN | it** switch in the header changes the panel language between English and Italian. The choice is remembered for each user.
+
+Next to the title the header shows the plugin version (for example **v1.0.0**). It is read from the plugin itself, so it is always the version installed in your project. Quote it when you write to support.
+
+## The seven sections
+
+| Section | What it is for |
+|---|---|
+| **1 Start** | A checklist of what the level needs, with a fix button on every red row. |
+| **2 Variants** | Every choice of the linked Variant Manager, applied with one click. |
+| **3 VR Menu** | The menu style, the items panel, **Fill from Variant Manager**. |
+| **4 Actions** | Menu buttons that are not variants, and the openable parts of your product. |
+| **5 Hotspots** | Switches the visitor touches or points at: lights, screens, video, music, commands. |
+| **6 Viewpoints** | Places to take the visitor to. |
+| **7 Director and Play** | Play in VR, Play on screen, the Director window, laser, audio, plugin settings, the guide. |
+
+Under each list, the panel shows the details of the object you selected, so you do not have to hunt for it in the level.
+
+## 1 Start
+
+Work from top to bottom: every red row has a button to fix it. When all rows are green, press Play.
+
+| Row | Green when | The button |
+|---|---|---|
+| **Variant Manager** | A Level Variant Sets is linked to the level and to the menu. | **Link the Variant Manager** |
+| **VR menu (dashboard)** | The menu is in the level and linked to the variants. | **Add**, **Link variants**, **Show** |
+| **Menu style** | A style Data Asset is in use (it shows its number of items and actions). If none, set the default one in the plugin settings. | **Open** |
+| **VR visitor (hands and laser)** | The level uses a VR visitor with the Loto VR Laser: the plugin's own, or your pawn with the **Loto VR Laser** component added. Also green when the project's default game mode provides it. | **Use BP_LotoVR_GameMode** |
+| **Starting point** | There is a Player Start where the visitor enters the scene. | **Add** |
+| **Viewpoints (optional)** | Shows how many there are. | **Open** |
+| **Hotspots (optional)** | Shows how many there are. | **Open** |
+
+## 2 Variants
+
+Every Variant Set and variant of the linked Variant Manager, as buttons. Click one:
+
+- in the editor, it is applied to the level, as in the Variant Manager;
+- with Play running, it changes at once in the scene and in the VR menu.
+
+The section also shows which Variant Sets file is linked and how many variants it has. A red warning says when the chosen file does not control anything in this level.
+
+**Open Variant Manager** jumps to the Variant Manager window.
+
+Under each variant a drop-down chooses what it shows in the VR menu: **Name**, **Picture**, **Material** or **3D model**, with the field for the picture, material or model when one is needed. **From view** takes the picture from the editor camera, with the VR menu and the viewpoints hidden; the picture keeps the real light of the scene. Beside each set name, **whole group in VR** sets every variant of the set at once. See [Choose what each variant shows](/vr-configurator/variants-and-menu#choose-what-each-variant-shows).
+
+Next to it, **on press, the visitor** says what happens when the visitor presses that set's button in VR: **Stays still**, or **Goes to** one of the viewpoints of the level. See [Choose it from the set: move or stay still](/vr-configurator/viewpoints#choose-it-from-the-set-move-or-stay-still).
+
+## 3 VR Menu
+
+| Control | What it does |
+|---|---|
+| **Style (Data Asset)** | The style used by the menu in the level. Duplicate the default one to make your own. |
+| **New style** | Makes a new, empty style. |
+| **Save as new style** | Makes a copy of the current style. |
+| **Save look into style** | Saves the look of the menu in the scene (the file and the mini dashboard) into the style. The style option **Use This Look for the Menu** then applies it. |
+| **Menu items** | Opens the **Loto VR Menu** panel: name, look and sounds of every set and variant. |
+| **Fill from Variant Manager** | Adds the missing items and keeps the ones you already customised. |
+| **All settings** | Opens the whole style asset. |
+| **Hide / Show**, **Bring in front** | Show or hide the menu, or bring it back in front of the visitor (with Play running). |
+| **Size and position** | The details of the menu actor: rows, mini dashboard, position. |
+
+The panel warns you when the style is also used by other maps, or is the plugin's own style, before you edit it. The menu in the scene redraws at once when you change a style or press **Fill from Variant Manager**.
+
+More in [Variants and VR Menu](/vr-configurator/variants-and-menu).
+
+## 4 Actions
+
+Menu buttons that are not variants, and the **Openable parts** list. Each action has **Try** (with Play running it runs the action, otherwise it starts Play), **Add action**, **Edit in the style** and **Delete**. Under each action you choose the **sequence** it plays and the **Blueprint** event it runs, see [Run a sequence or a Blueprint event](/vr-configurator/actions-and-openable-parts#run-a-sequence-or-a-blueprint-event). Each openable part has **Open** and **Close** to try it, and **Add openable part from selection** makes one from what you selected in the level. If a part listens to an action that the style does not have, the panel says so and offers **Create action**. More in [Actions and Openable Parts](/vr-configurator/actions-and-openable-parts).
+
+## 5 Hotspots
+
+A list of the hotspots in the level with **Switch on / Switch off**, **Details** and **Add hotspot**. More in [Hotspots](/vr-configurator/hotspots). When the level has viewpoints, a row reminds you that the discs on the floor are viewpoints and opens section 6.
+
+## 6 Viewpoints
+
+A list of the viewpoints, floor discs and Dashboard Targets included, with **See from here** and **Move to my view** (in the editor), **Take the visitor here** (with Play running), **Details** and **Add viewpoint**. Each row shows the label and, in brackets, the name of the point in the Outliner, for example *Side (View_Side)*, so you can find it in the level. It says whether the point is a disc on the floor, which menu groups lead there, whether it is the start and whether it is shown in the Director. More in [Update a viewpoint](/vr-configurator/viewpoints#update-a-viewpoint).
+
+## 7 Director and Play
+
+| Control | What it does |
+|---|---|
+| **Play in VR** | Starts VR Preview: a headset connected (for example a Quest with Link) and Play. |
+| **Play** | Play in the editor viewport, no headset. |
+| **Stop** | Stops Play. |
+| **Director window** | Opens or closes the desktop window for whoever guides the visit. See [Director Window](/vr-configurator/director-window). |
+| **Laser on / off** | Turns the visitor's laser on or off. |
+| **Reset configuration** | Puts back the variants, open parts and position of the start. |
+| **Audio on / off** | Mutes or unmutes the game audio. |
+| **Plugin settings** | Opens Project Settings for the plugin. See [Project Settings](/vr-configurator/project-settings). |
+| **Guide** | Opens the plugin's guide. |
+
+<Note>
+  The same buttons do different things in the two modes: in the editor they change your level, with Play running they act on the live scene. Check the header to know which of the two you are in.
+</Note>

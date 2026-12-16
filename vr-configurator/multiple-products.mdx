@@ -1,0 +1,107 @@
+---
+title: "Multiple Products"
+description: "Put several products in one project, switch between them from the VR menu, and keep each product's choices."
+---
+
+One project can hold several products. Each product is its own map with its own Variant Sets, menu style and price list. The visitor moves between them with a button in the VR menu.
+
+The plugin has two demo products:
+
+| | Showroom | Bicycle |
+|---|---|---|
+| Product | Concept car (GT-46) | A bicycle |
+| Map | `/LotoVRConfigurator/Maps/L_LotoVR_Showroom` | `/LotoVRConfigurator/Maps/L_LotoVR_Velo` |
+| Assets | `/LotoVRConfigurator/Demo/GT46` | `/LotoVRConfigurator/Demo/Velo` |
+| Variant Sets file | `LVS_LotoVR_Showroom` | `/LotoVRConfigurator/Demo/Data/LVS_LotoVR_Velo` |
+| Style | `DA_LotoVR_ShowroomStyle` | `DA_LotoVR_VeloStyle` |
+| Price list | `PL_LotoVR_Showroom` | `PL_LotoVR_Velo` |
+
+The car and the bicycle are examples. The plugin does not care what the product is.
+
+<Frame caption="The bicycle map in the demo.">
+  <img src="/images/vr-configurator/demo-velo-studio.png" alt="The bicycle demo map" />
+</Frame>
+
+## The bicycle demo
+
+The bicycle is `BP_LotoVR_Velo` in `/LotoVRConfigurator/Demo/Velo`. The basket, the bottle and the top case are separate parts with the same origin as the bicycle, so each one can be switched on or off.
+
+Its Variant Sets:
+
+| Variant Set | Choices |
+|---|---|
+| Frame Color | 8 |
+| Finish | Glossy, Matte, Metallic, Satin |
+| Saddle & Grips | 5 (saddle and grips change together) |
+| Rims | 5 |
+| Basket, Bottle, Top Case | one set each, two choices: with or without |
+| Presets | Urban, Vintage, Sport, Touring, Premium |
+
+The materials are in `/LotoVRConfigurator/Demo/Velo/Materials`, one per part. The Finish set does not change the material. It changes values in it. See [Material Values](/vr-configurator/material-values).
+
+The map has several [viewpoints](/vr-configurator/viewpoints). Three are floor hotspots. The others are Dashboard Targets, reached when the visitor opens a Variant Set.
+
+## Switch product from the menu
+
+A menu action can run a console command. The command `open` loads another map.
+
+<Steps>
+  <Step title="Add an action to the style">
+    Open the style of the first product. In the **Actions** list add one action: give it a **Name** and a **Label** (the text on the button).
+  </Step>
+  <Step title="Add the command">
+    In **Console Commands** write `open ` followed by the path of the other map, for example:
+
+    `open /LotoVRConfigurator/Maps/L_LotoVR_Velo`
+  </Step>
+  <Step title="Do the same in the other product">
+    Add an action to the style of the other map that opens the first one.
+  </Step>
+</Steps>
+
+The action becomes a round button under the menu bar and a button in the [Director window](/vr-configurator/director-window). See [Actions and Openable Parts](/vr-configurator/actions-and-openable-parts).
+
+In the demo, the showroom has a button that opens the bicycle map and the bicycle map has a button that opens the showroom. The bicycle style has no **Open** action: the bicycle has no doors.
+
+## Choices are kept when you come back
+
+When an action runs a console command that starts with `open ` or `travel `, the plugin first stores the choices of the product the visitor is leaving. When the visitor returns, the choices appear again.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Remember Choices Between Products** | on | Show the earlier choices when the visitor goes back to a product in the same session. |
+
+This setting is in **Project Settings > Plugins > Loto VR Configurator**, group **Configuration**. See [Project Settings](/vr-configurator/project-settings).
+
+What to expect:
+
+| Situation | Result |
+|---|---|
+| Bicycle, then showroom, then bicycle | The bicycle shows the choices from before. |
+| Showroom, then bicycle, then showroom | The showroom shows its earlier choices. |
+| **Reset** after coming back | Goes back to the start state of the map, not to the remembered choices. |
+| You close the game | The remembered choices are gone. They live in memory only. To keep them, use [Saving Configurations](/vr-configurator/saving-configurations). |
+
+Choices are stored by the product name, which is the map. The visitor's choices are matched back to the variants **by name**.
+
+<Warning>
+  If you rename a Variant Set or a variant in the Variant Manager, remembered choices for that name are no longer found. The rest still apply.
+</Warning>
+
+### From Blueprint
+
+| Node | What it does |
+|---|---|
+| `RememberConfiguration` (VR subsystem) | Stores the current choices in memory now. This is done by itself before a `open` or `travel` command from an action. Use it if you change map from your own Blueprint. |
+| `ForgetAll` (class *Loto VR Session Subsystem*, a Game Instance subsystem) | Clears everything that was remembered. |
+
+## What each product needs
+
+Each map is set up the normal way. See [Quick Start](/vr-configurator/quick-start). In short, each product has:
+
+- a Level Variant Sets and the Variant Manager setup for it;
+- a VR menu and a style (or its own copy of the style);
+- its own viewpoints and Player Start;
+- optionally a [price list](/vr-configurator/prices-and-total).
+
+Several maps can share one style, but then they share its actions and its price list. Give each product its own style if the prices or actions differ.

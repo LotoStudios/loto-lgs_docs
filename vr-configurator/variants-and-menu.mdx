@@ -1,0 +1,190 @@
+---
+title: "Variants and VR Menu"
+description: "How the VR menu is built from the Variant Manager, and how to restyle it."
+---
+
+## From Variant Manager to VR menu
+
+The **Loto VR Dashboard** actor (Blueprint `BP_LotoVR_Dashboard`) reads a **Level Variant Sets** actor and builds the menu around the visitor at Play:
+
+- one **button on the bar** for every Variant Set;
+- one **item in the row** for every variant of the open set.
+
+Choosing an item applies the variant through the Variant Manager, so everything a variant does in the editor (materials, meshes, visibility, properties) happens in VR as well.
+
+| Dashboard property | What it does |
+|---|---|
+| **Variant Sets Actor** | The Level Variant Sets to read. Empty = the first one in the level. |
+| **Style** | The look and layout. Empty = the default style from Project Settings. |
+| **Place Around Visitor** | At Play, place the arc around the visitor. |
+| **Start Set** | The Variant Set open at start (and shown in the editor). |
+| **Preview In Editor** | Build the menu in the editor viewport too. |
+
+If you change the Variant Manager after the menu was built, press **Rebuild** on the dashboard.
+
+## How each item looks
+
+A variant shows its **name** unless you choose otherwise. The style setting **Variants Show By Default** decides what a variant shows when nothing is chosen for it: **Text** (the name, the default of a new style) or **Auto** (the plugin chooses: a material sphere when the variant captures a material, else its thumbnail, else the name). The two demo car styles use Auto.
+
+| Display | Shows |
+|---|---|
+| **Auto** | Material sphere, else thumbnail, else text tile. |
+| **Text** | A tile with the variant name only. |
+| **Thumbnail** | The variant thumbnail from the Variant Manager. |
+| **Swatch** | A sphere wearing the material captured by the variant. |
+| **Mesh** | A mesh you give, for example a wheel rim. |
+
+An item with a mesh can set a material (one for all slots, or one per slot), scale, rotation, **Keep Mesh Size** (use the scale as the real size) and **Spin When Selected** (a wheel turning on its own axis).
+
+## The menu items panel
+
+In section **3 VR Menu** of the panel, **Menu items** opens the **Loto VR Menu** panel (also on the main toolbar next to Play and under **Window**). It lists the style's items grouped by set.
+
+<Steps>
+  <Step title="Choose the style">
+    The panel works on the style Data Asset of the dashboard in the level.
+  </Step>
+  <Step title="Fill from Variant Manager">
+    Adds the items that are missing, from the loaded Variant Manager actors, and never deletes or overwrites what you already customised. If you have several managers open, check the targets before saving.
+  </Step>
+  <Step title="Edit an item">
+    Expand a set, then a row, and change what you need.
+  </Step>
+</Steps>
+
+| Field | What it does |
+|---|---|
+| **Target** | What the item is linked to: a Variant Set, or `Set/Variant`. Links are by name: if you rename a set or a variant in the Variant Manager, update the target. |
+| **Label** | The name shown in VR. Empty = the name in the Variant Manager. |
+| **Hidden** | Leave it out of the menu. A hidden set hides its variants too. |
+| **Display**, **Look** | How it looks, as in the table above. |
+| **Hover sound**, **Click sound** | Sounds for this item. Empty = the style default. The panel has buttons to preview them. |
+| **Director fields** | The tab a set belongs to in the Director window, and an optional picture for a variant. See [Director Window](/vr-configurator/director-window). |
+
+**Full list** keeps the standard editor controls to create, duplicate, move or delete rows by hand.
+
+<Note>
+  While Play is running the menu rebuilds at every change you make in the items panel, so you see the result at once.
+</Note>
+
+## Choose what each variant shows
+
+The quickest way is section **2 Variants** of the Configurator panel. Every variant of every set is listed, and under each one a drop-down says what it shows in the VR menu.
+
+![The Variants section with a choice under each variant](/images/vr-configurator/panel-variants-show.png)
+
+| Choice | What you see in VR | What it needs |
+|---|---|---|
+| **Name** | A tile with the variant name. | Nothing. |
+| **Picture** | A tile with the variant's picture. | A picture: pick a texture, or press **From view** to take it from the level viewport as it is now. The picture is the variant's own thumbnail, so the Variant Manager and the Director show it too. |
+| **Material** | A sphere wearing a material. | Nothing if the variant changes a material: the sphere wears that one. Otherwise pick a material in the field under the choice. |
+| **3D model** | A small copy of a Static Mesh, for example the accessory the variant adds. | The model: pick a Static Mesh in the field under the choice. |
+
+<Steps>
+  <Step title="Open the list">
+    Open the Configurator panel and go to **2 Variants**. The menu in the level must have a style (section **3 VR Menu**).
+  </Step>
+  <Step title="Choose for one variant">
+    Under the variant, open the drop-down and pick **Name**, **Picture**, **Material** or **3D model**. If the choice needs something, a field appears under it.
+  </Step>
+  <Step title="Or for the whole set">
+    Beside the set name, **whole group in VR** applies one choice to every variant of the set. You can still change single variants afterwards.
+  </Step>
+</Steps>
+
+![A 3D model in the menu: "With" shows the basket, "Without" shows its name](/images/vr-configurator/menu-variant-3d-model.jpg)
+
+The choice is saved in the style (a row in **Menu Items** with **Display** set), so every level with that style gets it. Undo works as usual. While Play is running the VR menu changes at once.
+
+<Note>
+  Until the picture, material or model is there, the VR menu shows the name and the panel writes what is missing in orange. A tile is never left empty.
+</Note>
+
+**The Unreal way.** The same choices are fields of the style: in **Menu Items**, add a row with **Target** `Set/Variant`, tick **Display** and choose Text, Thumbnail, Swatch or Mesh, and fill **Look** (Mesh, Material). The Blueprint node **Get Variant Display** returns what a variant really shows.
+
+## Names are links
+
+<Warning>
+  Several parts of the plugin find a Variant Set or a variant **by its name**, as it is written in the Variant Manager. If you **rename** a Variant Set or a variant there, these links are not updated. They do not show an error. They just stop working.
+</Warning>
+
+| Where the name is used | What stops working after a rename |
+|---|---|
+| **Prices** rows in a [price list](/vr-configurator/prices-and-total) (**Set** and **Variant**) | That option counts as free. The total is too low. |
+| **Go When Set Opened** on a [viewpoint](/vr-configurator/viewpoints) | Opening the set no longer takes the visitor there. |
+| A [saved configuration](/vr-configurator/saving-configurations), and the choices [kept between products](/vr-configurator/multiple-products) | That choice is skipped when loading. The rest still apply. |
+| **Target** of a menu item in the style (`Set` or `Set/Variant`) | The item is no longer linked to its variant. |
+| **Variant Looks** keys (`Variant name` or `Set name/Variant name`), **Set Display**, **Hidden Sets**, **Set Labels** in the style | The look, the display or the hidden state is no longer applied to it. |
+| **Finish Set Name** in the style | The set no longer gets the Finish layout. |
+
+How to rename safely:
+
+1. Rename in the Variant Manager.
+2. In the same sitting, update every place in the table that used the old name.
+3. In **Fill from Variant Manager** (section 3 of the panel), check the new items, and remove the old ones.
+4. Press Play and check one price, one viewpoint and one load.
+
+Capital letters are ignored when prices and saved configurations are matched. Spelling is not.
+
+## The style asset
+
+The look of the menu lives in a **Data Asset** (`DA_LotoVR_DefaultStyle`, the demos use `DA_LotoVR_ShowroomStyle` and `DA_LotoVR_VeloStyle`). Do not edit the default in place: duplicate it and give the copy to the dashboard, so updates do not overwrite your work.
+
+### Three ready looks
+
+The plugin has three looks ready to copy (**Save as new style** in section **3 VR Menu**). Their bar is made of one piece under each button, so it fits any number of Variant Sets.
+
+| Style | Look |
+|---|---|
+| `DA_LotoVR_DefaultStyle` - Ivory | Light bar with a terracotta line; the chosen button turns terracotta. |
+| `DA_LotoVR_ShowroomStyle` - Night and gold | Black bar with a gold line; the chosen button turns solid gold. |
+| `DA_LotoVR_VeloStyle` - Workshop | Round cream buttons on a black rod with knobs at the ends; the chosen button turns orange. |
+
+![Ivory](/images/vr-configurator/style-ivory.jpg)
+
+![Night and gold](/images/vr-configurator/style-night-gold.jpg)
+
+![Workshop](/images/vr-configurator/style-workshop.jpg)
+
+To make your own, change the colours in the copy (**Tile Color**, **Active Tile Color**, the text colours) and the materials in `Studio/Materials/Styles`. With your own bar, see the **Bar Model** group below.
+
+| Group | What you control |
+|---|---|
+| **Layout** | Radius of the arc, heights of the bar and of the items, angle and tilt, item size, gap, how far the menu follows the visitor. |
+| **Look** | Meshes and materials of tiles and spheres, text size and colours, enlargement of the selected item, spin speed. |
+| **Content** | How each set is shown, a look for single variants, sets to hide, actions, command groups, set labels. |
+| **Bar Model** | Your own meshes for the bar, its buttons and its ends. **Bar Body Repeats Per Button** puts one bar piece under each button, and **Bar Body End Mesh** closes the ends, so the bar fits any number of sets (off = one mesh for the whole bar, modelled for a set number of buttons). **Tint Bar Buttons** gives modelled buttons the tile colours; **Icon Mesh Material** is the material of the 3D icons. |
+| **Item Row** | Radius, tilt, spacing and nameplate of the item row, and the speed it opens. |
+| **Round Buttons** | Actions and the show/hide button as round icon buttons under the bar; size, position, materials, icons. On the mini dock, **Dock Text Size** sets the size of a name without icon (0 = about a third of the dock height; a long name shrinks to fit), and **Dock Text Color** its colour (alpha 0 = automatic: the menu text colour when it reads on the dock, otherwise a warm white). Dock icons that would not read on the dock take the same colour. |
+| **Menu** | The list of menu items edited in the items panel. |
+| **Feedback** | Sounds for passing over, choosing, opening a row and actions, volume, how much an item grows under the laser. |
+| **Music** | Background music in a loop, its volume and fade-in. |
+| **Prices** | The price list, and where the total sits in the menu. See [Prices and Total](/vr-configurator/prices-and-total). |
+
+### Icons on the bar buttons
+
+Each bar button shows a small 3D icon above its name. The plugin picks it from the name of the Variant Set:
+
+| The set is called (or one of its words is) | Icon |
+|---|---|
+| Paint, Color, Finish | Drop |
+| Wheel, Rim | Wheel |
+| Leather, Fabric, Material | Leather |
+| Trim, Accessory, Option | Layers |
+| Seat, Saddle, Interior | Seat |
+| Basket, Bag | Basket |
+| Bottle, Flask | Bottle |
+| Case, Box, Trunk | Box with handle |
+| Preset, Package, Edition | Star |
+
+To choose the icon yourself, open the style and add a row to **Mesh per Command** (group **Dashboard \| Icons**): the key is the set name exactly as in the Variant Manager, the value is one of the `SM_LotoVR_Icon_*` meshes in `Meshes/Icons`, or your own. The bike demo does this: **Finish** shows the layers icon, **Saddle & Grips** the leather icon.
+
+### Command groups
+
+A **command group** is a bar button that opens a row of choices, each running console commands, for example a quality selector with Low, Medium, High. **Start Choice** applies one at Play (-1 = none).
+
+## Moving the menu around
+
+The row layout of one set can be tuned on the dashboard actor (**Variant Rows**, one entry per set), and the **Mini Dashboard** (a compact version of the menu) has its own layout. Both can be changed at runtime from Blueprint: see [Blueprint API](/vr-configurator/blueprint-api).
+
+A [viewpoint](/vr-configurator/viewpoints) can also scale and turn the menu where the visitor arrives.

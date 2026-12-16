@@ -1,0 +1,97 @@
+---
+title: "Troubleshooting"
+description: "Symptoms, causes and fixes."
+---
+
+## Installing
+
+| Symptom | Cause and fix |
+|---|---|
+| "Missing modules... rebuild?" then the build fails | Visual Studio 2022 with the *Game development with C++* workload is needed when the editor rebuilds the plugin (zip install), also in a Blueprint-only project. |
+| The plugin's content is not in the Content Browser | Turn on **Settings > Show Plugin Content**, or use **Loto > Loto VR Configurator: Open Demo Map**. |
+| Errors about duplicate modules | The plugin is both in the engine and in the project's `Plugins` folder. Keep one copy. |
+| After an update the editor does not start | Delete the plugin's `Binaries` and `Intermediate` folders and rebuild. |
+| The plugin is not offered on my platform | It is Windows (Win64) only. |
+
+## The panel
+
+| Symptom | Cause and fix |
+|---|---|
+| The **Loto** menu is missing | The plugin is not enabled: **Edit > Plugins**, search **Loto**. The panel is also under **Tools > Loto Studios**. |
+| The panel is in Italian | Press the language switch in the header (**EN | it**). The choice is kept per user. |
+| A row in section 1 stays red | Press its button. If a button does nothing, read the row's text: it says what is missing (for example no Player Start, or no Level Variant Sets in the level). |
+| **VR visitor** stays red with my own pawn | The pawn does not have the **Loto VR Laser** component, or the level does not use that pawn. Add the component to the pawn and make sure the game mode uses it. See [VR Visitor](/vr-configurator/vr-visitor). |
+| Section 2 says there is no Variant Manager | Choose it in section 1: the row **Variant Manager**. |
+| A button seems to do nothing | Check the header. In the editor, buttons change the level; with Play running they act on the live scene only. |
+
+## The VR menu
+
+| Symptom | Cause and fix |
+|---|---|
+| No menu at Play | There is no **Loto VR Dashboard** in the level, or no Level Variant Sets. Check section 1. |
+| The menu is empty | The Variant Manager has no Variant Sets, or all of them are hidden in the style (**Hidden Sets**, or items marked Hidden). |
+| A new variant does not show | Press **Rebuild** on the dashboard, and **Fill from Variant Manager** in the items panel. |
+| An item lost its name or look after I renamed a set | Items are linked by name: update the item's **Target** to the new name. The same goes for prices, viewpoints and saved configurations: see [Names are links](/vr-configurator/variants-and-menu#names-are-links). |
+| Items overlap or the labels are too close | Increase the row's **Spacing** (style, or **Variant Rows** on the dashboard), or lower the **Item Size**. |
+| The menu is in the wrong place or too big | Press **Bring in front**, or use the viewpoint's **Dashboard Turn**, **Scale** and **Drop**. |
+| A variant applies in the editor but not in VR | The variant must be switchable from the Variant Manager. Click it there first. |
+
+## The laser and touch
+
+| Symptom | Cause and fix |
+|---|---|
+| I see no beam | By default the beam shows only over a menu control, a hotspot or a viewpoint marker (**Only On Dashboard**). Point it at the menu. Also check the laser is on in the Director window. |
+| The beam shows but the click does nothing | **Click Action** of the laser is empty, or points to an action your input mapping does not include. |
+| The laser goes through everything | That is **Pass Through Scene** (on by default). Turn it off for the first thing hit to stop it. |
+| My controllers do not click | Add the plugin's mapping context (`IMC_LotoVR_Default`) in your pawn, or map your own action to the laser's **Click Action**. |
+| Touching a hotspot with my hand does nothing | **Press With Hands** is off, the pawn has no tracked motion controllers, or **Touch Distance** is too small. Run `lotovr.ShowTouch 1` to see the touch points and the pressable zones. |
+
+## Director window
+
+| Symptom | Cause and fix |
+|---|---|
+| The window does not appear | Check **Open Director On Start** and **Open Director In PIE** in [Project Settings](/vr-configurator/project-settings), or open it with `LotoVR.Director`. |
+| It opens on the wrong monitor | **Prefer Second Monitor** is on by default; turn it off to open on the current display. |
+| The **- 10 cm** and **+ 10 cm** buttons do nothing | There is no visitor pawn (Play is not running yet). |
+| The viewpoint cards have no picture | They take a snapshot once, on opening. Reopen the window, or give each viewpoint its own thumbnail. |
+| My custom Director widget is empty | An empty Designer uses the built-in layout; a Designer you fill in shows only what you put in it. |
+
+## Names, prices and saved configurations
+
+Many things in the plugin find a Variant Set or a variant by name. See [Names are links](/vr-configurator/variants-and-menu#names-are-links).
+
+| Symptom | Cause and fix |
+|---|---|
+| An option no longer adds its price | A price row finds its variant by name. The set or the variant was renamed in the Variant Manager. Update the **Set** and **Variant** of the row in the [price list](/vr-configurator/prices-and-total). |
+| No total in the VR menu | The style has no **Price List**, or **Show Total In VR** is off, or the menu bar is folded away. The total is shown only while the bar is shown. |
+| The Director shows **No prices** | The style of the dashboard has no **Price List**. |
+| The total is in the wrong place or too small | Change **Total Offset** and **Total Text Size** on the style. |
+| **Load** in the Director is greyed out | Nothing was saved yet for this product under the slot **Director Save Slot**. Press **Save** first. |
+| **Load** brings back only some choices | The saved names that no longer exist are skipped. A set or a variant was renamed after the save. Save again. |
+| Saved choices of one product do not show in another | By design. A save belongs to one product, which is the map. |
+| Opening a Variant Set does not take the visitor to the viewpoint | The set name in **Go When Set Opened** does not match the Variant Manager (a rename). Also, when the visitor **chooses a variant** in VR, only a Dashboard Target is used, not a floor hotspot. See [Viewpoints](/vr-configurator/viewpoints). |
+
+## Finish and Material Values
+
+| Symptom | Cause and fix |
+|---|---|
+| The finish does not change | The material does not read the values. Check that its Scalar Parameters have **Use Custom Primitive Data** ticked and the right index. See [Material Values](/vr-configurator/material-values). |
+| The finish changes the wrong thing | The index in the material is not **First Index** plus the number of the value. |
+| The Output Log says there is no mesh component with that name | **Target Component** names a mesh that does not exist on the actor. Fix the name, or leave it empty to use the first mesh. |
+
+## Several products
+
+| Symptom | Cause and fix |
+|---|---|
+| The product button does nothing | The console command is wrong. It must be `open` followed by the map path, for example `open /LotoVRConfigurator/Maps/L_LotoVR_Velo`. Check the path and the spelling. |
+| The choices are not there when I come back | **Remember Choices Between Products** is off, or the game was restarted (the choices live in memory only), or the map was opened by a command that does not start with `open ` or `travel `. Use **Remember Configuration** in Blueprint before your own map change. |
+| **Reset** after coming back does not show my earlier choices | Reset always returns to the start state of the map. |
+
+## Hotspots, screens and sound
+
+| Symptom | Cause and fix |
+|---|---|
+| A hotspot does nothing | It is **Powered By** another hotspot that is off. Switch that one on first. |
+| The screen shows nothing | **Screen Size** is zero (no screen), or **Poster** is empty. |
+| The video does not play | The Img Media plugin must be on, and the video must be a File Media Source or an image sequence. |
+| I hear no sound from an action | The action has **Sound In 3D** on and the actor is far from the visitor. Turn it off, or move the source. |

@@ -1,0 +1,76 @@
+---
+title: "Installation"
+description: "Install Loto VR Configurator from Fab or from a zip, and update it later."
+---
+
+## Requirements
+
+| | |
+|---|---|
+| Unreal Engine | 5.8 |
+| Platform | Windows (Win64) |
+| Headset | Only to try the experience in VR. Everything can be built and tested on screen without one. |
+| Visual Studio 2022 | Only if the editor asks to rebuild the plugin (zip install): *Game development with C++* workload |
+
+## Engine plugins it turns on
+
+| Engine plugin | Needed by |
+|---|---|
+| Variant Manager Content | The variants the menu is built from |
+| Enhanced Input | The laser click and the snap turn of the VR visitor |
+| Img Media | Video on Hotspot screens |
+
+They ship with the engine and are turned on automatically with the plugin. No other Loto plugin and no third-party plugin is required.
+
+## Install from Fab
+
+<Steps>
+  <Step title="Install to the engine">
+    In the Epic Games Launcher open **Fab Library**, find **Loto VR Product Configurator** and choose **Install to Engine** (5.8).
+  </Step>
+  <Step title="Enable it">
+    In your project open **Edit > Plugins**, search **Loto**, tick **Loto VR Product Configurator** and restart the editor.
+  </Step>
+  <Step title="Try the demo">
+    Open the **Loto** menu on the editor's menu bar and choose **Loto VR Configurator: Open Demo Map**, then press Play. The same entries are also under **Tools > Loto Studios**. See [Quick Start](/vr-configurator/quick-start).
+  </Step>
+</Steps>
+
+## Install from a zip into an existing project
+
+Nothing of your project is changed: the plugin adds its own folder and does nothing until you place its actors in a level.
+
+<Steps>
+  <Step title="Close the editor" />
+  <Step title="Copy the folder">
+    Unzip and copy the `LotoVRConfigurator` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is missing). You should end with `YourProject/Plugins/LotoVRConfigurator/LotoVRConfigurator.uplugin`.
+  </Step>
+  <Step title="Open the project">
+    If the editor says the plugin's modules are missing and asks to rebuild them, answer **Yes**. That needs Visual Studio 2022 with the *Game development with C++* workload, also in a Blueprint-only project.
+  </Step>
+  <Step title="Check it is enabled">
+    **Edit > Plugins**, search **Loto**: **Loto VR Product Configurator** is ticked, and so are Variant Manager Content, Enhanced Input and Img Media.
+  </Step>
+</Steps>
+
+<Note>
+  Plugin content is hidden in the Content Browser until you turn on **Settings > Show Plugin Content**. The *open the demo map* command shows the folder for you.
+</Note>
+
+<Warning>
+  Keep one copy only: either in the engine (launcher install) or in the project's `Plugins` folder, not both.
+</Warning>
+
+## Updating the plugin
+
+| Installed from | How to update |
+|---|---|
+| Fab / launcher | Update it from the launcher's library, then open the project. |
+| Zip in the project | Close the editor, replace the `LotoVRConfigurator` folder, delete its `Binaries` and `Intermediate` folders, open the project and rebuild. |
+
+Before you update:
+
+1. Back up your project (or commit it to source control).
+2. Keep your changes in **your own copies**. A style or Blueprint you edited inside the plugin's folder is overwritten by an update: duplicate the default style (`DA_LotoVR_DefaultStyle`) and the Blueprints you change into your own `Content` folder first, and point the dashboard and the plugin settings to the copies.
+3. Your Project Settings are stored in your project's `Config/DefaultGame.ini` and are kept.
+4. Read the [Update History](/vr-configurator/changelog).

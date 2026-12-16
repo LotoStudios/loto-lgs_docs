@@ -1,0 +1,139 @@
+---
+title: "Actions and Openable Parts"
+description: "Menu buttons that are not variants, and parts of your product that open and close."
+---
+
+Variants change what the product is. **Actions** are for everything else: open a door, lift a lid, switch on a light, start an animation, run a console command.
+
+## Actions
+
+An action is an entry in the **Actions** list of the style Data Asset. It becomes a round button under the VR menu bar and a button in the [Director window](/vr-configurator/director-window).
+
+| Field | What it does |
+|---|---|
+| **Name** | The name passed to `On Action`, and the one an Openable part listens to. |
+| **Label** | The text on the button. |
+| **Console Commands** | Commands run when the button is pressed. |
+| **Icon**, **Icon On** | The picture on the round button (white on transparent). Icon On is shown while it is on. |
+| **Toggles** | An on/off button: each press flips it and the button shows the state. |
+| **Hover Sound**, **Click Sound** | Sounds of the button itself. |
+| **On Sounds**, **Off Sounds** | Sounds of the thing itself (a door opening). They all play together. |
+| **Sound From Actor** | The actor the sounds come from. Empty = heard everywhere. |
+| **Sound Delay** | Seconds after the press before the sounds start. |
+| **Sounds Replace Click** | The action's own sounds replace the click of the button (on by default). |
+| **Sound Volume** | Volume of the action sounds. |
+| **Sound In 3D** | Play from the actor's position. Off = always heard clearly. |
+| **Sequence to Play** | A Level Sequence started when the button is pressed, for example an animated opening. An on/off button plays it when switched on. |
+| **Play Backwards When Off** | An on/off button plays the sequence backwards when switched off (on by default). |
+| **Blueprint Actor**, **Blueprint Event** | An actor of the level and a Custom Event of its Blueprint, run when the button is pressed. See [Run a sequence or a Blueprint event](#run-a-sequence-or-a-blueprint-event). |
+
+### Add an action
+
+In section **4 Actions** of the panel press **Add action**, then **Edit in the style** to fill its fields. **Try** runs it: with Play running it runs the action, otherwise it starts Play. **Delete** removes it.
+
+### Run a sequence or a Blueprint event
+
+Under each action in section **4 Actions** there are two lines:
+
+| Line | What it does |
+|---|---|
+| **sequence:** | The Level Sequence the button plays. On an on/off button, **play backwards when switched off** plays it back when the button is switched off. |
+| **Blueprint:** and **event** | An actor of the level made from a Blueprint, and one of its Custom Events. The list shows how many events each actor has. If it has only one, it is chosen for you. **Open** opens the Blueprint. |
+
+![Section 4 Actions: a sequence and a Blueprint under each action](/images/vr-configurator/panel-actions-sequence-blueprint.png)
+
+<Steps>
+  <Step title="Add the event">
+    In the Blueprint of your actor add a **Custom Event**, for example `LightsOn`. Leave it without inputs, or give it one **Boolean** input.
+  </Step>
+  <Step title="Choose it">
+    In section **4 Actions**, under the action, choose the actor in **Blueprint:** and the event in **event**.
+  </Step>
+  <Step title="Try it">
+    Press **Try**. In Play the event runs at every press. With a Boolean input it receives **true** when an on/off button is switched on and **false** when it is switched off.
+  </Step>
+</Steps>
+
+The panel says in orange when the actor is no longer in the level or the event is not chosen. Events with other inputs or a return value are not listed.
+
+**The Unreal way.** The same choices are fields of the action in the style: **Sequence to Play**, **Play Backwards When Off**, **Blueprint Actor** (the actor's name or label) and **Blueprint Event**. You can also react to every action with **On Action**, see below.
+
+### Switch to another product
+
+An action whose **Console Commands** is `open <map>` loads another map. This is how a menu button changes product. See [Multiple Products](/vr-configurator/multiple-products).
+
+### Reset
+
+The menu has a **Reset** button, and so does the Director window. It puts back the variants active at Play start, closes the open parts, turns toggle actions off and takes the visitor to the start viewpoint. You can hide the menu one with **Show Reset Button** in the style (group *Round Buttons*). From Blueprint use `Reset Configuration`.
+
+### React in Blueprint
+
+When an action is pressed, the dashboard runs its console commands and then fires **On Action** with the action name. Make a Blueprint child of `BP_LotoVR_Dashboard` and implement it:
+
+| Event | When |
+|---|---|
+| **On Action** (`Action` name) | A bar action was pressed. Test the name and do what you need. |
+| **On Variant Selected** (`SetIndex`, `VariantIndex`) | A variant was switched on from the menu or the Director window. |
+| **On Built** | After every rebuild: add your own pieces here. |
+
+The dashboard also has the dispatchers **On Variant Chosen** and **On Action Pressed** to bind from any Blueprint.
+
+## Openable parts
+
+The **Loto VR Openable** component opens and closes whatever is attached under it: doors, drawers, lids, covers, hoods.
+
+<Steps>
+  <Step title="Add the component">
+    In the Blueprint of your product, add **Loto VR Openable**. Place it at the hinge (or anywhere, for a sliding part).
+  </Step>
+  <Step title="Attach the moving meshes under it">
+    Drag the door or drawer mesh onto the component in the hierarchy, so it becomes its child.
+  </Step>
+  <Step title="Say how it moves">
+    Set **Open Rotation** (for example Yaw 65 for a door, Pitch -80 for a lid) and/or **Open Offset** in cm (for example X 40 for a drawer).
+  </Step>
+  <Step title="Link it to an action">
+    Set **Action Name** to the name of an action in the style (the default is `Open`). Pressing that button in the menu or in the Director window opens or closes the part.
+  </Step>
+</Steps>
+
+| Property | What it does |
+|---|---|
+| **Action Name** | The dashboard action that opens/closes it. Empty = only from Blueprint. |
+| **Open Rotation** | Rotation added when fully open. |
+| **Open Offset** | Movement added when fully open, in cm. |
+| **Duration** | Seconds to open or close (default 1.2). |
+| **Start Open** | Starts open. |
+| **Open Sound**, **Close Sound** | Played from the part when it starts opening or closing. |
+| **Display Name** | The name shown in the panel and in menus. Empty = the name of the component. |
+| **Movement Preset** | A ready movement that fills **Open Rotation** and **Open Offset**. Changing those by hand turns it back to Custom. |
+| **Also Opens With** | More action names that open and close it too, for example an "Open All" action. |
+| **Actors Moving With It** | Other actors in the level that move with this part. They are attached to it at Play and left alone in the editor. |
+
+| Movement Preset | Movement |
+|---|---|
+| **Custom** | Open Rotation and Open Offset as you set them. |
+| **Hinge** | Turns 90 degrees around the vertical axis: a door, a cabinet front. |
+| **Lid** | Tilts up 80 degrees: a lid, a cover. |
+| **Drawer** | Slides out 40 cm forward: a drawer, a tray. |
+| **Slide** | Slides 80 cm sideways: a sliding panel. |
+| **Flap** | Tilts 90 degrees: a flap, a drop-down front. |
+
+### A ready openable part
+
+`BP_LotoVR_OpenablePart` (class **Loto VR Openable Part**) is an actor with a hinge point and a Loto VR Openable component already inside. Place it where the hinge is, then drag the actors that move onto it in the Outliner. In the panel, **Add openable part from selection** does this for the actors you selected. In the editor the panel can show the part open or closed with **Open** and **Close**.
+
+Several Openable components can share the same action name: all of them move together (both doors of a wardrobe, all drawers of a cabinet).
+
+It also works without the dashboard. From any Blueprint:
+
+| Node | Does |
+|---|---|
+| **Open**, **Close**, **Toggle** | Move the part. |
+| **Set Open** (`bOpen`, `bInstant`) | Open or close, optionally without animation. |
+| **Is Open**, **Get Open Amount** | Read the state (0 = closed, 1 = open). |
+| **On Open Changed** | Fires when it starts opening (true) or closing (false). |
+
+The panel lists every openable part of the level in section **4 Actions**, with **Open** and **Close** buttons to try them.
+
+In the demo, the GT-46's two doors are Openable components driven by the **Open** action.

@@ -1,0 +1,77 @@
+---
+title: "Material Values"
+description: "Change gloss, metal or any material value from a Variant Set, without a material for every combination."
+---
+
+Say your product has a colour and a finish (glossy, matte, metallic). With plain materials you need one material for every colour and finish together: 8 colours and 4 finishes make 32 materials.
+
+The **Loto VR Material Values** component (`ULotoVRMaterialValuesComponent`) avoids that. It writes up to four numbers to a mesh. The material reads them. So:
+
+- one Variant Set changes the **colour** (it switches the material);
+- another Variant Set changes the **finish** (it switches these numbers);
+- the two do not touch each other.
+
+The bicycle demo uses this for its **Finish** set: Glossy, Matte, Metallic and Satin change while the frame colour stays the same.
+
+## How it works
+
+The component writes the numbers as **Custom Primitive Data** of the mesh. Custom Primitive Data is an Unreal feature: values that belong to one mesh and that a material can read. The component writes Value 0 at the index you choose, then Value 1 at the next index, and so on.
+
+It applies the values when you change them and when Play starts. It also keeps watching, because the Variant Manager sets the values directly.
+
+## Set it up
+
+<Steps>
+  <Step title="Add the component">
+    In the Blueprint of your product, add **Loto VR Material Values**.
+  </Step>
+  <Step title="Choose the mesh">
+    Set **Target Component** to the name of the mesh component that should receive the values. Empty means the first mesh of the actor.
+  </Step>
+  <Step title="Choose the indexes">
+    Set **First Index** and **Value Count**. With the defaults (0 and 2) Value 0 goes to index 0 and Value 1 to index 1.
+  </Step>
+  <Step title="Read the values in the material">
+    In the material, add Scalar Parameters and tick **Use Custom Primitive Data** on each. Give each one the index it should read: First Index for Value 0, First Index + 1 for Value 1, and so on. Use them for what you like: roughness, metallic, a mix between two looks.
+  </Step>
+</Steps>
+
+## Properties
+
+| Property | Default | What it does |
+|---|---|---|
+| **Target Component** | empty | Name of the mesh component that receives the values. Empty = the first mesh of the actor. |
+| **First Index** | 0 | Custom Primitive Data index of **Value 0**. The next values follow. |
+| **Value Count** | 2 | How many of the four values are written, counting from Value 0. From 1 to 4. |
+| **Value 0** to **Value 3** | 0 | The numbers. They can be keyed in the Variant Manager. |
+
+There is one node: `ApplyValues`, which writes the values to the target now. You rarely need it.
+
+If no mesh has the name in **Target Component**, the Output Log shows a warning that names the actor and the mesh name you gave. Fix the name.
+
+## Key a Finish variant with it
+
+<Steps>
+  <Step title="Make the Variant Set">
+    In the Variant Manager add a Variant Set, for example **Finish**, with one variant per finish.
+  </Step>
+  <Step title="Add the actor to each variant">
+    In a variant add your product actor. Open its component **Loto VR Material Values** and capture **Value 0** to **Value 3** (only the ones you use).
+  </Step>
+  <Step title="Set the numbers for that finish">
+    Type the numbers that give this finish, with the variant selected. Repeat for each variant.
+  </Step>
+  <Step title="Check that the colour set is separate">
+    The colour set should switch the material only. It should not capture these values.
+  </Step>
+</Steps>
+
+The VR menu then shows **Finish** like any other Variant Set. See [Variants and VR Menu](/vr-configurator/variants-and-menu).
+
+<Tip>
+  A set named **Finish** gets the menu spacing and label size of the style group *Dashboard|Finish* (**Finish Set Name**, **Finish Spacing**, **Finish Label Size**). That layout is meant for a row of colour or material swatches. If your finish items are plain text tiles and look too far apart, set **Finish Spacing** to 0 to keep the normal layout, or change **Finish Set Name** in the style.
+</Tip>
+
+<Warning>
+  Prices, saved configurations and menu items find a variant by its name. If you price a finish (the bicycle charges for Metallic), rename it only in the Variant Manager and in the [price list](/vr-configurator/prices-and-total) together.
+</Warning>

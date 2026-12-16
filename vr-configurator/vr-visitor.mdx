@@ -1,0 +1,81 @@
+---
+title: "VR Visitor"
+description: "The ready VR pawn, the Loto VR Laser component, and how to use your own pawn."
+---
+
+The visitor needs two things: a pawn with a headset camera and controllers, and a **laser** to point at the menu. The plugin gives you both ready-made, or only the laser if you already have a pawn.
+
+## Option A: the ready visitor
+
+`BP_LotoVR_Pawn` (class **Loto VR Pawn**) is a complete VR visitor:
+
+- headset camera and two controllers;
+- the laser on the right hand;
+- snap turn with the thumbstick;
+- at start it settles on the floor under the Player Start.
+
+`BP_LotoVR_GameMode` uses it. In section **1 Start** of the [panel](/vr-configurator/configurator-panel), the row **VR visitor (hands and laser)** has the button **Use BP_LotoVR_GameMode** that sets it for the level.
+
+| Property | What it does |
+|---|---|
+| **Input Mapping** | The mapping context added to the local player (click and turn). The plugin's is `IMC_LotoVR_Default` (Quest, Index, WMR controllers, and mouse). |
+| **Turn Action** | The thumbstick axis for snap turn. Empty = no turning. |
+| **Snap Turn Angle** | Degrees per turn (default 30). |
+| **Desktop Eye Height** | Eye height in cm when no headset is on, for on-screen tests (default 165). |
+| **Snap To Floor** | At start, move down onto the floor under the Player Start. |
+
+The hand meshes are simple placeholders: make a Blueprint child and put your own on the left and right grips. The hand touch reads them. The input assets are `IA_LotoVR_Click` and `IA_LotoVR_Turn`.
+
+## Option B: your own pawn
+
+Keep your pawn and add the laser:
+
+<Steps>
+  <Step title="Add the component">
+    Open your pawn Blueprint and add **Loto VR Laser** under the motion controller you point with (usually the right one).
+  </Step>
+  <Step title="Choose the click">
+    In **Click Action** choose the Enhanced Input action of your trigger. If you leave it empty, call **Click** yourself from Blueprint.
+  </Step>
+  <Step title="Check the panel">
+    In section **1 Start** the row **VR visitor** turns green when the pawn has the laser, including one added in Blueprint.
+  </Step>
+</Steps>
+
+<Note>
+  Hotspots and the VR menu can also be pressed by touching them with a hand. That reads the finger tip from the controller grip, so give your pawn Motion Controller components for the grips.
+</Note>
+
+## The Loto VR Laser component
+
+| Property | What it does |
+|---|---|
+| **Click Action** | The Enhanced Input action that clicks. Empty = call Click yourself. |
+| **Length**, **Thickness** | Reach of the beam in cm, and its width. |
+| **Beam Material** | Replaces the built-in soft ice-blue beam. |
+| **Only On Dashboard** | Show the beam only over a menu control, a hotspot or a visible viewpoint marker (on by default). |
+| **Aim Offset** | Pitch correction between the controller grip and the beam. |
+| **Pass Through Scene** | The laser goes through glass, seats and walls and stops only on the menu, viewpoints and hotspots (on by default). Off = the first thing hit stops it. |
+| **Haptic Hand**, **Hover Haptic**, **Click Haptic**, **Haptic Time** | Which controller vibrates, how much when it reaches a button and on click, and for how long. |
+
+| Node | Does |
+|---|---|
+| **Click** | Clicks what the laser points at. |
+| **Pulse** (`Strength`) | Vibrates the controller. |
+| **Get Hovered** | The component the laser points at. |
+
+The Director window can switch every visitor laser on and off: see [Director Window](/vr-configurator/director-window).
+
+## A taller or shorter visitor
+
+The [Director window](/vr-configurator/director-window) has **- 10 cm** and **+ 10 cm** buttons that lower or raise the visitor's eyes. The step is the **Height Step** setting (see [Project Settings](/vr-configurator/project-settings)). Only the headset origin moves: the floor, the menu and the viewpoints stay where they are. The height you chose stays after a jump to a viewpoint and after **Reset**. From Blueprint use `AdjustPlayerHeight` and `GetPlayerHeightOffset`.
+
+If your own pawn has no headset origin, the plugin raises the camera's parent, or the camera itself, or the whole pawn when the pawn is the tracking origin.
+
+## Testing without a headset
+
+Press **Play** in section 7 of the panel. The pawn uses **Desktop Eye Height** and you can use the Director window to change variants and move around. To test with a headset, press **Play in VR**: it starts VR Preview, for example with a Quest connected by Link.
+
+## Performance in VR
+
+The menu is made of simple meshes and text, and the laser is one thin mesh. If the headset is tight on budget, use thumbnails or text tiles instead of many high-poly item meshes, and give the Director window's viewpoint cards pictures instead of live snapshots.

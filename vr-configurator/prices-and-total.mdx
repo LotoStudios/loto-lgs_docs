@@ -1,0 +1,119 @@
+---
+title: "Prices and Total"
+description: "Give each option a price and show the running total in the VR menu and in the Director window."
+---
+
+A **price list** adds a running total to the experience. Each variant can cost something. The visitor changes a choice and the total changes with it.
+
+The total appears in two places:
+
+- in the VR menu, just under the small dock (or above the bar when the menu has no dock);
+- in the middle of the Save / Load row of the [Director window](/vr-configurator/director-window).
+
+<Warning>
+  A price row finds its variant **by name**, as written in the Variant Manager. If you rename a Variant Set or a variant there, the price row no longer matches and that option silently counts as free. After any rename, open the price list and update the row. See [Names are links](/vr-configurator/variants-and-menu#names-are-links).
+</Warning>
+
+## Make a price list
+
+<Steps>
+  <Step title="Create the asset">
+    In the Content Browser create a **Data Asset** whose class is **Loto VR Price List** (`ULotoVRPriceList`). The demo has two: `PL_LotoVR_Velo` and `PL_LotoVR_Showroom`, in `/LotoVRConfigurator/Demo/Data`.
+  </Step>
+  <Step title="Set the base price">
+    **Base Price** is the price of the product with no option.
+  </Step>
+  <Step title="Add a row for each option that costs extra">
+    Add an entry to **Prices**. Type the **Set** and the **Variant** exactly as they are in the Variant Manager, then the **Price**.
+  </Step>
+  <Step title="Link it to the style">
+    Open the [style asset](/vr-configurator/variants-and-menu#the-style-asset) used by your menu and set **Price List** in the group **Prices**.
+  </Step>
+</Steps>
+
+## Price list settings
+
+| Property | Default | What it does |
+|---|---|---|
+| **Base Price** | 0 | Price of the product with no option. |
+| **Prices** | empty | The options that cost extra. A variant that is not listed costs nothing. |
+| **Price Format** | `{0} €` | How one price is written. `{0}` is the number. For dollars use `$ {0}`. |
+| **Total Format** | `Total {0}` | The line shown for the total. `{0}` is the price, already written with Price Format. |
+
+Each entry of **Prices** has three fields:
+
+| Field | What it is |
+|---|---|
+| **Set** | The Variant Set name, as in the Variant Manager. |
+| **Variant** | The variant name, as in the Variant Manager. |
+| **Price** | What it adds to the total while that variant is active. |
+
+Capital letters do not matter when the plugin matches a row to a variant. Spelling does.
+
+A whole number is shown without decimals (899). Any other number is shown with two (899.50). Thousands are grouped.
+
+## Show the total in VR
+
+These settings are on the style asset, group **Prices**:
+
+| Property | Default | What it does |
+|---|---|---|
+| **Price List** | none | The price list of this product. Without it there is no total. |
+| **Show Total In VR** | on | Show the total in the VR menu. |
+| **Total Offset** | 0, 0, 0 | Moves the total from its automatic place (forward, right, up), in cm, for every menu with this style. |
+| **Total Text Size** | 4 cm | Size of the text. |
+
+The total sits on a name plate of the style (**Plate Mesh**, **Plate Material**), like the variant names, so it reads on a light floor and on a dark one. Its colour is the style **Text Color** when that reads on the plate. It is shown while the menu bar is shown.
+
+<Note>
+  The menu text in VR is 3D text, and the engine font has no euro sign. When the font cannot draw a currency symbol, the total writes its code instead: **899 EUR**. The Director window keeps the symbol. A font that has the symbol keeps it in VR too.
+</Note>
+
+## Move the total
+
+By default the total sits just under the small dock of the menu, where it covers neither the product nor the buttons. To put it somewhere else for one menu, use the menu actor (`BP_LotoVR_Dashboard`), property **Total Position** in the group **Loto VR > Prices**:
+
+- **In the level:** select the menu and drag the small diamond of **Total Position** in the viewport. The total is shown in the editor too (with the base price), so you see where it lands.
+- **In the Blueprint:** open `BP_LotoVR_Dashboard` (or your child Blueprint) and drag the same diamond in its viewport. Every copy of that Blueprint starts there.
+- **While playing:** set **Total Position** with a **Set** node. The total moves within a quarter of a second.
+
+The position is measured from the menu actor, in cm. The text always turns toward the visitor. **0, 0, 0** means automatic: under the dock, moved by the style's **Total Offset**.
+
+<Frame caption="The bicycle demo: Total Position puts the total under the round buttons, where it covers nothing.">
+  <img src="/images/vr-configurator/total-position.png" alt="The total moved under the round buttons of the menu" />
+</Frame>
+
+The bicycle demo uses this: its menu has **Total Position** set under the round buttons.
+
+<Frame caption="The bicycle demo. Its style links PL_LotoVR_Velo, so the menu shows a total.">
+  <img src="/images/vr-configurator/demo-velo-menu.png" alt="The bicycle demo with the VR menu" />
+</Frame>
+
+## The demo prices
+
+| Demo | Price list | Prices |
+|---|---|---|
+| Bicycle | `PL_LotoVR_Velo` | Base 899 €. Basket 49, Bottle 25, Top Case 89, Metallic finish 79. |
+| Showroom (concept car) | `PL_LotoVR_Showroom` | Demo prices. |
+
+The prices are made up for the demo.
+
+## From Blueprint
+
+Get the VR subsystem with **Get World Subsystem** (class *Loto VR Subsystem*). The nodes are in the category **Loto VR|Prices**.
+
+| Node | Type | What it does |
+|---|---|---|
+| `GetPriceList` | pure | The price list of the dashboard style. Empty when there is none. |
+| `GetTotalPrice` | pure | Base price plus the price of every active variant in the list. A number. |
+| `GetTotalText` | pure | The total written with the list formats. Empty without a price list. |
+| `GetActivePrices` | pure | The priced options active now, as a list of Set, Variant and Price. |
+
+The price list asset has one node: `FormatPrice` (`Value`), which writes a number with **Price Format**.
+
+Use these nodes to build your own quote screen, or to pass the total to something else.
+
+## Related
+
+- [Saving configurations](/vr-configurator/saving-configurations)
+- [Variants and VR Menu](/vr-configurator/variants-and-menu)

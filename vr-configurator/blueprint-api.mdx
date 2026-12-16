@@ -1,0 +1,171 @@
+---
+title: "Blueprint API"
+description: "The Blueprint nodes and events of the plugin, grouped by class."
+---
+
+Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = something you implement or bind in a Blueprint. Everything is in the categories **Loto VR** and **Director**.
+
+## VR subsystem (`ULotoVRSubsystem`)
+
+One place to drive the experience. Get it with **Get World Subsystem** (class *Loto VR Subsystem*).
+
+| Node | Type | What it does |
+|---|---|---|
+| `GetLevelVariantSets` | pure | The Level Variant Sets in use. |
+| `GetSetNames`, `GetVariantNames` (`SetIndex`) | pure | The names of the sets, and of the variants of a set. |
+| `GetVariantThumbnail` (`SetIndex`, `VariantIndex`) | pure | The thumbnail of a variant. |
+| `IsVariantActive` (`SetIndex`, `VariantIndex`) | callable | Is this variant the one in use. |
+| `SelectVariant` (`SetIndex`, `VariantIndex`) | callable | Apply a variant. |
+| `ResetConfiguration` | callable | Back to the start: the variants active at Play, open parts as they started, toggle actions off, the start viewpoint. |
+| `AdjustPlayerHeight` (`DeltaCm`) | callable | Raise (positive) or lower (negative) the visitor's eyes. Moves only the headset origin. Reset keeps it. |
+| `GetPlayerHeightOffset` | pure | The total height change made with `AdjustPlayerHeight`, in cm. |
+| `GetPriceList` | pure | The price list of the dashboard style (empty = no prices). |
+| `GetTotalPrice` | pure | Base price plus the price of every active variant in the list. |
+| `GetTotalText` | pure | The total written with the price list formats. Empty without a price list. |
+| `GetActivePrices` | pure | The priced options active now. |
+| `GetCurrentConfiguration` | pure | The variant active in each Variant Set, by name. |
+| `ApplyConfiguration` (`Configuration`) | callable | Switches on every choice found. Returns how many were applied. Does not move the visitor. |
+| `SaveConfiguration` (`Slot`) | callable | Saves the current choices of this product to disk under the slot name. |
+| `LoadConfiguration` (`Slot`) | callable | Loads the choices saved for this product under the slot name. |
+| `HasSavedConfiguration` (`Slot`) | pure | Is there a save under this slot. |
+| `RememberConfiguration` | callable | Stores the current choices of this product in memory (done by itself before an action opens another map). |
+| `GetProductName` | pure | The name of this product: the map without the Play prefix. |
+| `GetDashboard` | pure | The dashboard in the level. |
+| `SetDashboardVisible`, `IsDashboardVisible` | callable, pure | Show or hide the VR menu. |
+| `SetLaserEnabled`, `IsLaserEnabled` | callable, pure | Turn the visitor's laser on or off. |
+| `RecenterDashboard` | callable | Bring the menu back around the visitor. |
+| `TriggerAction` (`Action`) | callable | Run a menu action by name. |
+| `SetAudioMuted`, `IsAudioMuted` | callable, pure | Mute the game audio until unmuted or the world ends. |
+| `GetViewpoints`, `GetDirectorViewpoints` | pure | The public viewpoints, and those shown in the Director. |
+| `GetCurrentViewpoint` | pure | The last destination reached, also via a hotspot or marker. |
+| `GoToViewpoint` (`Viewpoint`) | callable | Move the visitor so their head ends on the viewpoint, looking along its arrow. |
+| `GoToViewpointForSet` (`SetName`) | callable | Go to the viewpoint that lists this Variant Set. |
+| `SetMarkersVisible` (`bVisible`) | callable | Show or hide the floor discs. |
+| `OpenDirectorWindow`, `CloseDirectorWindow`, `IsDirectorWindowOpen` | callable, pure | The desktop Director window. |
+| `OnChanged` | event dispatcher | Something changed (variant, visibility, viewpoint). Director widgets refresh on it. |
+| `OnConfigurationReset` | event dispatcher | Fired after `ResetConfiguration` put the scene back as it was at Play start. |
+
+## Dashboard (`ALotoVRDashboard`, Blueprint `BP_LotoVR_Dashboard`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `Rebuild` | callable | Rebuild from the Variant Manager. Call it after you change variant sets. |
+| `GetLevelVariantSets`, `GetStyle` | pure | The Variant Manager and the style in use. |
+| `ShowSet` (`SetIndex`), `GetShownSet` | callable, pure | Open a Variant Set on the menu. |
+| `SelectVariant` (`SetIndex`, `VariantIndex`) | callable | Switch a variant on. |
+| `Press` (`Component`) | callable | The laser clicked this component. Returns true when it belonged to the dashboard. |
+| `SetHovered` (`Component`) | callable | Highlight the control under the laser. |
+| `SetDashboardVisible`, `IsDashboardVisible` | callable, pure | Show or hide the menu. |
+| `SetItemsOpen` (`bOpen`) | callable | Fold or unfold the variant row (the bar stays). |
+| `SetMenuFolded`, `IsMenuFolded` | callable, pure | Fold everything but the fold button, or just the row. |
+| `PlaceAround` (`FloorPoint`, `ViewYaw`) | callable | Put the arc around a viewer. |
+| `PlaceAroundScaled` (`FloorPoint`, `ViewYaw`, `Scale`) | callable | Same, with a size. |
+| `RefreshSelection` | callable | Re-read which variants are active, after a change made elsewhere. |
+| `GetEntries` | pure | The list of menu pieces and what they do. |
+| `TriggerAction` (`Action`) | callable | Run an action of the style: its console commands, then `OnAction`. |
+| `IsActionOn` (`Name`) | pure | Is an on/off action on. |
+| `ShowGroup` (`GroupIndex`), `SelectGroupChoice` (`GroupIndex`, `ChoiceIndex`), `GetGroupChoice` | callable, pure | Command groups, for example a quality selector. |
+| `GetSetLabel` (`SetIndex`) | pure | The name shown for a set. |
+| `SetMusicDuck` (`Scale`) | callable | The background music volume as a share of the style volume. |
+| `SetVariantRowLayout` (`SetName`, `Layout`) | callable | Change one set's row layout at runtime. |
+| `SetMiniDashboardLayout` (`Layout`) | callable | Change the mini dashboard layout at runtime. |
+| `RefreshLayout` | callable | Apply the layout edits. Also a button in the editor. |
+| `OnAction` (`Action`) | event | A bar action was pressed: implement it in a Blueprint child. |
+| `OnVariantSelected` (`SetIndex`, `VariantIndex`) | event | A variant was switched on from the menu or the Director window. |
+| `OnBuilt` | event | After every rebuild: add your own pieces. |
+| `OnVariantChosen`, `OnActionPressed` | event dispatchers | Bind to them from any Blueprint. |
+
+## Dashboard style (`ULotoVRDashboardStyle`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `GetVariantDisplay` (`SetName`, `Variant`) | pure | What the variant really shows in the VR menu: Text, Thumbnail, Swatch or Mesh. A choice missing its picture, material or mesh returns Text. |
+| `GetVariantMaterial` (`Variant`) | pure | The material the variant puts on the product, if it changes one. |
+
+The style field **Variants Show By Default** (Text or Auto) is what a variant shows when nothing is chosen for it.
+
+## Price list (`ULotoVRPriceList`)
+
+A Data Asset with **Base Price**, **Prices**, **Price Format** and **Total Format**. See [Prices and Total](/vr-configurator/prices-and-total).
+
+| Node | Type | What it does |
+|---|---|---|
+| `FormatPrice` (`Value`) | pure | Writes a number with **Price Format**. |
+
+## Configuration data
+
+| Type | Fields |
+|---|---|
+| `FLotoVRChoice` | `Set`, `Variant`: the variant active in one Variant Set, by name. |
+| `FLotoVRConfiguration` | `Product` (the map), `Choices` (a list of `FLotoVRChoice`). |
+| `FLotoVRPrice` | `Set`, `Variant`, `Price`. |
+
+## Session subsystem (`ULotoVRSessionSubsystem`)
+
+A Game Instance subsystem that keeps each product's choices while the game runs. See [Multiple Products](/vr-configurator/multiple-products).
+
+| Node | Type | What it does |
+|---|---|---|
+| `ForgetAll` | callable | Clears every remembered configuration. |
+
+## Material Values (`ULotoVRMaterialValuesComponent`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `ApplyValues` | callable | Writes the values to the target mesh now. Also done by itself when a value changes. |
+
+Properties: **Target Component**, **First Index**, **Value Count**, **Value 0** to **Value 3**. See [Material Values](/vr-configurator/material-values).
+
+## Hotspot (`ALotoVRHotspot`, Blueprint `BP_LotoVR_Hotspot`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `Press` | callable | Press it as the visitor would. |
+| `SetOn` (`bNewOn`) | callable | Switch it on or off. |
+| `IsOn` | pure | Is it on. |
+| `IsPowered` | pure | Is the hotspot it depends on (Powered By) on. |
+| `OnSwitched` (`bNowOn`) | event | It switched: override in a Blueprint child. |
+
+## Viewpoint (`ALotoVRViewpoint`, Blueprint `BP_LotoVR_Viewpoint`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `OnVisitorArrived` | event | The visitor arrived: for example open the doors. |
+| `SetMarkerVisible` (`bVisible`) | callable | Show or hide the floor disc. |
+| `IsMarker` (`Component`), `IsMarkerHovered` | pure | Marker queries. |
+| `RefreshMarker` | callable | Reapply the marker look after changing it at runtime. |
+| `IsShownInDirector`, `SetShownInDirector` | pure, callable | Whether the Director window lists it. |
+| `IsDashboardOnly` | pure | Is it a menu-only destination. |
+
+## Openable (`ULotoVROpenableComponent`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `Open`, `Close`, `Toggle` | callable | Move the part. |
+| `SetOpen` (`bNewOpen`, `bInstant`) | callable | Open or close, optionally without animation. |
+| `ApplyPreset` (`NewPreset`) | callable | Fill Open Rotation and Open Offset from a ready movement: Hinge, Lid, Drawer, Slide, Flap. |
+| `IsOpen`, `GetOpenAmount` | pure | State, and 0 (closed) to 1 (open). |
+| `OnOpenChanged` (`bOpen`) | event dispatcher | It starts opening (true) or closing (false). |
+
+## Laser (`ULotoVRLaserComponent`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `Click` | callable | Click what the laser points at. |
+| `Pulse` (`Strength`) | callable | Vibrate the controller. |
+| `GetHovered` | pure | What the laser points at. |
+
+## VR Pawn (`ALotoVRPawn`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `SnapTurn` (`Degrees`) | callable | Turn the visitor around the head, keeping the head where it is. |
+
+## Director widget (`ULotoVRRemoteWidget`)
+
+| Node | Type | What it does |
+|---|---|---|
+| `GetLotoVR` | pure | The VR subsystem. |
+| `Refresh` | event | Rebuild the widget's content. Override it in your own Director widget. |
+
+Its texts (title, dashboard, laser, recenter, on, off, viewpoints, actions, no variants) and look (colours, font, thumbnail size, columns, variant names, automatic viewpoint previews) are properties of the widget.

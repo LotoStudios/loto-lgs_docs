@@ -1,0 +1,73 @@
+---
+title: "FAQ"
+description: "Common questions and fixes."
+---
+
+**Is it only for cars?**
+No. It works with anything you can switch with the Variant Manager: furniture, machines, fashion, architecture, products on a stand. The plugin has two demo products: an original concept car (the GT-46) and a bicycle. The car shows paint, interior, wheels and doors. The bicycle shows a product with accessories, finishes and prices.
+
+**Do I need a headset to build with it?**
+No. Everything can be built and tried on screen with **Play**. A headset (for example a Quest connected with Link) is only needed to try the experience in VR, with **Play in VR**.
+
+**Which headsets work?**
+The plugin uses Unreal's standard VR and Enhanced Input. The ready visitor ships with a mapping for Quest, Index and WMR controllers, and the mouse for on-screen tests. Other devices need their own input mapping.
+
+**Do I have to rebuild my variants?**
+No. The menu is built from the Level Variant Sets you already have. You only choose names, looks and sounds.
+
+**Can I use my own VR pawn?**
+Yes: add the **Loto VR Laser** component under the motion controller and choose the click action. See [VR Visitor](/vr-configurator/vr-visitor).
+
+**Can the visitor touch the menu with their hands?**
+Yes. The menu and the hotspots can be pressed with the finger tip of a tracked controller or tracked hand, as well as with the laser. The hand meshes of the plugin's visitor are simple placeholders: replace them with your own.
+
+**How do I open a door or a drawer?**
+Add the **Loto VR Openable** component to the part, set how far it opens and the name of an action, then add that action in the style. See [Actions and Openable Parts](/vr-configurator/actions-and-openable-parts).
+
+**Can I run my own logic when a button is pressed?**
+Yes: make a Blueprint child of the dashboard and implement **On Action** or **On Variant Selected**, or bind **On Action Pressed** / **On Variant Chosen**. See [Blueprint API](/vr-configurator/blueprint-api).
+
+**Can one button run console commands?**
+Yes. An action has a list of console commands, and a **command group** can offer several choices (for example a quality selector).
+
+**Can a screen play a video or music?**
+Yes: a hotspot with a Screen Size can show a picture, loop a video, or play a song with a small player. See [Hotspots](/vr-configurator/hotspots).
+
+**Can I show prices?**
+Yes. Make a **Loto VR Price List** Data Asset, give each option a price and set it as **Price List** in the style. The total appears in the VR menu and in the Director window. See [Prices and Total](/vr-configurator/prices-and-total).
+
+**Can the visitor save a configuration?**
+Yes. The Director window has **Save** and **Load** buttons, and Blueprint has `SaveConfiguration`, `LoadConfiguration` and `HasSavedConfiguration`. See [Saving Configurations](/vr-configurator/saving-configurations).
+
+**Can I have more than one product in a project?**
+Yes. Each product is a map. A menu action with the console command `open <map>` switches between them, and the choices of each product are kept while the game runs. See [Multiple Products](/vr-configurator/multiple-products).
+
+**Can the finish be separate from the colour?**
+Yes, with the **Loto VR Material Values** component: a Variant Set changes values in the material instead of the material itself. See [Material Values](/vr-configurator/material-values).
+
+**I renamed a variant and now a price, a viewpoint or a saved choice stopped working.**
+Prices, viewpoints (**Go When Set Opened**), saved configurations and menu items find Variant Sets and variants by name. Renaming in the Variant Manager does not update them. See [Names are links](/vr-configurator/variants-and-menu#names-are-links).
+
+**What is the difference between a floor hotspot and a Dashboard Target?**
+Both are viewpoints. A floor hotspot has a clickable disc on the floor. A Dashboard Target is invisible and is reached only from the menu, by opening a Variant Set. See [Viewpoints](/vr-configurator/viewpoints).
+
+**How do I make the visitor taller or shorter?**
+Use the **- 10 cm** and **+ 10 cm** buttons in the Director window. The step is **Height Step** in the plugin settings.
+
+**Does it work in multiplayer?**
+It is designed for a single visitor in the headset, guided by an operator at the computer. Nothing is replicated.
+
+**Is the plugin on packaged builds?**
+The plugin is Windows (Win64) only. The panel is an editor tool. The menu, laser, hotspots, viewpoints, visitor and Director window are runtime features. Test your packaged build on your target setup before you ship.
+
+**Where are my settings stored?**
+Plugin settings in `Config/DefaultGame.ini` of your project. The panel's language choice is stored per user.
+
+**Can I change the language of the panel?**
+Yes, the **EN | it** switch in its header. English is the default.
+
+**The demo music and sounds: can I ship them?**
+The sounds and music in the plugin were generated for it and carry no outside licence. Replace them with your own if you prefer. Anything you add (songs, videos) must be yours to use.
+
+**Where do I get help?**
+See [Support](/support).

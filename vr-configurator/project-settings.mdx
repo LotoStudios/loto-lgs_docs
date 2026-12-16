@@ -1,0 +1,53 @@
+---
+title: "Project Settings"
+description: "Plugin settings: the Director window, the default menu style and configurations."
+---
+
+Open **Edit > Project Settings > Plugins > Loto VR Configurator**, or press **Plugin settings** in section 7 of the [panel](/vr-configurator/configurator-panel). Values are stored in your project's `Config/DefaultGame.ini`.
+
+## Director Window
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Open Director On Start** | on | Open the [Director window](/vr-configurator/director-window) on the desktop when the game starts. |
+| **Open Director In PIE** | on | Also open it in Play In Editor. |
+| **Director Widget Class** | empty | The widget shown in the window. Empty = the built-in layout. Choose a copy of `WBP_LotoVR_Director` for your own. |
+| **Director Title** | | The title of the window. |
+| **Director Size** | 560 x 880 | Size of the window in pixels. |
+| **Prefer Second Monitor** | on | Open on a monitor other than the one with the game window. Falls back to the current display. |
+| **Free Director Mouse** | on | The operator can use a free mouse while the visitor controls the experience in VR. |
+| **Height Step** | 10 cm | How much the Director's **- 10 cm** and **+ 10 cm** buttons lower or raise the visitor's eyes. From 1 to 50. |
+
+## Configuration
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Remember Choices Between Products** | on | Going back to a product (a map) in the same session shows the choices made there earlier. See [Multiple Products](/vr-configurator/multiple-products). |
+| **Director Save Slot** | `Director` | The slot name used by the Director's **Save** and **Load** buttons. One save per product and slot. See [Saving Configurations](/vr-configurator/saving-configurations). |
+
+## Dashboard
+
+| Setting | What it does |
+|---|---|
+| **Default Style** | The style Data Asset used by every dashboard that has none. |
+
+The style itself, and everything about how the menu looks, is described in [Variants and VR Menu](/vr-configurator/variants-and-menu).
+
+## Other places with settings
+
+| Where | What |
+|---|---|
+| The **Loto VR Dashboard** actor | Variant Sets actor, style, start set, row layout, hand touch. |
+| The style Data Asset | Layout, look, content, actions, prices, sounds, music. |
+| The **Loto VR Laser** component | Beam, click, vibration. |
+| The **Loto VR Viewpoint** and **Loto VR Hotspot** actors | Each one's own properties. |
+| The **Loto VR Pawn** | Input, snap turn, eye height. |
+| A **Loto VR Price List** Data Asset | Base price, price format, total format and the price of each variant. See [Prices and Total](/vr-configurator/prices-and-total). |
+| The **Loto VR Material Values** component | Which mesh and which indexes receive the values. See [Material Values](/vr-configurator/material-values). |
+
+## Console commands
+
+| Command | What it does |
+|---|---|
+| `LotoVR.Director` | Open or close the Director window. |
+| `lotovr.ShowTouch 1` | Show the hand touch points in light blue and the pressable zones in orange (0 turns it off). |
