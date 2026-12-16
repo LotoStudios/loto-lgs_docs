@@ -1,0 +1,73 @@
+---
+title: "Dialogue Graph"
+description: "A dialogue table as nodes: see the conversation, draw links, add, rename and delete lines. Everything is written into the table."
+---
+
+The **Loto Dialogue Graph** shows a dialogue table as a tree of nodes: one node per row, one per player choice, one wire per Next, Else and choice. It is another way to look at the same table, not a second copy: every change made in the graph is written into the table at once, and a change made in the table (or a reimported CSV) redraws the graph.
+
+## Open it
+
+| From | Do |
+|---|---|
+| The character | Select it, find its **Loto Dialogue** component: **Open Dialogue Graph** opens its Dialogue Table. **New Dialogue** makes a table in `/Game/Dialogue` named after the character, with a first line, sets it as its Dialogue Table and Start Row and opens the graph. |
+| The Content Browser | Right-click a dialogue table > **Open Dialogue Graph** |
+| The menu bar | Select a dialogue table in the Content Browser, then **Loto > Loto Dialogue Graph** (also under **Tools > Loto Studios**) |
+
+It works on a **Loto Dialogue Table** and on a plain Data Table of Loto Dialogue Line rows. It opens in a window of its own, titled *Loto Dialogue Graph: \<table name\>*. Several tables open several windows.
+
+## How it reads
+
+The graph reads from the top down, like a conversation tree. Each conversation hangs from a yellow **Start**.
+
+| Node | Shows |
+|---|---|
+| **Start** (yellow) | Where a conversation begins: over every row that no other row leads to, and over the first row of a conversation that only loops back to itself. Put that row in the character's **Start Row**. |
+| **Line** | A stripe and the speaker's name in the speaker's colour (the same speaker has the same colour everywhere), the text on one line, the row name small underneath. `NARRATION` when Speaker is empty. |
+| **Choice** (blue) | One of the player's answers, under its line, with its words. A coin in the words (`<img id="Coin"/>`) shows as ●. |
+
+| On a line | Means |
+|---|---|
+| Amber chip | What happens: `+10 Gold`, `⚑ GoatQuest` (Event) |
+| `▶ Cutscene` | The row plays a Level Sequence |
+| `auto · 3 s` / `auto · voice` | The line goes on by itself (Time) |
+| `■ End` | The conversation ends after this line |
+| A badge | A problem of the table on this row (below) |
+
+| On a wire | Means |
+|---|---|
+| `if Gold ≥ 3` (green) / `if ⚑ Flag` (purple) | The line below has a Condition |
+| `else` (red) | Where to go when the Condition fails |
+| A faint wire going up | A loop back, like "Anything else?" |
+
+Each line has three exits at the bottom: **Next** (no label), **else** (only on rows with a Condition or an Else) and **choices**. Hover a node or a pin for its whole text and where it leads.
+
+## Edit
+
+| To | Do |
+|---|---|
+| Link a line to another | Drag from a line's Next or else, or from a choice, to the other line's top. The old link of that exit is replaced. |
+| Add a choice | Drag from a line's **choices** to another line: a new choice leading there (up to four). Into empty space: **Add choice (and the line it leads to)**. Write its words in the panel. |
+| Cut a link | Alt-click the wire or the pin, or right-click the pin > Break Link. The wires from Start and from a line to its choices follow the table and cannot be cut. |
+| Add a line | **+ Line**, or right-click empty space > **Add line**. Dragged from an exit into empty space, the new line is linked to it. New rows are named `LINE_1`, `LINE_2`... with the text "New line." |
+| Rename a line | Double-click its row name. Every Next, Else and choice that led to it follows the new name. Spaces become `_`. A name already in the table is refused. |
+| Delete | Select and press Delete: a line (its row), a choice (its words and link leave the row), a group |
+| Edit every column of a line | Click it (or one of its choices, or its Start): the panel beside the graph shows the whole row (Speaker, Text, Choice texts, Condition, Event, Voice, Sequence, Time, QTE...). Changes go straight into the table. |
+| Move nodes | Drag them. Their places are kept. |
+| Tidy up | **Arrange** lays the whole graph out again, each conversation under its Start. Groups are taken away (they would frame the wrong nodes): add them again after. |
+| Group | Select nodes, **+ Group**: a titled box around them. Double-click the title to name it. Groups are kept in the table. |
+
+A choice linked in the graph that has no words yet gets the target row's name as its text, so it shows in the game: change it in the panel.
+
+Every change is one Undo step (Ctrl+Z), named *Loto Dialogue: link*, *add line*, *add choice*, *delete choice*, *rename line*, *delete*, *edit line*, *arrange*, *add group* or *cut link*. The table is marked as changed: **save the table** to keep the changes. The graph itself is not an asset.
+
+## Problems on the nodes
+
+The graph runs the same checks as **Check Dialogue** and shows each problem on the node of its row: an error badge for what cuts a conversation short (a Next or a choice pointing at a row that does not exist), a warning badge for what is written and never seen (a choice with a destination and no text, a Next hidden by choices, an Else on a row with no Condition). Hover the badge to read it.
+
+## Where the nodes stay
+
+On a **Loto Dialogue Table** the place of each node (lines, choices, Starts) and the groups are kept in the table, in the editor only (not in a packaged game): the graph opens the same next time. A table opened for the first time in this graph is laid out once; new nodes go under what leads to them. On a plain Data Table nothing is kept: it is laid out each time.
+
+## The graph and the sheet
+
+The sheet stays the place the writers work. Lines added or links drawn in the graph are in the table only, not in the writers' CSV: the next **Import Dialogue CSV** of their sheet replaces every row, graph changes included. Either write the same change into the sheet, or decide that from now on the table, not the sheet, is where the lines live. The places of the nodes are kept across imports for rows whose name did not change.

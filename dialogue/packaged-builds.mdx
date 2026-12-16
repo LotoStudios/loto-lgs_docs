@@ -1,0 +1,55 @@
+---
+title: "Packaged Builds"
+description: "What we tested in a packaged game, and how to ship without the demo room."
+---
+
+## What we tested
+
+A new project with the plugin in its `Plugins` folder, packaged for **Windows, Development** configuration, on Unreal Engine 5.8. Its only level holds the smith of the [Quick Start](/dialogue/quick-start): a copy of the plugin's `BP_DialogueCharacter` with the table `DT_Smith`. The demo room is not used and nothing of the plugin was deleted.
+
+| Tested in the packaged game | Result |
+|---|---|
+| The demo room's content (`Content/Demo`) in the package | Not there: 0 files |
+| First visit: the conversation starts from `SMITH_HELLO_02`, "A new face" | Works |
+| The player's answer sets `MetSmith` | Works |
+| Second visit: the conversation starts from `SMITH_HELLO_01`, "Back again?" | Works |
+| The dialogue screen (built-in) | Shows |
+
+Shipping configuration, other platforms and a screen Widget Blueprint of your own were not tested.
+
+<Frame caption="Packaged game: the smith's conversation, built-in screen. No demo room in the package.">
+  <img src="/images/dialogue/packaged-smith.jpg" alt="Dialogue in a packaged game" />
+</Frame>
+
+## Shipping without the demo room
+
+Nothing to delete. Unreal packages an asset only when something packaged refers to it. Your levels do not refer to the demo room, so its map, Blueprints, mannequin and voices stay out of the package. The demo's code is compiled with the game. It is small, and it does nothing unless the demo map is loaded.
+
+Your characters must not come from the demo room:
+
+| Start from | For your game |
+|---|---|
+| `Content/Sample/BP_DialogueCharacter` | Yes. A plain Character with a Loto Dialogue component, made of the core plugin only. Duplicate it into your own `Content` folder. |
+| Your own character Blueprint | Yes. Add the **Loto Dialogue** component. |
+| `Content/Demo/Blueprints/BP_LotoDialogue_Demo...` | No. Their parent classes belong to the demo's code. Open them to see how they are made, and copy the settings, not the Blueprint. |
+
+<Warning>
+  Do not delete the demo's folders inside a plugin installed from Fab: that copy is in the engine and is shared by all your projects. Leave it as it is.
+</Warning>
+
+## Tutorial: package your game
+
+<Steps>
+  <Step title="Use your own tables and characters">
+    A Loto Dialogue Table in your `Content` folder, and characters made as in the table above.
+  </Step>
+  <Step title="Add your maps">
+    *Project Settings > Packaging > List of maps to include*.
+  </Step>
+  <Step title="Package">
+    **Platforms > Windows > Package Project**. With a zip install, a Blueprint-only project needs Visual Studio 2022, because the plugin is compiled with the game.
+  </Step>
+  <Step title="Test the packaged game">
+    Talk to every character twice: the second visit tests the flags. The console commands work in a Development build: `loto.Dialogue.Talk`, `loto.Dialogue.Flags` ([Console Commands](/dialogue/console-commands)).
+  </Step>
+</Steps>

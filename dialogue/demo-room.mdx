@@ -7,6 +7,10 @@ Choose **Loto > Loto Dialogue: Open Demo Map** (the **Loto** menu on the editor'
 
 Keys: WASD / left stick move, mouse / right stick look, **E / X** talk, **T** next dialogue screen (Blueprint, Paper, built in code), **C** automatic direction on and off.
 
+<Frame caption="The room at start: four stations, the keys at the bottom, the coins top right.">
+  <img src="/images/dialogue/demo-start.jpg" alt="The demo room" />
+</Frame>
+
 | Station | What to do | What it shows |
 |---|---|---|
 | 1. The traveller | Ask who he is, then ask about the bag | Choices, a choice hidden until another is picked, a greeting that changes at the second visit. He gives you three coins. |
@@ -14,11 +18,26 @@ Keys: WASD / left stick move, mouse / right stick look, **E / X** talk, **T** ne
 | 3. The guard | Answer his request | A short story whose answer opens the gate (`OpenGate`), or not. Come back afterwards: he remembers. |
 | 4. The milestone | Walk up and press E | A voice-over: no face, the camera holds. |
 
+<Frame caption="Station 3: walk up to the guard, &quot;E  Talk&quot; appears.">
+  <img src="/images/dialogue/guard-prompt.jpg" alt="The Talk prompt in front of the guard" />
+</Frame>
+
+### A first round, in this order
+
+| Step | Do | You see | Coins |
+|---|---|---|---|
+| 1 | Talk to the merchant (station 2) | "Lanterns! Three coins..." The buy choice is not offered, only "I have no coins." and "Not today." | 0 |
+| 2 | Talk to the traveller (station 1): ask who he is, then about the bag | The bag question appears only after the name. He gives you three coins | 3 |
+| 3 | Back to the merchant | "I will take one." is offered now. Pick it | 3 → 0 |
+| 4 | Talk to the merchant again | "Enjoy the lantern. No refunds." A different greeting, because you own the lantern | 0 |
+
+The rows behind these steps are 5 to 12 of `Docs/Samples/DemoRoom.csv`.
+
 Every line is voiced: see [Voices](/dialogue/voices). Every line of the room is a row of `Docs/Samples/DemoRoom.csv`: open it beside the room to see how each behaviour is written.
 
 ## Copy and extend the room's objects
 
-Everything you talk to in the room is a Blueprint in `Content/Demo/Blueprints`. Duplicate one into your own folder, or drag it into a level of yours.
+Everything you talk to in the room is a Blueprint in `Content/Demo/Blueprints`. Open them to see how they are made. Their parent classes belong to the demo's code, so for your game start from `Content/Sample/BP_DialogueCharacter` or your own character (see [Packaged Builds](/dialogue/packaged-builds)).
 
 | Blueprint | What it is | What you change |
 |---|---|---|
@@ -41,4 +60,70 @@ The demo mannequin plays its animations straight on the mesh: no Animation Bluep
 
 ## Shipping without the room
 
-The room lives in two modules, `LotoDialogueDemo` and `LotoDialogueDemoBase`, and in `Content/Demo`. Nothing else uses them. To ship without it, delete those two `Source` folders, their two entries in `LotoDialogue.uplugin` and the `Content/Demo` folder.
+Nothing to delete: your levels do not refer to the room, so it stays out of the package. We packaged a game without it and checked: see [Packaged Builds](/dialogue/packaged-builds).
+
+## The demos by kind of game
+
+Besides the room, the plugin has four demos, one per kind of game, and a start menu that opens them all.
+
+### The menu
+
+Open `Plugins > Loto Dialogue Content > Demo > Maps > L_LotoDialogue_Menu` and press Play. One large button per demo, with mouse, keyboard or gamepad. In every demo, **M** (gamepad: the View / Back button) comes back to the menu.
+
+| Button | Map | Shows |
+|---|---|---|
+| Third person: the demo room | `L_LotoDialogue_Demo` | The room above: choices, memory, a condition of your game, a gate that opens |
+| RPG village | `L_LotoDialogue_Village` | A shop that sells for gold, a quest, a placed camera |
+| Top-down | `L_LotoDialogue_TopDown` | Words over the head, signs over the characters |
+| First person: a story | `L_LotoDialogue_Story` | A narrator that starts by itself, subtitles, people muttering |
+| Action arena | `L_LotoDialogue_Arena` | Timed choices, quick-time keys, camera shakes |
+
+The menu lists only the maps that are in the project. To add a map of yours, add an entry (Title, Line, Map) to **Entries** of the `BP_LotoDialogue_DemoMenu` in the menu level.
+
+The Village, Story and Arena lines are rows of `Docs/Samples/Showcase.csv` (the table `DT_LotoDialogue_Showcase`). Open it beside a demo to see how each behaviour is written.
+
+### RPG village (third person)
+
+You start with 5 gold, shown top right. The village's game mode turns on **Locked Choices: Show Greyed Out** while the map plays, so refused choices are shown with their reason.
+
+| Who | What to do | What it shows |
+|---|---|---|
+| The innkeeper (Talk type) | Buy a beer (3 gold), then try again until the gold runs out; look at the room for the night | `{Value:Gold}` and coin icons in the text, `Value:Gold>=3` and `AddValue:Gold=-3`, an **Else** row when there is not enough, the room (20 gold) shown greyed out with its reason "needs 20 coins". "Any work around here?" starts the quest. |
+| Marta (Quest type, `!`) | Talk to her before, during and after the quest | A Start Row with `*` that follows the flags; her Camera column names the placed camera `MartaClose` |
+| The goat, by the well (Villager type) | Talk to it during the quest | Words over the head, a `Light` shake, a flag that ends the quest. Marta pays 10 gold. |
+| Bram | Walk past him | Barks every few seconds |
+
+### Top-down
+
+A high, still camera (`BP_LotoDialogue_DemoTopDownCharacter`: the mouse does not turn it). Villagers talk over the head, the guard with the dialogue camera, the milestone in subtitles. Signs over the characters show who has something to say.
+
+### First person: a story
+
+`BP_LotoDialogue_DemoFirstPersonCharacter`: the camera at the eyes, the body hidden from its own camera. The story's game mode turns on the typing blip while the map plays.
+
+| Who | What it shows |
+|---|---|
+| The station clock | **Auto Start** On Begin Play, once: the narrator speaks as the map opens, two lines with **Time** 4 that go on by themselves |
+| The stationmaster | **Presentation** Subtitles on his component: in first person the camera stays in your eyes |
+| The woman with the red suitcase | One line with Time 3 and no Next: it closes by itself |
+| The passenger | Barks |
+
+### Action arena (third person)
+
+| Who | What it shows |
+|---|---|
+| The champion (Quest type) | "Bring it." starts the fight: a timed choice of 3 s with **QTE** (arrows, or the face buttons) and Default Choice 1, then one of 2 s with your own keys `Q; E`. `Light`, `Strong` and `Impact` shakes. His **Shot Camera** `ArenaHigh` films his lines from over the ring. A lost round is a `(thud)` row with **HideUI** that goes on by itself. |
+| The crowd | Three people barking at different rhythms |
+
+The belts won are shown top right (`AddValue:Belts`).
+
+### The demo Blueprints added
+
+| Blueprint | What it is |
+|---|---|
+| `BP_LotoDialogue_DemoMenu` | The start menu, with its list of demos |
+| `BP_LotoDialogue_DemoCamera` | A Loto Dialogue Camera placed in the level: see [Camera](/dialogue/camera#placed-cameras) |
+| `BP_LotoDialogue_DemoFirstPersonCharacter` | The player in first person |
+| `BP_LotoDialogue_DemoTopDownCharacter` | The player seen from above |
+
+As with the room, these Blueprints belong to the demo's code: for your game, use the Loto Dialogue component on your own characters and place a **Loto Dialogue Camera** of your own.

@@ -1,0 +1,72 @@
+---
+title: "Timed Choices and Quick-Time Keys"
+description: "The Time, DefaultChoice and QTE columns: a bar to answer before, lines that go on by themselves, choices bound to keys."
+---
+
+Three optional columns of the sheet make a conversation move on its own or ask for a fast answer.
+
+| Column | Example | Does |
+|---|---|---|
+| Time | `3` | Seconds. With choices: the time to answer. Without choices: the line goes on by itself. |
+| DefaultChoice | `1` | The choice taken when Time runs out |
+| QTE | `QTE` or `Q; E` | The choices are bound to keys, shown large |
+
+## Time on a line with choices
+
+A bar in the **Timer Color** (Project Settings, Screen; gold by default) appears under the choices and empties. When it runs out, the **DefaultChoice** is taken: `1` to `4`, counted as the choices are written in the sheet. Empty or `0`, or a default that is hidden or greyed out = the last choice that can be picked.
+
+```
+Name,Speaker,Text,...,Choice1Text,Choice1Next,Choice2Text,Choice2Next,...,Camera,Else,Time,DefaultChoice,QTE,Shake
+ARENA_FIGHT,Champion,He swings left!,,Dodge left,ARENA_HIT,Dodge right,ARENA_DODGED,...,ArenaHigh,,3,1,QTE,Light
+```
+
+The clock starts once the line is typed out, not when it starts typing. During a cutscene it waits. `-1` on a line with choices takes the default choice when the line's Voice ends, with no bar.
+
+## Time on a line without choices
+
+The line goes on to its Next by itself, that many seconds after it is shown whole. With no Next the conversation closes. The player can still press Advance before.
+
+| Time | The line |
+|---|---|
+| empty or `0` | Waits for the player, as always |
+| `4` | Goes on 4 seconds after it is shown whole |
+| `-1` | Goes on when its **Voice** ends (a short breath after). With no Voice, a third of a second after it is shown whole. |
+
+The narrator of the Story demo uses `4` on both lines: the opening plays by itself. `WOMAN_HELLO` has `3` and no Next: she says one line and the conversation closes.
+
+## Quick-time keys
+
+Write **QTE** in the QTE column, or the keys:
+
+| QTE | Keys |
+|---|---|
+| `QTE` (also `Yes`, `True`, `1`) | The project's **QTE Keys** in order: first choice Left arrow, second Right, third Up, fourth Down. With a gamepad the **QTE Gamepad Keys**: X (left face button), B, Y, A. |
+| `Q; E` | Your own keys, one per choice, separated by `;` |
+| `Q\|Gamepad_FaceButton_Left; E\|Gamepad_FaceButton_Right` | A keyboard key and a gamepad key for the same choice, separated by `\|` |
+
+Key names are Unreal's: `Q`, `SpaceBar`, `Left`, `Gamepad_FaceButton_Right`, `Gamepad_DPad_Up`. A name Unreal does not know is skipped; a choice without a key can still be picked with the number keys 1-4.
+
+On screen each choice is written `[ Key ]   text` in a larger, bold font, with the key of the device in use, and the hint reads "Press the key in [ ] - quick!". On a quick-time line the arrows do not move the selection: they are keys like the others.
+
+QTE and Time are separate columns: QTE without Time waits for the key; with Time and a DefaultChoice it is a real quick-time event.
+
+## Settings
+
+| Setting | Group | Default | Does |
+|---|---|---|---|
+| QTE Keys | Keys | Left, Right, Up, Down | Keys of a line whose QTE column says `QTE` |
+| QTE Gamepad Keys | Keys | left, right, top, bottom face buttons | The same on a gamepad |
+| Timer Color | Screen | gold | The colour of the bar |
+
+## Your own screen
+
+The bar is drawn by the built-in screen. In a screen of your own:
+
+| Node (Loto Dialogue subsystem) | Gives |
+|---|---|
+| Get Line Time Left | Seconds left to answer; 0 when the line has no Time |
+| Get Line Time Fraction | The same from 1 (full) to 0, for a progress bar |
+| Notify Line Ready | Call it when your screen has shown the line whole: the clock starts. A screen that never calls it gets its typing time and one second more. |
+| Expire Line Time | Ends the time now: the default choice is taken, or the line goes on |
+
+The line's **Time Limit** and **Quick Time** are in the view that **On Line Shown** gives; each choice has its **Key**, **Gamepad Key** and **Default**.

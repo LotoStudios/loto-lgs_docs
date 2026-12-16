@@ -7,6 +7,10 @@ The dialogue screen shows the letterbox bars, the speaker's name, the line typed
 
 With **Widget Class** empty (Project Settings > Game > Loto Dialogue > Screen) the screen is the built-in one, drawn in code and coloured from the settings. For a look of your own, use one of the Widget Blueprint themes below.
 
+<Frame caption="Panel Above Bars (default): the panel sits above the lower cinematic bar.">
+  <img src="/images/dialogue/screen-default.jpg" alt="The dialogue panel above the bar" />
+</Frame>
+
 ## Screen settings
 
 All of these are in **Project Settings > Game > Loto Dialogue**, group *Screen*, and in the [Styler](/dialogue/styler). The full list is in [Project Settings](/dialogue/project-settings).
@@ -24,6 +28,28 @@ All of these are in **Project Settings > Game > Loto Dialogue**, group *Screen*,
 
 The look itself (colours, bar height, panel width, text sizes) is in the group *Dialogue*, with the typing speed (0 shows each line at once).
 
+## Panel shape
+
+**Style > Panel Shape** picks the frame drawn around the text, behind it and over it. The text, the choices and the keys stay the same; only the frame changes.
+
+| Shape | Looks like |
+|---|---|
+| Rounded | A rounded box (the default, as before) |
+| Floating Card | A card with a soft shadow; choices as pills |
+| Double Frame | Two lines with diamonds at the corners; `◆` before each choice |
+| Chamfered | Cut corners and a dashed top edge |
+| Scroll | A parchment between two rolls |
+| Brackets | Glowing corner brackets and scan lines; `[ ]` around each choice |
+| Ornament Rules | Ornamented lines above and below; name centred |
+| HUD Frame | A frame round the whole screen |
+| Vignette | The edges of the screen darkened; name centred |
+| Pixel Frame | A stepped pixel border |
+| Book Page | Margin lines like a page |
+| Riveted Plate | A metal plate with rivets; name centred |
+| Torn Edge | Torn edges and a red bar |
+
+Each of the 12 colour themes comes with its own shape; the 8 layout themes keep theirs. A theme of your own keeps **Rounded** until you pick one. **Text In Bars** hides the shape with the panel, and no shape is drawn for **Subtitles** and **Over the head**.
+
 ## Text inside the cinematic bars
 
 Turn on **Text In Bars** and the name, the line, the choices and the keys are written inside the lower black bar, centred like cinema subtitles, with no panel behind them. The bar grows to hold the text, up to **Text In Bars Max Height**. Text taller than that goes over the picture.
@@ -33,6 +59,10 @@ It works with the built-in screen and with the Widget Blueprint themes. A theme 
 <Note>
 With the Paper theme, the choices that are not selected stay dark and are hard to read on the bar. Check them before you ship.
 </Note>
+
+<Frame caption="Text In Bars: the name, the line and the choices inside the lower bar, like cinema subtitles.">
+  <img src="/images/dialogue/text-in-bars.jpg" alt="Text inside the cinematic bar" />
+</Frame>
 
 ## Hide the HUD during a conversation
 
@@ -80,6 +110,10 @@ The plugin's Content has the same screen as Widget Blueprints, in two themes:
     Project Settings > Game > Loto Dialogue > **Widget Class**: your screen.
   </Step>
 </Steps>
+
+<Frame caption="The Paper theme, one of the Widget Blueprint themes (T in the demo room).">
+  <img src="/images/dialogue/screen-paper.jpg" alt="The Paper theme" />
+</Frame>
 
 ### The choice row
 

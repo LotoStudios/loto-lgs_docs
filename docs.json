@@ -83,7 +83,10 @@
             "group": "Writing Conversations",
             "pages": [
               "dialogue/the-sheet",
+              "dialogue/dialogue-graph",
               "dialogue/conditions-events",
+              "dialogue/timed-choices",
+              "dialogue/character-types",
               "dialogue/voices",
               "dialogue/cutscenes",
               "dialogue/translations"
@@ -102,7 +105,8 @@
               "dialogue/events",
               "dialogue/project-settings",
               "dialogue/console-commands",
-              "dialogue/with-save-menu"
+              "dialogue/with-save-menu",
+              "dialogue/packaged-builds"
             ]
           },
           {

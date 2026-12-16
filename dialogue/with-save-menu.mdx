@@ -9,6 +9,8 @@ Loto Dialogue and Loto Save & Menu are two separate plugins. Each installs and w
 
 The dialogue system saves one thing: its **story flags** (`SetFlag:MetSmith` and the flags you set from Blueprint or the console). They live in the Loto Dialogue subsystem as `SaveGame` variables. The table, the camera and the screen are not saved: they are in your project and settings.
 
+Since 2026-12-13 the same `SaveGame` state also holds the **values** (`AddValue:Gold=-3`, see [Values](/dialogue/conditions-events#values-numbers-of-the-story)) and the "already started" mark of characters with **Auto Start Once** (it is a flag named `AutoStart.<actor name>`). Everything on this page about flags applies to them too.
+
 A loaded game never resumes inside a conversation. If one is open when a game is loaded, or when a new game starts, it is closed.
 
 ## With Loto Save & Menu

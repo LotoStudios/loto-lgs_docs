@@ -1,6 +1,6 @@
 ---
 title: "Camera"
-description: "Over-the-shoulder shots, the Camera column, framing, distance, a steady hand-held feel, background blur and automatic direction."
+description: "Over-the-shoulder shots, the Camera column, placed cameras, shakes, framing, distance, a steady hand-held feel, background blur and automatic direction."
 ---
 
 During a conversation with a character the view goes to a dialogue camera and comes back when it ends. It frames whoever speaks, cuts between shots, follows small moves, and never ends up inside a wall.
@@ -17,6 +17,19 @@ Turn it off for one character with **Use Camera** on the component, or for the p
 | `Close` | The same angle, nearer |
 | `Solo` | The one speaking alone, from the front |
 | `Narration` | A voice-over: the camera holds |
+| Any other name, e.g. `Throne` | The Loto Dialogue Camera placed in the level with that Shot Name. See [Placed cameras](#placed-cameras). |
+
+<Frame caption="The plain shot: over the shoulder of the one listening, onto the one speaking.">
+  <img src="/images/dialogue/camera-shoulder.jpg" alt="Over-the-shoulder shot" />
+</Frame>
+
+<Frame caption="Wide: both faces in the picture.">
+  <img src="/images/dialogue/camera-wide.jpg" alt="Wide shot" />
+</Frame>
+
+<Frame caption="The player's line: the camera turns to the player, over the other one's shoulder.">
+  <img src="/images/dialogue/camera-player.jpg" alt="The player's line" />
+</Frame>
 
 ## Where the camera looks
 
@@ -79,3 +92,49 @@ When a wall leaves no room for a shot (someone with their back against it), the 
 ### Limits
 
 It is made for two people. It checks walls and props that block the Camera channel. A wall that moves into a shot in the middle of a line is handled at the next line.
+
+## Placed cameras
+
+For a shot you frame by hand, put a camera in the level instead of using the automatic shots.
+
+1. Place a **Loto Dialogue Camera** (Place Actors, or drag `Content/Demo/Blueprints/BP_LotoDialogue_DemoCamera`, a Blueprint of it). Pilot it in the viewport to set the framing; its Field Of View is used too.
+2. Give it a **Shot Name**, for example `Throne`. Empty = its name in the Outliner.
+3. Name it from the sheet, or give it to a character:
+
+| Where | Write | Frames |
+|---|---|---|
+| The **Camera** column of a row | `Throne` (the Shot Name) | That line |
+| **Shot Camera** on the character's Loto Dialogue component | pick the camera in the level | Every line that character speaks with an empty Camera column |
+
+Any Camera value that is not `Speaker`, `Listener`, `Wide`, `Close`, `Solo` or `Narration` is read as the Shot Name of a placed camera. The cut is immediate; the camera stays where you put it, with the same light hand-held drift as the other shots, and does not reframe when people move. A name with no camera in the level gets the automatic shot and a warning in the log, once.
+
+**Shot Camera** frames only the character's own lines: the player's lines keep the automatic shots, unless their Camera column names a placed camera. Every line that names no placed camera gets the automatic shots, as before.
+
+Placed cameras are used by the dialogue camera, so only where it runs: a conversation shown *Cinematic*, or *Subtitles* with **Cinematic Camera** on (see [Character Types](/dialogue/character-types#presentation)). With **Use Camera** off on the character, or a *Panel* or *Over the head* conversation, the game's camera stays and placed cameras are not used.
+
+In the Village demo `MARTA_HELLO` writes `MartaClose` in its Camera column; in the Arena demo the champion's **Shot Camera** is `ArenaHigh`, over the ring.
+
+## Shakes
+
+The **Shake** column shakes the camera when the line appears.
+
+| Shake | Feels like | Moves | Turns | Lasts |
+|---|---|---|---|---|
+| `Light` | A breath, a word said with weight | 0.3 cm | 0.1° | 0.4 s, swells and fades |
+| `Strong` | A rumble: the ground, a crowd, anger | 1 cm | 0.4° | 0.6 s, swells and fades |
+| `Impact` | A hit: a slap, a door kicked in | 2 cm | 0.8° | 0.3 s, strongest at once |
+| `/Game/Shakes/BP_Quake` | Your own Camera Shake Blueprint (any Camera Shake class) | | | |
+
+Add a strength after `:`: `Impact:1.5` is half as strong again, `Light:0.5` half. Case does not matter. A name the plugin does not know is logged once and nothing shakes.
+
+To make your own with the plugin's pattern, create a Blueprint of **Loto Dialogue Shake** and set its pattern's Distance (cm), Angle (degrees), Frequency (waves per second), Duration (seconds) and Sharp Start (on = a hit, off = a rumble).
+
+The shake plays on the player's camera, also when the dialogue camera is off.
+
+### Shake Strength
+
+**Project Settings > Game > Loto Dialogue > Camera > Shake Strength** (0 to 3, default 1) multiplies every shake of the sheet, `Impact:1.5` and Blueprint shakes included: 1 = as made, 0.5 = half, 0 = no shakes at all. Give it to the player as a comfort option, or lower it for the whole game.
+
+## Characters in front of the camera
+
+**Hide Characters In Front Of Camera** (Camera group, on by default): when the camera passes through the player or the character being talked to, that one is hidden for the moment instead of showing the inside of its body. It is shown again when the camera leaves it and when the conversation ends. Other actors (walls, props) are not hidden: the camera keeps out of walls by itself.

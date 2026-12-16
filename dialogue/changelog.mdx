@@ -11,11 +11,62 @@ The newest version is first. Each entry gives the plugin version, the Unreal Eng
 |---|---|
 | Plugin version | **1.0.0** |
 | Date | First release |
-| For Unreal Engine | 5.8 |
+| For Unreal Engine | 5.8 and 5.9 |
 | Platform | Windows (Win64) |
 | This documentation | Written for 1.0.0 |
 
 To see which version you have: *Edit > Plugins*, search **Loto Dialogue**; the version is under the plugin's name. It is also the `VersionName` in `LotoDialogue.uplugin`. The Loto Dialogue Styler shows it in its title too.
+
+## Before release (toward 1.0.0)
+
+Added after the first page of this history was written, for the same version 1.0.0. Nothing removed or renamed: new columns, settings and assets only. A sheet, a component or a project setting made before keeps working as it was.
+
+### 2026-12-16: a top-down Dialogue Graph, a shape for each theme, sound sets, a nearer-but-whole close-up
+
+| Area | Change |
+|---|---|
+| Editor | The **Dialogue Graph** reads top-down like a conversation tree: a **Start** node over each conversation, nodes coloured by who speaks, the player's choices as nodes of their own, `if` / `else` on the wires, an **Arrange** button and titled **Groups**. Same table underneath. See [Dialogue Graph](/dialogue/dialogue-graph). |
+| Editor | The graph also opens from a character: **Open Dialogue Graph** in the Loto Dialogue component's Details. |
+| Screen | **Style > Panel Shape**: 13 shapes drawn around the text (Floating Card, Double Frame, Chamfered, Scroll, Brackets, Ornament Rules, HUD Frame, Vignette, Pixel Frame, Book Page, Riveted Plate, Torn Edge, and Rounded as before). Each of the 12 colour themes now comes with its own shape; your own theme keeps Rounded until you pick one. See [Dialogue Screen](/dialogue/dialogue-screen#panel-shape). |
+| Sound | Sound sets to choose from for the screen's clicks and blips. See [Project Settings](/dialogue/project-settings). |
+| Camera | The `Close` shot no longer cuts the top of the head under the cinematic bar: from far it stops about 140 cm from the face (at a 40° field of view) instead of 95. Sheets that write `Close` work as before. |
+| Demo | RPG Village: Marta's sign no longer stands half-cut behind her in her placed camera. |
+| Engine | Built and tested for **Unreal Engine 5.9** as well as 5.8: one download for each. |
+
+### 2026-12-15: softer shakes, Shake Strength
+
+| Area | Change |
+|---|---|
+| Camera | The built-in shakes are softer, slower and shorter: Light 0.3 cm / 0.1° (was 0.6 / 0.25), Strong 1 cm / 0.4° (was 2.5 / 1.2), Impact 2 cm / 0.8° (was 5 / 2.5). |
+| Settings | New **Camera > Shake Strength** (1 = as made, 0 = no shakes): multiplies every Shake of the sheet, `Impact:1.5` and Blueprint shakes too. See [Camera](/dialogue/camera#shakes). |
+| Demo | In the arena the winning line no longer shakes. |
+
+### 2026-12-13 (evening): node editor, placed cameras and shakes, timed choices and quick-time keys, values and Else, settings per character, four demos and a menu
+
+| Area | Added |
+|---|---|
+| Editor | **Dialogue Graph**: the rows of a table as nodes, Next / Else / Choice 1-4 as wires, edited both ways with Undo. Loto > Loto Dialogue Graph, or right-click a table > Open Dialogue Graph. See [Dialogue Graph](/dialogue/dialogue-graph). |
+| Camera | **Loto Dialogue Camera** placed in the level, with a **Shot Name** the Camera column can write; **Shot Camera** on the component. The **Shake** column: `Light`, `Strong`, `Impact` or a Camera Shake Blueprint, with a strength (`Impact:1.5`). See [Camera](/dialogue/camera#placed-cameras). |
+| Sheet | **Time** (a bar under the choices, or a line that goes on by itself; `-1` waits for the voice), **DefaultChoice**, **QTE** (`QTE` or `Q; E\|Gamepad_FaceButton_Right`). See [Timed Choices](/dialogue/timed-choices). |
+| Sheet | **Values**: `Value:Gold>=3`, `AddValue:Gold=-3`, `SetValue:Gold=5`, `{Value:Gold}` in a line, saved with the flags. **Else** column. **LockedText** column and the **Locked Choices** setting (Hide / Show Greyed Out). See [Conditions and Events](/dialogue/conditions-events#values-numbers-of-the-story) and [Writing the Sheet](/dialogue/the-sheet#else-when-the-condition-fails). |
+| Sheet | Icons in the text, `<img id="Coin"/>`, from `DT_LotoDialogue_Icons` or your own **Icon Table**. **HideUI** and **Sound** columns. |
+| Settings | Typing blip (every N letters), Blocked sound, Minimum Line Time, Typing Input, Cursor During Dialogue, Hold During Dialogue, Hide Characters In Front Of Camera, QTE Keys, Timer Color, Bark Time. See [Project Settings](/dialogue/project-settings). |
+| Component | **This Character**: Theme, Typing Speed, Typing Sound, Voice Pitch, Hold. **Keep Facing Player**, **Shot Camera**, **Auto Start** (Begin Play, or when the player comes near; once), **Show Ring**, **Barks** with Bark Every and Bark Radius. See [Character Types](/dialogue/character-types#auto-start). |
+| Styler | *Settings below are for: Whole project / Selected character* and *Character: back to project values*. See [Styler](/dialogue/styler#settings-for-one-character). |
+| Demo | Four demos by kind of game and a start menu (`L_LotoDialogue_Menu`; **M** comes back to it): RPG village, first-person story, action arena, with the sheet `Docs/Samples/Showcase.csv`. See [Demo Room](/dialogue/demo-room#the-demos-by-kind-of-game). |
+
+Not done yet: a cutscene in the arena demo.
+
+### 2026-12-13 (afternoon): character types, text over the head, a top-down demo
+
+| Area | Added |
+|---|---|
+| Characters | **Character Type** Data Assets (Talk, Quest, Villager, Sign in `Content/CharacterTypes`): the sign over the head and how the character talks. See [Character Types](/dialogue/character-types). |
+| Component | **Character Type**, **Presentation** (Default, Cinematic, Panel, Subtitles, Over the head), **Head Clearance**; Get Presentation and Get Head Location. |
+| Screen | **Over the head**: the line in a balloon over whoever speaks, the choices beside the player, the game's camera stays. Signs over characters with something to say. |
+| Settings | **Default Character Type**, **Show Character Icons**, **Balloon Width**. |
+| Styler | *How the selected characters talk* and *Type of the selected characters*. |
+| Demo | Top-down map `L_LotoDialogue_TopDown` with `BP_LotoDialogue_DemoTopDownCharacter`. |
 
 ## v1.0.0 (first release)
 

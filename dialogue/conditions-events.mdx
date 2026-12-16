@@ -13,10 +13,43 @@ The **Condition** column decides whether a row exists; the **Event** column says
 | `Flag:X` or `HasFlag:X` | condition | Flag X is set |
 | `NotFlag:X` | condition | Flag X is not set |
 | `!Anything` | condition | Negates any condition, yours too: `!QuestCompleted:Q2` |
+| `Value:Gold>=3` / `AddValue:Gold=-3` / `SetValue:Gold=5` | condition / event | Numbers of the story: see [Values](#values-numbers-of-the-story) below |
 
 Events run in order when their line appears. On the **last line** of a conversation they run right after it closes (**On Dialogue Ended** fires first), so a shop or a cutscene they open gets the screen.
 
 Flags are saved with the game: see [With Save & Menu](/dialogue/with-save-menu).
+
+## Values: numbers of the story
+
+Besides flags, the dialogue keeps **values**: numbers with a name, such as gold, reputation, or how many times something happened. A value never set is 0.
+
+| Entry | Kind | Does |
+|---|---|---|
+| `Value:Gold>=3` | condition | Compares a value with a number. Comparisons: `>=`, `<=`, `>`, `<`, `=` (or `==`), `!=`. |
+| `Value:Gold>=Price` | condition | The right side can be another value's name instead of a number. |
+| `Value:Gold` | condition | Gold is more than 0 |
+| `AddValue:Gold=-3` | event | Adds to the value; a negative number takes away. |
+| `AddValue:Beers` | event | Adds 1 |
+| `SetValue:Gold=5` | event | Sets the value. `SetValue:Gold` alone sets it to 0. |
+| `{Value:Gold}` | in the text | In Text, in a choice and in LockedText: the number now, without decimals when it is whole. |
+
+```
+Name,Speaker,Text,Next,Choice1Text,Choice1Next,...,Event,Condition,Camera,Else
+SHOP_HELLO,Innkeeper,"You have {Value:Gold} coins. What will it be?",,A cold beer,SHOP_BEER,...,,,,
+SHOP_BEER,Innkeeper,"Here you go.",SHOP_HELLO,...,AddValue:Gold=-3; AddValue:Beers,Value:Gold>=3,,SHOP_POOR
+```
+
+`!` works on values too: `!Value:Gold>=3`. A value name is a word without spaces (`Gold` and `gold` are the same value). The number after `=` in AddValue and SetValue can also be another value's name.
+
+Values are saved with the flags, in the same place and in the same way: Loto Save & Menu saves and restores them with no setup and clears them on New Game, and **Export State** / **Import State** carry them for other save systems. See [With Save & Menu](/dialogue/with-save-menu).
+
+From Blueprint, on the Loto Dialogue subsystem: **Get Value**, **Set Value**, **Add Value** (returns the new value), **Fill Values** (writes the numbers into a text). **Reset Flags** clears the values too.
+
+For a shop that refuses politely, put an **Else** row on the row with the Condition; to show the refused choice greyed out with its reason, use **Locked Choices** and the LockedText column. Both are in [Writing the Sheet](/dialogue/the-sheet#else-when-the-condition-fails).
+
+<Frame caption="Coins:3 is a condition of the demo game, not of the plugin: without three coins the merchant offers only &quot;I have no coins&quot;.">
+  <img src="/images/dialogue/merchant-no-coins.jpg" alt="The merchant's choices without coins" />
+</Frame>
 
 ## Words of your own
 
@@ -36,6 +69,10 @@ void UMyDialogueBridge::Initialize(FSubsystemCollectionBase& Collection)
 ```
 
 `Args` is everything after the first `:`, trimmed: `CompleteObjective:Q1.O4` gives `Q1.O4`. The demo room's merchant works this way: `Coins:3` and `Pay:3` are registered by the room's Game Mode.
+
+<Frame caption="OpenGate, an event of the demo game: the guard's answer opened the gate.">
+  <img src="/images/dialogue/gate-open.jpg" alt="The gate open after the guard's answer" />
+</Frame>
 
 ## Events nobody registered
 

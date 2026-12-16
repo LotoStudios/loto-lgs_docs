@@ -28,8 +28,82 @@ SMITH_FIX_01,Smith,"Leave it on the anvil.",,,,,,,,OpenShop:Forge,
 | Emote *(optional)* | A name from the component's **Emotes** map: that montage plays on whoever speaks |
 | Camera *(optional)* | `Speaker` (default), `Listener`, `Wide`, `Close`, `Solo`, `Narration`. See [Camera](/dialogue/camera). |
 | Sequence *(optional)* | A Level Sequence asset path. See [Cutscenes](/dialogue/cutscenes). |
+| Else *(optional)* | The row to go to when this row's Condition fails. See [Else](#else-when-the-condition-fails) below. |
+| Time *(optional)* | Seconds. With choices: the time to answer, shown as a bar. Without choices: the line goes on by itself that long after it is shown whole. `-1` = it goes on when its Voice ends. Empty or `0` = it waits for the player. See [Timed Choices and Quick-Time Keys](/dialogue/timed-choices). |
+| DefaultChoice *(optional)* | The choice taken when Time runs out: `1` to `4`, as written. Empty or `0` = the last choice shown. |
+| QTE *(optional)* | Quick-time keys for the choices: `QTE` = the project's QTE Keys, or your own keys in order, `Q; E`. See [Timed Choices and Quick-Time Keys](/dialogue/timed-choices). |
+| Shake *(optional)* | A camera shake when the line appears: `Light`, `Strong`, `Impact`, or the path of a Camera Shake Blueprint, with an optional strength: `Impact:1.5`. See [Camera](/dialogue/camera#shakes). |
+| Sound *(optional)* | A sound asset path: a door, a laugh, a sting, played when the line appears, on top of its Voice, where the speaker stands. |
+| HideUI *(optional)* | `True` = the dialogue screen steps aside for this line, the picture speaks. The Advance key still goes on. |
+| LockedText *(optional)* | Why a choice leading to this row cannot be picked, shown next to it greyed out: `needs 20 coins`. Used only when **Locked Choices** is *Show Greyed Out*. |
 
 Several events or conditions go in one cell separated by `;`. Columns of your own (notes, status) are ignored.
+
+The columns marked *optional* can be left out of the sheet: a sheet written before they existed imports unchanged. Write the column names exactly as above.
+
+`Docs/Samples/Showcase.csv` uses every new column: it is the sheet of the Village, Story and Arena demos (see [Demo Room](/dialogue/demo-room#the-demos-by-kind-of-game)).
+
+## Else: when the condition fails
+
+A row with a Condition and an **Else** stays on screen even when the Condition fails. A choice or a Next leading to it always works: it opens the row when the Condition holds, the Else row when it does not. A shop's "You do not have enough" is written this way:
+
+```
+Name,Speaker,Text,Next,Choice1Text,Choice1Next,...,Event,Condition,Camera,Else
+SHOP_BEER,Innkeeper,"Here you go. Cold, more or less.",SHOP_HELLO,...,AddValue:Gold=-3; AddValue:Beers,Value:Gold>=3,,SHOP_POOR
+SHOP_POOR,Innkeeper,"No coins, no beer, friend.",,...,,,,
+```
+
+| The row has | When the Condition fails |
+|---|---|
+| a Condition and no Else | The row is hidden, and the choices leading to it (as always) |
+| a Condition and an Else | The Else row is shown instead. An Else row with its own Condition and Else goes on the same way, up to 8 steps. |
+| an Else and no Condition | Else is never followed (the row itself is always there). **Check Dialogue** and the Dialogue Graph warn about it. |
+
+## Locked choices: hidden or greyed out
+
+**Project Settings > Game > Loto Dialogue > Conversation > Locked Choices** decides what a choice whose target row's Condition fails does:
+
+| Locked Choices | The choice |
+|---|---|
+| Hide (default) | Is not shown, as always |
+| Show Greyed Out | Is shown greyed out, with the target row's **LockedText** after it in brackets. It cannot be picked: picking it plays the **Blocked Sound**. |
+
+A choice whose target row is not in the table at all (a typo) is always hidden. A choice leading to a row with an Else is locked only when the Else row cannot be shown either.
+
+```
+Name,Speaker,Text,...,Condition,...,LockedText
+SHOP_ROOM,Innkeeper,"Top of the stairs, second door.",...,Value:Gold>=20,...,needs 20 coins
+```
+
+## Icons in the text
+
+A line or a choice can show a small picture inside its text: `<img id="Coin"/>`.
+
+```
+SHOP_HELLO,Innkeeper,"You have {Value:Gold} <img id=""Coin""/>. What will it be?",,"A cold beer   3 <img id=""Coin""/>",SHOP_BEER
+```
+
+In a CSV the quotation marks inside a cell are written twice, as above. The names come from an icon table:
+
+| | |
+|---|---|
+| The plugin's table | `Content/UI/DT_LotoDialogue_Icons`. Its Coin is `T_LotoDialogue_Coin`, a coin drawn by the plugin's assets command. |
+| Your own table | A Data Table of **Rich Image Row** (a row name and a picture). Set it in **Project Settings > Game > Loto Dialogue > Screen > Icon Table**. Empty = the plugin's table. |
+
+The row name is the `id`. Icons work in the built-in screen, in its lines and its choices.
+
+## Hide UI and Sound
+
+| Column | Example | Does |
+|---|---|---|
+| HideUI | `True` | The panel steps aside for that line: a line that is only a picture, a `(thud)` after a fall. The cinematic bars and the keys stay. |
+| Sound | `/Game/Sounds/S_DoorSlam` | Plays when the line appears, attached to whoever speaks (in 2D for a voice-over). It is not stopped when the line changes. |
+
+```
+ARENA_LOSE,,(thud),ARENA_AFTER,,,,,,,,,,,ArenaHigh,,1.5,,,Impact,True,
+```
+
+A row with HideUI and a Time goes on by itself: the player sees the shake and the camera, then the next line.
 
 ## A character that says different things as the story moves on
 
@@ -56,6 +130,19 @@ Esc / B leave only where nothing the story needs is skipped: on a line with a ch
 | Face Interactor / Player Faces Character / Turn Speed | They turn to each other; the character turns back afterwards |
 | Use Camera, Camera Offset | Over-the-shoulder framing: X along the line (negative = behind the listener), Y sideways, Z up |
 | Emotes | Montages the Emote column can name |
+| Character Type, Presentation, Head Clearance | The sign over its head and how it talks. See [Character Types](/dialogue/character-types). |
+| Keep Facing Player | On (default): the character keeps facing the player for the whole conversation, also when the player moves. Off = it turns once, when the talk starts. |
+| Shot Camera | A Loto Dialogue Camera placed in the level that frames this character's lines. See [Camera](/dialogue/camera#placed-cameras). |
+| Auto Start, Auto Start Radius, Auto Start Once | The character starts talking by itself. See [Characters That Act by Themselves](/dialogue/character-types#auto-start). |
+| Show Ring, Ring Color | A ring on the floor, as wide as Use Radius. See [Use Radius and the ring](#use-radius-and-the-ring). |
+| Barks, Bark Every, Bark Radius | Lines said over the head outside a conversation. See [Barks](/dialogue/character-types#barks). |
+| Theme, Typing Speed, Typing Sound, Voice Pitch, Hold | This character's own values (group *This Character*). See [Project Settings](/dialogue/project-settings#settings-for-one-character). |
+
+### Use Radius and the ring
+
+**Use Radius** (default 250, in cm, at least 50) is how close the player must be for the "E  Talk" prompt and the Use keys. The nearest character in reach with something to say gets the prompt.
+
+Tick **Show Ring** to draw a ring on the floor around the character, as wide as Use Radius, in **Ring Color** (default gold): the player sees where talking starts. The ring is made when play starts; it has no collision and no shadow.
 
 `CanUse(User)`, `Use(User)` and `GetUsePrompt()` follow the Loto "use" convention: any interaction system can call them. When yours does, untick **Built In Use** in the settings.
 

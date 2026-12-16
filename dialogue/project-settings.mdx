@@ -42,3 +42,64 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `InputAfterDialogue` | Screen | `ELotoDialogueInputAfter` | `ELotoDialogueInputAfter::Auto` | The mouse and the input mode the player gets back when a conversation ends. A menu that paused the game meanwhile is never touched. |
 | `bHideHUDDuringDialogue` | Screen | `bool` | `false` | Hides the game's own interface (every widget on the viewport and the HUD actor's drawing) while a conversation or its cutscenes play, and gives each piece back as it was when the conversation ends. Off by default: projects that already hide their HUD themselves see no change. |
 | `WidgetsToKeep` | Screen | `TArray<TSoftClassPtr<UUserWidget>>` | - | Widgets that stay on screen with Hide HUD During Dialogue: these classes and their children (subtitles, a fade, a pause menu). |
+| `bSubtitles` | Screen | `bool` | `false` | Subtitles, for the built-in screen: no panel; the speaker's name in its colour, a colon, and the line on the same row, centred at the bottom of the screen, with a shadow. |
+| `bCinematicBars` | Screen | `bool` | `true` | The black cinematic bars at the top and bottom of the screen during a conversation. Off = no bars, for every screen. |
+| `SpeakerColors` | Speakers | `TMap<FString, FLinearColor>` | - | A colour for each character's name, by the name as it is shown. |
+| `bColorEachSpeaker` | Speakers | `bool` | `false` | Each name not in Speaker Colors gets a colour of its own, always the same for the same name. |
+| `DefaultCharacterType` | Speakers | `TSoftObjectPtr<ULotoDialogueCharacterType>` | - | The kind of every character whose component names none: its sign over the head and how it talks. Empty = no sign. See [Character Types](/dialogue/character-types). |
+| `bShowCharacterIcons` | Speakers | `bool` | `true` | The signs over the heads of characters with something to say. Off = none anywhere. |
+| `BalloonWidth` | Screen | `float` | `460.f` | Text Over The Head: the widest a balloon gets before its line wraps (pixels at 1080p). |
+| `ShakeStrength` | Camera | `float` | `1.f` | How strong the Shake column's shakes are, for the whole project: 1 = as made, 0.5 = half, 0 = no shakes at all (0 to 3). See [Camera](/dialogue/camera#shakes). |
+| `LockedChoices` | Conversation | `ELotoDialogueLockedChoices` | `Hide` | What a choice whose Condition fails does: Hide, or Show Greyed Out with the target row's LockedText. See [Writing the Sheet](/dialogue/the-sheet#locked-choices-hidden-or-greyed-out). |
+| `MinimumLineTime` | Conversation | `float` | `0.f` | Seconds a line stays before the Advance key can move on (after it is typed), 0 to 5. A press before plays the Blocked sound. 0 = at once. |
+| `TypingInput` | Conversation | `ELotoDialogueTypingInput` | `FinishLine` | What the Advance key does while a line is still being typed: Finish Line (show it whole), Next Line (go straight on; on a line with choices it shows it whole), Ignore (nothing: the line must be typed out). |
+| `CursorDuringDialogue` | Conversation | `ELotoDialogueCursor` | `Choices` | When the mouse cursor shows during a conversation: Choices (while choices are on screen), Always, Never. |
+| `HoldDuringDialogue` | Conversation | `ELotoDialogueHold` | `Player` | Who stands still during a conversation: Player (the character goes on with what it does), Player And Character, Nobody (a conversation while walking). A character's own Hold comes first. |
+| `bTypingSound` | Feedback | `bool` | `false` | A soft blip as letters are typed (spaces are silent): Typing Sound, else a tone made in code. In Python: `PlayTypingSound`. |
+| `TypingSound` | Feedback | `TSoftObjectPtr<UObject>` | - | The blip. Empty = a tone made in code. |
+| `TypingSoundEvery` | Feedback | `int32` | `2` | A blip every this many letters: 1 = every letter (1 to 6). |
+| `BlockedSound` | Feedback | `TSoftObjectPtr<UObject>` | - | Played when a key does nothing: a greyed-out choice, Advance before Minimum Line Time, input ignored while typing. Empty = a low tone (with Built In Sounds). |
+| `QTEKeys` | Keys | `TArray<FKey>` | `{ Left, Right, Up, Down }` | Keys of a line whose QTE column says `QTE`: the first choice takes the first key. See [Timed Choices](/dialogue/timed-choices). |
+| `QTEGamepadKeys` | Keys | `TArray<FKey>` | `{ Gamepad_FaceButton_Left, _Right, _Top, _Bottom }` | The same on a gamepad. |
+| `TimerColor` | Screen | `FLinearColor` | gold | The colour of the bar of a timed line. |
+| `IconTable` | Screen | `TSoftObjectPtr<UDataTable>` | - | Icons the lines and choices can show inside their text: `<img id="Coin"/>`. A Data Table of Rich Image Row. Empty = `Content/UI/DT_LotoDialogue_Icons`. |
+| `bHideCharactersInFrontOfCamera` | Camera | `bool` | `true` | The camera, when it passes through the player or the character, hides them for that moment instead of showing their inside. |
+| `BarkTime` | Speakers | `float` | `3.f` | Seconds a bark (a line said over the head, outside a conversation) stays on screen. |
+| `SoundSet` | Feedback | `TSoftObjectPtr<ULotoDialogueSoundSet>` | Soft | The sounds of the screen: one of the six in `Content/Sounds` (Soft, Wood, Retro, Fantasy, SciFi, Paper) or one of yours. A theme can bring its own (Style > Sound Set). Empty = the built-in tones. |
+| `bBuiltInSounds` | Feedback | `bool` | `true` | Sounds play for Open, Next, Move, Choose, Leave and Blocked: the slot below, else the theme's or the project's Sound Set, else a tone made by the plugin. Untick for silence. |
+| `NextSound`, `MoveSound`, `ChooseSound`, `LeaveSound` | Feedback | `TSoftObjectPtr<UObject>` | - | Your own sound for each; it wins over any Sound Set. Empty = the Sound Set's. |
+| `FeedbackVolume` | Feedback | `float` | `1.f` | How loud these sounds play (0 to 2). |
+| `bGamepadVibration` | Feedback | `bool` | `true` | A short vibration of the gamepad for Next, Move, Choose and Leave. |
+| `VibrationStrength` | Feedback | `float` | `0.3f` | How strong the vibration is (0 to 1). |
+
+The rows above from `bSubtitles` down were added on 2026-12-12, 2026-12-13 and 2026-12-15 and are not yet in the generated part of the table.
+
+## Settings for one character
+
+Some values can be set for one character, on its **Loto Dialogue** component, group *This Character*. Empty, `-1` or *Project* = the project's value.
+
+| Property | Default | Instead of the project's |
+|---|---|---|
+| Theme | empty | **Widget Class**: this character's own dialogue screen (WBP_Dialogue or a copy of it) |
+| Typing Speed | -1 | **Typing Speed**, letters per second |
+| Typing Sound | empty | **Typing Sound**. Set here, the character's blip plays even when the project's Typing Sound is off. |
+| Voice Pitch | 1 | Pitch of the blip: 0.7 = a deep voice, 1.4 = a small one (0.3 to 3) |
+| Hold | Project | **Hold During Dialogue** |
+
+Also per character, in other groups of the component: **Shot Camera** and **Keep Facing Player** (*Staging*), **Auto Start** (*Auto Start*), **Show Ring** (*Ring*), **Barks** (*Barks*). See [Character Types](/dialogue/character-types) and [Camera](/dialogue/camera#placed-cameras).
+
+The [Styler](/dialogue/styler#settings-for-one-character) edits them too: *Settings below are for: Selected character*.
+
+
+## Sound sets
+
+| To | Do |
+|---|---|
+| Hear the six sets | Open `Content/Sounds` of the plugin (Show Plugin Content on), double-click a sound, or pick a set and press Play in a demo |
+| Pick one for the whole project | **Project Settings > Loto Dialogue > Feedback > Sound Set** |
+| Pick one for a look | **Loto > Styler**, the theme's **Sound Set**. Each built-in theme already has the one that fits it (JRPG: Retro, sci-fi: SciFi, parchment: Paper...) |
+| Make your own | Duplicate a `DA_LotoDialogue_Sounds_...` into your project, open it, drop your sounds into Open, Next, Move, Choose, Leave, Blocked and Typing, set its Volume, then pick it as above. Or Content Browser > Add > Miscellaneous > Data Asset > **Loto Dialogue Sound Set** |
+| One sound only | Pick it in the Feedback slot (Next Sound...): it wins over the set |
+| Silence | Untick **Built In Sounds** |
+
+The six sets are Loto Studios' own sounds, made by `Docs/Samples/Sounds/make_sounds.py`.

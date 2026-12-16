@@ -25,7 +25,42 @@ If a theme is missing from your project, the Styler shows the built-in screen. S
 | You want to change | Where |
 |---|---|
 | Colours, bar height, panel width, text sizes, typing speed | The Styler or Project Settings, group *Dialogue* |
+| The panel's shape (frame, corners, edges) | **Style > Panel Shape**: Rounded, Floating Card, Double Frame, Chamfered, Scroll, Brackets, Ornament Rules, HUD Frame, Vignette, Pixel Frame, Book Page, Riveted Plate, Torn Edge. Each of the 12 colour themes comes with its own. |
 | Every word on the screen (prompt, hints, choice format) | The Styler or Project Settings > Texts. See [Translations](/dialogue/translations). |
 | Keys | Project Settings, group *Keys* |
 | The look of the shots | Project Settings, group *Camera*. See [Camera](/dialogue/camera). |
 | The layout and the fonts | A Widget Blueprint: see [Dialogue Screen](/dialogue/dialogue-screen) |
+
+<a id="characters-in-the-level"></a>
+## Characters in the level
+
+Two rows of buttons change the characters **selected in the level** (one Undo step; save the level to keep it). With none selected they only change the preview.
+
+| Row | Buttons | Sets on each selected character's component |
+|---|---|---|
+| How the selected characters talk | As their type, Cinematic, Panel, Subtitles, Over the head | **Presentation**. See [Character Types](/dialogue/character-types#presentation). |
+| Type of the selected characters | Talk `...`, Quest `!`, Villager, Sign `i`, No type | **Character Type** (the Data Assets in `Content/CharacterTypes`). No type = no sign over the head. |
+
+The preview shows the chosen way of talking: a balloon over a head for *Over the head*, subtitles, the panel.
+
+<a id="settings-for-one-character"></a>
+## Settings for one character
+
+The row **Settings below are for** chooses what the values panel of the Styler edits:
+
+| Button | The panel below edits |
+|---|---|
+| Whole project | Project Settings > Game > Loto Dialogue, as before. **Save To Project** keeps them. |
+| Selected character | The Loto Dialogue component of the character selected in the level: its Theme, Typing Speed, Typing Sound, Voice Pitch, Hold, Shot Camera, Auto Start, Barks and Ring. Empty or -1 = the project's value. Save the level to keep them. |
+| Character: back to project values | On every selected character: Theme, Typing Speed, Typing Sound, Voice Pitch, Hold and Shot Camera go back to empty / -1 / Project, so the project's values apply again. One Undo step. |
+
+Select the character in the level first; otherwise the Styler says so and stays on the whole project. See [Project Settings](/dialogue/project-settings#settings-for-one-character) for what each value does.
+
+## Other buttons added since the first page
+
+| Row | Buttons |
+|---|---|
+| Built-in themes | A drop-down list with the themes of Loto Save & Menu, same names and colours, so a game with both plugins has one look |
+| Your themes | **Save Theme** writes `/Game/LotoDialogue/DA_LotoDialogue_<name>`; clicking one of yours copies it into Style |
+| Cinematic bars | **Bars on** / **No bars** (the **Cinematic Bars** setting) |
+| Dialogue screen | **Subtitles**, beside Built-in, Blueprint and Paper |

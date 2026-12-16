@@ -1,0 +1,95 @@
+---
+title: "Character Types"
+description: "The sign over a character's head, how its conversations are shown, characters that start talking by themselves, and barks."
+---
+
+A **Character Type** says what kind of character this is: the sign over its head (`...`, `!`, `i`, a picture of yours) and how its conversations are shown. Set it on the character's **Loto Dialogue** component.
+
+## The four types of the plugin
+
+They are Data Assets in `Content/CharacterTypes`. Duplicate one to make your own.
+
+| Type | Asset | Sign | Presentation |
+|---|---|---|---|
+| Talk | `DA_LotoDialogue_Talk` | `...` on a light plate | Cinematic |
+| Quest | `DA_LotoDialogue_Quest` | a gold `!`, a little larger | Cinematic |
+| Villager | `DA_LotoDialogue_Villager` | a small grey `...`, seen from 18 m | Over the head |
+| Sign | `DA_LotoDialogue_Sign` | a blue `i`, seen from 15 m | Subtitles |
+
+## What a type holds
+
+| Field | Default | Does |
+|---|---|---|
+| Presentation | Default | How this kind of character talks (below). Default = as Project Settings say. |
+| Show Icon | on | The sign over the head while the character has something to say |
+| Icon Text | `...` | Drawn in the sign when there is no Icon picture: `...`, `!`, `?` |
+| Icon | - | A picture of yours instead of Icon Text |
+| Icon Color | dark brown | The sign's text or picture |
+| Icon Background | light cream | The round plate behind it. Transparent = no plate. |
+| Icon Size | 40 | Size of the sign on screen, in pixels at 1080p |
+| Icon Distance | 3000 cm | Seen from this far; 0 = always |
+
+The sign shows over characters that have something to say now (their Start Row or Entries find a row), near enough, while no conversation runs. The one in reach of the Use key is drawn a little larger. **Project Settings > Game > Loto Dialogue > Speakers > Show Character Icons** off = no signs anywhere.
+
+## On the component
+
+| Property | Default | Does |
+|---|---|---|
+| Character Type | empty | The type. Empty = **Default Character Type** of the project settings; none there = no sign. |
+| Presentation | Default | How this character's conversations are shown. Default = as its type says, then the project settings. |
+| Head Clearance | 30 cm | Height over the top of the character (its capsule, else its bounds) of the sign and of the balloon of text |
+
+Blueprint: **Get Character Type**, **Get Presentation** (never Default: the one that applies now) and **Get Head Location** on the component; **Get Presentation** and **Get Listener** on the Loto Dialogue subsystem, for the conversation running.
+
+## Presentation
+
+| Presentation | The camera | The text |
+|---|---|---|
+| Default | As the type says; for a type, as the project settings say (Subtitles, Cinematic Camera) | |
+| Cinematic | The dialogue camera frames who speaks | The screen at the bottom |
+| Panel | The game's camera stays (a top-down or side view) | The screen at the bottom |
+| Subtitles | The dialogue camera when **Cinematic Camera** is on, else the game's | No panel: "Name:" in its colour and the line, centred at the bottom |
+| Over the head | The game's camera stays | The line in a balloon over whoever speaks, following them on screen; the choices in a box beside the player's head. No cinematic bars. |
+
+Which one applies, in order: the component's Presentation, then its type's, then the project settings (Subtitles on = Subtitles; else Cinematic Camera on = Cinematic, off = Panel). A project that sets no type sees no change.
+
+**Balloon Width** (Project Settings, Screen, default 460 px at 1080p) is the widest a balloon gets before its line wraps. A voice-over line, or a head off the screen, puts the balloon low in the middle of the screen.
+
+In the **Loto Dialogue Styler**, the rows *How the selected characters talk* and *Type of the selected characters* change the characters selected in the level, in one Undo step. See [Styler](/dialogue/styler#characters-in-the-level).
+
+<a id="auto-start"></a>
+## Characters that start talking by themselves
+
+On the component, group *Auto Start*:
+
+| Property | Default | Does |
+|---|---|---|
+| Auto Start | Off | **Off**: only when the player talks to it. **On Begin Play**: as soon as the game starts (an opening scene). **When Player Near**: when the player comes within Auto Start Radius. |
+| Auto Start Radius | 400 cm | How near the player must come (When Player Near) |
+| Auto Start Once | on | Starts by itself once only, saved with the story flags. Off = every time the player comes near again. |
+
+It starts only when the character has something to say (its Start Row or Entries find a row) and no conversation is running. With When Player Near and Once off, the player must step out of the radius and come back for it to start again.
+
+In the Story demo the station clock starts the narration by itself (On Begin Play, Once).
+
+<a id="barks"></a>
+## Barks: words over the head
+
+A bark is a line said over the head, outside a conversation: a market, a guard, a crowd. On the component, group *Barks*:
+
+| Property | Default | Does |
+|---|---|---|
+| Barks | empty | Rows of the table the character says now and then. Only rows whose Condition holds are picked, at random. |
+| Bark Every | 0 s | Seconds between two barks, with a little randomness. 0 = only when **Bark** is called. |
+| Bark Radius | 1500 cm | Barks only while the player is this near |
+
+The line stays on screen for **Bark Time** (Project Settings, Speakers, default 3 s). The text of the row is used, with `{Value:...}` filled in, and its Voice plays from the character; its events do not run. A character does not bark while a conversation is running.
+
+Blueprint: **Bark** (a row, or None for one of Barks at random) and **Get Bark Text** on the component.
+
+```
+VILLAGE_BARK_1,Bram,Nice day for it.,,,,,,,,,,,,,,,,,,,
+VILLAGE_BARK_2,Bram,Has anyone seen a goat?,,,,,,,,,,,,,,,,,,,
+```
+
+A character with only barks and no Start Row has nothing to say when the player presses E: it only mutters.
