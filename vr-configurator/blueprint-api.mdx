@@ -3,7 +3,7 @@ title: "Blueprint API"
 description: "The Blueprint nodes and events of the plugin, grouped by class."
 ---
 
-Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = something you implement or bind in a Blueprint. Everything is in the categories **Loto VR** and **Director**.
+Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = something you implement or bind in a Blueprint. Most nodes are in the category **Loto VR** and its sub-categories (**Prices**, **Configuration**, **Openable**, **Marker**); the others are in **Director**, **Dashboard \| Layout** and **Menu**.
 
 ## VR subsystem (`ULotoVRSubsystem`)
 
@@ -70,6 +70,9 @@ One place to drive the experience. Get it with **Get World Subsystem** (class *L
 | `SetVariantRowLayout` (`SetName`, `Layout`) | callable | Change one set's row layout at runtime. |
 | `SetMiniDashboardLayout` (`Layout`) | callable | Change the mini dashboard layout at runtime. |
 | `RefreshLayout` | callable | Apply the layout edits. Also a button in the editor. |
+| `GetLayout` | pure | The **Variant Rows** and **Mini dashboard** layout of this menu. |
+| `SetLayout` (`NewLayout`) | callable | Sets both; call `RefreshLayout` to see it. |
+| **Total Position** | property | Where the price total sits (0,0,0 = automatic). Read and write it from Blueprint. |
 | `OnAction` (`Action`) | event | A bar action was pressed: implement it in a Blueprint child. |
 | `OnVariantSelected` (`SetIndex`, `VariantIndex`) | event | A variant was switched on from the menu or the Director window. |
 | `OnBuilt` | event | After every rebuild: add your own pieces. |
@@ -145,6 +148,10 @@ Properties: **Target Component**, **First Index**, **Value Count**, **Value 0** 
 | `SetOpen` (`bNewOpen`, `bInstant`) | callable | Open or close, optionally without animation. |
 | `ApplyPreset` (`NewPreset`) | callable | Fill Open Rotation and Open Offset from a ready movement: Hinge, Lid, Drawer, Slide, Flap. |
 | `IsOpen`, `GetOpenAmount` | pure | State, and 0 (closed) to 1 (open). |
+| `GetDisplayLabel`, `GetMotionDescription` | pure | The name shown for the part, and its movement in words (for example *Rotates 90 degrees*). |
+| `RespondsTo` (`Action`) | pure | Whether this action opens the part. |
+
+The Blueprint `BP_LotoVR_OpenablePart` (class `ALotoVROpenablePart`) adds `GetOpenable` (pure): its Openable component.
 | `OnOpenChanged` (`bOpen`) | event dispatcher | It starts opening (true) or closing (false). |
 
 ## Laser (`ULotoVRLaserComponent`)
@@ -168,4 +175,4 @@ Properties: **Target Component**, **First Index**, **Value Count**, **Value 0** 
 | `GetLotoVR` | pure | The VR subsystem. |
 | `Refresh` | event | Rebuild the widget's content. Override it in your own Director widget. |
 
-Its texts (title, dashboard, laser, recenter, on, off, viewpoints, actions, no variants) and look (colours, font, thumbnail size, columns, variant names, automatic viewpoint previews) are properties of the widget.
+Its texts (title, dashboard, laser, recenter, on, off, viewpoints, actions, no variants, height buttons, reset) and look (colours, font, thumbnail size, columns, variant names, automatic viewpoint previews) are properties of the widget.

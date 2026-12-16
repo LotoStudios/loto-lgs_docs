@@ -6,6 +6,9 @@ description: "Common questions and fixes."
 **Is it only for cars?**
 No. It works with anything you can switch with the Variant Manager: furniture, machines, fashion, architecture, products on a stand. The plugin has two demo products: an original concept car (the GT-46) and a bicycle. The car shows paint, interior, wheels and doors. The bicycle shows a product with accessories, finishes and prices.
 
+**Which Unreal Engine versions does it support?**
+Unreal Engine 5.8 and 5.9, on Windows. Fab has one download for each engine version, with the same features and content. See [Installation](/vr-configurator/installation).
+
 **Do I need a headset to build with it?**
 No. Everything can be built and tried on screen with **Play**. A headset (for example a Quest connected with Link) is only needed to try the experience in VR, with **Play in VR**.
 
@@ -36,8 +39,8 @@ Yes: a hotspot with a Screen Size can show a picture, loop a video, or play a so
 **Can I show prices?**
 Yes. Make a **Loto VR Price List** Data Asset, give each option a price and set it as **Price List** in the style. The total appears in the VR menu and in the Director window. See [Prices and Total](/vr-configurator/prices-and-total).
 
-**Can the visitor save a configuration?**
-Yes. The Director window has **Save** and **Load** buttons, and Blueprint has `SaveConfiguration`, `LoadConfiguration` and `HasSavedConfiguration`. See [Saving Configurations](/vr-configurator/saving-configurations).
+**Can a configuration be saved?**
+Yes. Whoever guides the visit presses **Save** and **Load** in the Director window, and Blueprint has `SaveConfiguration`, `LoadConfiguration` and `HasSavedConfiguration`. See [Saving Configurations](/vr-configurator/saving-configurations).
 
 **Can I have more than one product in a project?**
 Yes. Each product is a map. A menu action with the console command `open <map>` switches between them, and the choices of each product are kept while the game runs. See [Multiple Products](/vr-configurator/multiple-products).
@@ -67,7 +70,7 @@ Plugin settings in `Config/DefaultGame.ini` of your project. The panel's languag
 Yes, the **EN | it** switch in its header. English is the default.
 
 **The demo music and sounds: can I ship them?**
-The sounds and music in the plugin were generated for it and carry no outside licence. Replace them with your own if you prefer. Anything you add (songs, videos) must be yours to use.
+Yes: the music and the sounds come with the plugin and can be used in your projects like the rest of its content. Replace them with your own if you prefer. Anything you add (songs, videos) must be yours to use.
 
 **Where do I get help?**
 See [Support](/support).

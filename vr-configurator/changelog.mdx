@@ -11,7 +11,7 @@ The newest version is first. Each entry gives the plugin version, the Unreal Eng
 |---|---|
 | Plugin version | **1.0.0** |
 | Release date | To be announced (first release) |
-| For Unreal Engine | 5.8 |
+| For Unreal Engine | 5.8 and 5.9 (one download for each) |
 | Platform | Windows (Win64) |
 | This documentation | Written for 1.0.0 |
 
@@ -19,16 +19,17 @@ To see which version you have: *Edit > Plugins*, search **Loto VR Product Config
 
 ## v1.0.0 (first release)
 
-**For UE:** 5.8
+**For UE:** 5.8 and 5.9
 
-First release.
+First release. The 5.8 and 5.9 versions have the same features and the same content.
 
 | Area | Included |
 |---|---|
 | Panel | One editor panel, **Loto VR Configurator**, from the **Loto** menu (also under **Tools > Loto Studios**), with seven sections: Start, Variants, VR Menu, Actions, Hotspots, Viewpoints, Director and Play. A checklist with a fix button on every red row, and the panel keeps working with Play running. English by default with an **EN \| it** switch. The plugin version next to the title. New style, Save as new style and Save look into style; a warning when a style is shared with other maps. |
-| VR menu | A 3D menu built by itself from the Variant Manager: a button per Variant Set, an item per variant, shown as a material sphere, a thumbnail, a text tile or your own mesh. Selected item enlarged, hover sounds, background music, command groups, round action buttons. A **Reset** button. |
+| VR menu | A 3D menu built by itself from the Variant Manager: a button per Variant Set, an item per variant, shown as a material sphere, a thumbnail, a text tile or your own mesh. Selected item enlarged, hover sounds, background music, command groups, round action buttons. A **Reset** button. Bar icons found from the set name, plurals, similar words and each word of a longer name included. |
+| Reset and height | **Reset Configuration** (menu, Director window, panel section 7, Blueprint node and **On Configuration Reset** event) puts back the start variants, openable parts and start viewpoint. **Adjust Player Height** and **Get Player Height Offset** nodes. |
 | Menu items panel | **Loto VR Menu**: name, look, hidden, sounds and Director options for every set and variant, with **Fill from Variant Manager**. |
-| What a variant shows | In section **2 Variants**, a choice under each variant: Name, Picture, Material or 3D model, and one for the whole set. The style setting **Variants Show By Default** (Name or Auto). Blueprint nodes `GetVariantDisplay`, `GetVariantMaterial`. |
+| What a variant shows | In section **2 Variants**, a choice under each variant: Name, Picture, Material or 3D model, and one for the whole set. The style setting **Variants Show By Default** (Text or Auto). Blueprint nodes `GetVariantDisplay`, `GetVariantMaterial`. |
 | Viewpoint editing | **See from here** and **Move to my view** for every viewpoint in section **6 Viewpoints**; each point shows its label and its Outliner name. |
 | Style | One Data Asset for the whole look: layout, materials, bar model, item row, round buttons, feedback, music, prices. Three ready looks: Ivory (default), Night and gold (showroom), Workshop (bicycle). A bar made of one piece per button, so it fits any number of sets. Names and icons on the mini dock pick a colour that reads on the dock (**Dock Text Size**, **Dock Text Color**). Names on plates, the selected one too, pick a colour that reads on the plate. |
 | Actions | Menu buttons that are not variants: console commands, on/off buttons with icons, own sounds, a Level Sequence to play, a Custom Event of any Blueprint in the level chosen from the panel, Blueprint events **On Action**, **On Variant Selected**. |

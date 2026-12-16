@@ -21,14 +21,16 @@ Choosing an item applies the variant through the Variant Manager, so everything 
 | **Variant Sets Actor** | The Level Variant Sets to read. Empty = the first one in the level. |
 | **Style** | The look and layout. Empty = the default style from Project Settings. |
 | **Place Around Visitor** | At Play, place the arc around the visitor. |
-| **Start Set** | The Variant Set open at start (and shown in the editor). |
+| **Start Set** | The number of the Variant Set open at start, counting from 0 (0 = the first set). It is also the one shown in the editor. |
+| **Variant Rows**, **Mini dashboard** | The layout of a set's row and of the compact menu. See [Moving the menu around](#moving-the-menu-around). |
+| **Total Position** | Where the price total sits; 0,0,0 = automatic, under the small dock. Drag its diamond in the level. See [Prices and Total](/vr-configurator/prices-and-total#move-the-total). |
 | **Preview In Editor** | Build the menu in the editor viewport too. |
 
 If you change the Variant Manager after the menu was built, press **Rebuild** on the dashboard.
 
 ## How each item looks
 
-A variant shows its **name** unless you choose otherwise. The style setting **Variants Show By Default** decides what a variant shows when nothing is chosen for it: **Text** (the name, the default of a new style) or **Auto** (the plugin chooses: a material sphere when the variant captures a material, else its thumbnail, else the name). The two demo car styles use Auto.
+A variant shows its **name** unless you choose otherwise. The style setting **Variants Show By Default** decides what a variant shows when nothing is chosen for it: **Text** (the name, the default of a new style) or **Auto** (the plugin chooses: a material sphere when the variant captures a material, else its thumbnail, else the name). The two demo styles (Night and gold, Workshop) use Auto; the default style (Ivory) shows the names.
 
 | Display | Shows |
 |---|---|
@@ -184,6 +186,8 @@ Each bar button shows a small 3D icon above its name. The plugin picks it from t
 | Bottle, Flask | Bottle |
 | Case, Box, Trunk | Box with handle |
 | Preset, Package, Edition | Star |
+
+Plurals and similar words work too (Seats, Rims, Colors, Brake, Tyre, Pannier). For a name of several words the plugin tries each word, starting from the last: *Top Case* gets the case icon, *Frame Color* the colour icon. Action buttons get their icons the same way (Open, Close, Lid).
 
 To choose the icon yourself, open the style and add a row to **Mesh per Command** (group **Dashboard \| Icons**): the key is the set name exactly as in the Variant Manager, the value is one of the `SM_LotoVR_Icon_*` meshes in `Meshes/Icons`, or your own. The bike demo does this: **Finish** shows the layers icon, **Saddle & Grips** the leather icon.
 

@@ -7,7 +7,7 @@ description: "Install Loto VR Configurator from Fab or from a zip, and update it
 
 | | |
 |---|---|
-| Unreal Engine | 5.8 |
+| Unreal Engine | 5.8 or 5.9 (one download for each engine version) |
 | Platform | Windows (Win64) |
 | Headset | Only to try the experience in VR. Everything can be built and tested on screen without one. |
 | Visual Studio 2022 | Only if the editor asks to rebuild the plugin (zip install): *Game development with C++* workload |
@@ -26,7 +26,7 @@ They ship with the engine and are turned on automatically with the plugin. No ot
 
 <Steps>
   <Step title="Install to the engine">
-    In the Epic Games Launcher open **Fab Library**, find **Loto VR Product Configurator** and choose **Install to Engine** (5.8).
+    In the Epic Games Launcher open **Fab Library**, find **Loto VR Product Configurator** and choose **Install to Engine**. Pick the engine version of your project (5.8 or 5.9): each one has its own download.
   </Step>
   <Step title="Enable it">
     In your project open **Edit > Plugins**, search **Loto**, tick **Loto VR Product Configurator** and restart the editor.
@@ -43,10 +43,10 @@ Nothing of your project is changed: the plugin adds its own folder and does noth
 <Steps>
   <Step title="Close the editor" />
   <Step title="Copy the folder">
-    Unzip and copy the `LotoVRConfigurator` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is missing). You should end with `YourProject/Plugins/LotoVRConfigurator/LotoVRConfigurator.uplugin`.
+    Use the zip made for your engine: its name ends in `_UE5.8` or `_UE5.9`. Unzip it and copy the `LotoVRConfigurator` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is missing). You should end with `YourProject/Plugins/LotoVRConfigurator/LotoVRConfigurator.uplugin`.
   </Step>
   <Step title="Open the project">
-    If the editor says the plugin's modules are missing and asks to rebuild them, answer **Yes**. That needs Visual Studio 2022 with the *Game development with C++* workload, also in a Blueprint-only project.
+    If the editor says the plugin's modules are missing and asks to rebuild them, answer **Yes**. That needs Visual Studio 2022 with the *Game development with C++* workload, also in a Blueprint-only project. Keep the project in a short folder (for example `C:\Projects\MyProject`): Windows stops the rebuild when a path inside the plugin is longer than 260 characters.
   </Step>
   <Step title="Check it is enabled">
     **Edit > Plugins**, search **Loto**: **Loto VR Product Configurator** is ticked, and so are Variant Manager Content, Enhanced Input and Img Media.
@@ -67,6 +67,7 @@ Nothing of your project is changed: the plugin adds its own folder and does noth
 |---|---|
 | Fab / launcher | Update it from the launcher's library, then open the project. |
 | Zip in the project | Close the editor, replace the `LotoVRConfigurator` folder, delete its `Binaries` and `Intermediate` folders, open the project and rebuild. |
+| Moving the project from 5.8 to 5.9 | Fab: install the plugin to the 5.9 engine. Zip: replace the folder with the `_UE5.9` zip and delete `Binaries` and `Intermediate`. Then open the project with 5.9. Your levels, styles and settings are kept. A project saved with 5.9 no longer opens in 5.8, so back it up first. |
 
 Before you update:
 

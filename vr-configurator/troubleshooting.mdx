@@ -12,13 +12,15 @@ description: "Symptoms, causes and fixes."
 | Errors about duplicate modules | The plugin is both in the engine and in the project's `Plugins` folder. Keep one copy. |
 | After an update the editor does not start | Delete the plugin's `Binaries` and `Intermediate` folders and rebuild. |
 | The plugin is not offered on my platform | It is Windows (Win64) only. |
+| The plugin is not offered for my engine version | Version 1.0.0 is for Unreal Engine 5.8 and 5.9. Earlier engines are not supported. |
+| The rebuild stops with "paths longer than 260 characters" | The project is in a folder that is too deep. Move it to a short folder, for example `C:\Projects\MyProject`, and open it again. |
 
 ## The panel
 
 | Symptom | Cause and fix |
 |---|---|
 | The **Loto** menu is missing | The plugin is not enabled: **Edit > Plugins**, search **Loto**. The panel is also under **Tools > Loto Studios**. |
-| The panel is in Italian | Press the language switch in the header (**EN | it**). The choice is kept per user. |
+| The panel is in Italian | Press the language switch in the header (**EN | it**). The choice is kept for each user in each project. |
 | A row in section 1 stays red | Press its button. If a button does nothing, read the row's text: it says what is missing (for example no Player Start, or no Level Variant Sets in the level). |
 | **VR visitor** stays red with my own pawn | The pawn does not have the **Loto VR Laser** component, or the level does not use that pawn. Add the component to the pawn and make sure the game mode uses it. See [VR Visitor](/vr-configurator/vr-visitor). |
 | Section 2 says there is no Variant Manager | Choose it in section 1: the row **Variant Manager**. |
@@ -32,7 +34,7 @@ description: "Symptoms, causes and fixes."
 | The menu is empty | The Variant Manager has no Variant Sets, or all of them are hidden in the style (**Hidden Sets**, or items marked Hidden). |
 | A new variant does not show | Press **Rebuild** on the dashboard, and **Fill from Variant Manager** in the items panel. |
 | An item lost its name or look after I renamed a set | Items are linked by name: update the item's **Target** to the new name. The same goes for prices, viewpoints and saved configurations: see [Names are links](/vr-configurator/variants-and-menu#names-are-links). |
-| Items overlap or the labels are too close | Increase the row's **Spacing** (style, or **Variant Rows** on the dashboard), or lower the **Item Size**. |
+| Items overlap or the labels are too close | Increase **Minimum Spacing** (in **Variant Rows** on the dashboard, or in the style), or lower the **Item Size**. |
 | The menu is in the wrong place or too big | Press **Bring in front**, or use the viewpoint's **Dashboard Turn**, **Scale** and **Drop**. |
 | A variant applies in the editor but not in VR | The variant must be switchable from the Variant Manager. Click it there first. |
 
@@ -65,7 +67,7 @@ Many things in the plugin find a Variant Set or a variant by name. See [Names ar
 | An option no longer adds its price | A price row finds its variant by name. The set or the variant was renamed in the Variant Manager. Update the **Set** and **Variant** of the row in the [price list](/vr-configurator/prices-and-total). |
 | No total in the VR menu | The style has no **Price List**, or **Show Total In VR** is off, or the menu bar is folded away. The total is shown only while the bar is shown. |
 | The Director shows **No prices** | The style of the dashboard has no **Price List**. |
-| The total is in the wrong place or too small | Change **Total Offset** and **Total Text Size** on the style. |
+| The total is in the wrong place or too small | Drag **Total Position** on the menu (see [Move the total](/vr-configurator/prices-and-total#move-the-total)), or change **Total Offset** and **Total Text Size** on the style. |
 | **Load** in the Director is greyed out | Nothing was saved yet for this product under the slot **Director Save Slot**. Press **Save** first. |
 | **Load** brings back only some choices | The saved names that no longer exist are skipped. A set or a variant was renamed after the save. Save again. |
 | Saved choices of one product do not show in another | By design. A save belongs to one product, which is the map. |
