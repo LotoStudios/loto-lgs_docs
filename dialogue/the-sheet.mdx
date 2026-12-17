@@ -171,7 +171,7 @@ The engine's own Reimport still works but is not all-or-nothing: prefer **Import
 With the editor closed:
 
 ```
-UnrealEditor-Cmd.exe MyGame.uproject -run=pythonscript -script="<Project>/Plugins/LotoDialogue/Scripts/import_dialogue_csv.py /Game/Data/DT_Dialogue C:/Writers/Dialogue.csv"
+UnrealEditor-Cmd.exe MyGame.uproject -run=pythonscript -script="<Project>/Plugins/LotoDialogue/Content/Python/import_dialogue_csv.py /Game/Data/DT_Dialogue C:/Writers/Dialogue.csv"
 ```
 
 It creates the table if missing, replaces its rows otherwise, saves it, and warns about Next or choices that point at rows that do not exist.
