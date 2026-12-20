@@ -49,8 +49,8 @@ A row with a Condition and an **Else** stays on screen even when the Condition f
 
 ```
 Name,Speaker,Text,Next,Choice1Text,Choice1Next,...,Event,Condition,Camera,Else
-SHOP_BEER,Innkeeper,"Here you go. Cold, more or less.",SHOP_HELLO,...,AddValue:Gold=-3; AddValue:Beers,Value:Gold>=3,,SHOP_POOR
-SHOP_POOR,Innkeeper,"No coins, no beer, friend.",,...,,,,
+SHOP_MEAL,Innkeeper,"Here you go. Hot, more or less.",SHOP_HELLO,...,AddValue:Gold=-3; AddValue:Meals,Value:Gold>=3,,SHOP_POOR
+SHOP_POOR,Innkeeper,"No coins, no supper, friend.",,...,,,,
 ```
 
 | The row has | When the Condition fails |
@@ -80,7 +80,7 @@ SHOP_ROOM,Innkeeper,"Top of the stairs, second door.",...,Value:Gold>=20,...,nee
 A line or a choice can show a small picture inside its text: `<img id="Coin"/>`.
 
 ```
-SHOP_HELLO,Innkeeper,"You have {Value:Gold} <img id=""Coin""/>. What will it be?",,"A cold beer   3 <img id=""Coin""/>",SHOP_BEER
+SHOP_HELLO,Innkeeper,"You have {Value:Gold} <img id=""Coin""/>. What will it be?",,"A hot meal   3 <img id=""Coin""/>",SHOP_MEAL
 ```
 
 In a CSV the quotation marks inside a cell are written twice, as above. The names come from an icon table:

@@ -9,13 +9,20 @@ The newest version is first. Each entry gives the plugin version, the Unreal Eng
 
 | | |
 |---|---|
-| Plugin version | **1.0.0** |
-| Date | First release |
+| Plugin version | **1.0.1** |
+| Date | 20 December 2026 |
 | For Unreal Engine | 5.8 and 5.9 |
 | Platform | Windows (Win64) |
-| This documentation | Written for 1.0.0 |
+| This documentation | Written for 1.0.1 |
 
 To see which version you have: *Edit > Plugins*, search **Loto Dialogue**; the version is under the plugin's name. It is also the `VersionName` in `LotoDialogue.uplugin`. The Loto Dialogue Styler shows it in its title too.
+
+## 1.0.1 (20 December 2026)
+
+| Area | Change |
+|---|---|
+| Demo | The innkeeper of the RPG Village sells **a hot meal** (3 gold) instead of a drink, and the villager's remark is about the stew. The sample sheet `Showcase.csv` changes with it: the row `SHOP_MEAL` and the value `Meals`. Nothing in the plugin itself changed. |
+| Fixes | Compiles inside a game that treats a hidden name (C4459) as an error; the demo's floor rings in a packaged game; the Python script for the sheet is in `Content/Python`. |
 
 ## Before release (toward 1.0.0)
 

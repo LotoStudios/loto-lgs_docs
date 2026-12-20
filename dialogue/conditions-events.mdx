@@ -29,14 +29,14 @@ Besides flags, the dialogue keeps **values**: numbers with a name, such as gold,
 | `Value:Gold>=Price` | condition | The right side can be another value's name instead of a number. |
 | `Value:Gold` | condition | Gold is more than 0 |
 | `AddValue:Gold=-3` | event | Adds to the value; a negative number takes away. |
-| `AddValue:Beers` | event | Adds 1 |
+| `AddValue:Meals` | event | Adds 1 |
 | `SetValue:Gold=5` | event | Sets the value. `SetValue:Gold` alone sets it to 0. |
 | `{Value:Gold}` | in the text | In Text, in a choice and in LockedText: the number now, without decimals when it is whole. |
 
 ```
 Name,Speaker,Text,Next,Choice1Text,Choice1Next,...,Event,Condition,Camera,Else
-SHOP_HELLO,Innkeeper,"You have {Value:Gold} coins. What will it be?",,A cold beer,SHOP_BEER,...,,,,
-SHOP_BEER,Innkeeper,"Here you go.",SHOP_HELLO,...,AddValue:Gold=-3; AddValue:Beers,Value:Gold>=3,,SHOP_POOR
+SHOP_HELLO,Innkeeper,"You have {Value:Gold} coins. What will it be?",,A hot meal,SHOP_MEAL,...,,,,
+SHOP_MEAL,Innkeeper,"Here you go.",SHOP_HELLO,...,AddValue:Gold=-3; AddValue:Meals,Value:Gold>=3,,SHOP_POOR
 ```
 
 `!` works on values too: `!Value:Gold>=3`. A value name is a word without spaces (`Gold` and `gold` are the same value). The number after `=` in AddValue and SetValue can also be another value's name.
