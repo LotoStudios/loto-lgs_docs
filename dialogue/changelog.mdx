@@ -9,13 +9,23 @@ The newest version is first. Each entry gives the plugin version, the Unreal Eng
 
 | | |
 |---|---|
-| Plugin version | **1.0.1** |
+| Plugin version | **1.0.2** |
 | Date | 20 December 2026 |
 | For Unreal Engine | 5.8 and 5.9 |
 | Platform | Windows (Win64) |
-| This documentation | Written for 1.0.1 |
+| This documentation | Written for 1.0.2 |
 
 To see which version you have: *Edit > Plugins*, search **Loto Dialogue**; the version is under the plugin's name. It is also the `VersionName` in `LotoDialogue.uplugin`. The Loto Dialogue Styler shows it in its title too.
+
+## 1.0.2 (20 December 2026)
+
+| Area | Change |
+|---|---|
+| Sheet check | A Condition or Event written wrong with a built-in word is now an error with its row and column, at import and in Validate: `Value:Gold>=` with nothing to compare, `AddValue:Gold=-3x` with a mistyped number, `!` alone, `Flag:` with no name. Words of your own are not checked. |
+| In the game | Such a condition is false, also with `!` in front. An Event cell with one entry written wrong runs none of its entries, so a purchase never gives the item without taking the coins. Comparing with a value nobody has set still counts it as 0, and the log says so once. |
+| Python script | `import_dialogue_csv.py` stops with an error when the table cannot be saved (a read-only file), and checks the `Else` column too. |
+| Demo | The inn serves bowls of stew: no mugs and no wine barrels in the demo maps. The demo assets no longer carry the file paths they were imported from. |
+| Docs | The "1 step" picture shows the 1.0.1 demo. Third-party list: the Unreal Engine mannequin of the demo. Reference generated again from the code. |
 
 ## 1.0.1 (20 December 2026)
 
