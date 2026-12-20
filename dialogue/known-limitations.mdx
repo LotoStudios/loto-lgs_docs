@@ -1,6 +1,6 @@
 ---
 title: "Known Limitations"
-description: "What Loto Dialogue 1.0.0 does not support, stated plainly."
+description: "What Loto Dialogue 1.0.3 does not support, stated plainly."
 ---
 
 Read this page before you build on the plugin. Items marked *not tested* may work in part, but we do not list them as supported and cannot help with them yet.
@@ -9,7 +9,7 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 
 | Topic | Status |
 |---|---|
-| Unreal Engine | 5.8 only. |
+| Unreal Engine | 5.8 and 5.9. |
 | Platform | Windows (Win64) only. Other platforms are not tested. |
 | Multiplayer | **Not supported.** Nothing is replicated; the conversation is the first local player's. |
 | Split screen / several local players | Not tested, not supported. |
@@ -20,10 +20,10 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 | Topic | Status |
 |---|---|
 | Choices | Up to four per line. |
-| Editor for the story | None: conversations are rows of a table, written in a spreadsheet or the Data Table editor. There is no node graph. |
-| Variables inside a line (such as a player name) | Not included. |
-| Rich text inside a line | Not included. |
-| Portraits | Not included. |
+| Editor for the story | Conversations are rows of a table, written in a spreadsheet or the Data Table editor; the Dialogue Graph shows them as a tree and edits the same rows. |
+| Variables inside a line | Values only: `{Value:Gold}` shows the number. A name or other text of your own is not included. |
+| Rich text inside a line | Icons only: `<img id="Coin"/>` from the icon table. Bold, italic and colours inside a line are not included. |
+| Portraits | Included: per character, per speaker in Project Settings, or per row (Portrait column). Shown by the layouts that have a portrait box. |
 | Leaving | Esc / B leave only on a line with a choice that ends the conversation and on the last line. The player cannot skip lines in the middle of a scene. |
 | A saved game | Never resumes inside a conversation: it is closed when a game is loaded. |
 
@@ -41,7 +41,7 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 |---|---|
 | Voice | The player advances; the line does not go on by itself when the voice ends. |
 | Lip sync | Not supported. |
-| The demo voices | 21 English examples made with an AI voice generator: replace them with your own recordings. |
+| The demo voices | 21 English examples made with AI (ElevenLabs text-to-speech): replace them with your own recordings. |
 | Cutscenes | Played for a local player. With no local player (a dedicated server) none plays. |
 
 ## Screen
@@ -50,7 +50,7 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 |---|---|
 | Text In Bars with the Paper theme | The choices that are not selected stay dark and are hard to read on the bar. |
 | Hide HUD During Dialogue | A widget added to the screen while a conversation is already open is not hidden. Split screen is not tested. |
-| Artwork | The two themes are generic examples to copy from. |
+| Artwork | The built-in themes and the two Widget Blueprint themes are generic examples to copy from. |
 
 ## Something missing?
 
