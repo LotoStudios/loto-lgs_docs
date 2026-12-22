@@ -1,0 +1,73 @@
+---
+title: "Talk Life and Story Spots"
+description: "Faces that look at you while you talk, mouths that follow the recorded lines, and characters that appear when the story calls for them. From version 1.0.4."
+---
+
+Two things from version 1.0.4. **Talk Life**: whoever you talk with turns head and eyes to you, blinks and moves the face a little; a recorded line moves the mouth. **Story Spots**: a place in the level where a character of the story appears only when a condition holds, or where an object (a notice board, a crate) talks.
+
+Try both in the demo map `L_LotoDialogue_TalkLife` (also in the start menu of the demos).
+
+## Talk Life in three steps
+
+| Step | What to do |
+|---|---|
+| 1 | Nothing in the level: when a conversation starts, the speaker gets a **Loto Dialogue Talk Life** component by itself (*Project Settings > Game > Loto Dialogue Talk Life*, **Add To Speakers**). |
+| 2 | Give the body something to move. Either set its Anim Class to **Loto Dialogue Talk Anim Instance** (it plays one idle and turns the head), or add three variables to your own Animation Blueprint (below). |
+| 3 | Play and talk. The head turns to you in 0.6 s and follows you while you walk around. |
+
+A body that has neither is left exactly as it is: Talk Life does nothing and does not tick.
+
+## With your own Animation Blueprint
+
+Add these variables (names can be changed on the component):
+
+| Variable | Type | Use it in the Anim Graph |
+|---|---|---|
+| `LotoLookTarget` | Vector | The point to look at, in world space: a **Look At** node on the head bone (or Control Rig). |
+| `LotoLookWeight` | Float | 0 to 1: the Alpha of that node. |
+| `LotoFaceCurves` | Map of Name to Float | The face curves: a **Modify Curve** node, its Curve Map pin bound to this variable. |
+
+The face curves are a MetaHuman face's (`CTRL_expressions_eyeBlinkL` and the others). For another face rig, write its curve names in the Talk Life component: *Blink Curves*, *Eye Left/Right/Up/Down Curves*, *Face Moves*.
+
+## Mouths that follow the recorded lines
+
+A line whose **Voice** is `VO_SMITH_01` moves the face with the animation `LS_SMITH_01` found in the **Lip Sync Folder** (*Project Settings > Game > Loto Dialogue Talk Life*). Make the animations in the editor from the voices (MetaHuman Animator, audio input) and save them there with that name. A voice with no animation is only heard.
+
+| Setting | Default | |
+|---|---|---|
+| Lip Sync Folder | `/Game/Dialogue/LipSync` | Where the mouth animations are. |
+| Voice Prefix / Lip Sync Prefix | `VO_` / `LS_` | The name rule. Voice Prefix empty = the whole name of the voice. |
+| Lip Sync Strength | 1 | How much of the animation reaches the face. |
+| Lip Sync Delay | 0 | Seconds the mouth starts after the line. |
+
+Your own rule: make a Blueprint from the Talk Life component, override **Find Face Animation**, and set it as **Component Class** in the same settings.
+
+## Story Spots
+
+Drag a **Loto Dialogue Story Spot** into the level where the character should stand.
+
+| Field | What it does |
+|---|---|
+| Character Id | A name put on the character as an Actor Tag, for quests and your code. |
+| Display Name | In the prompt: "Talk to Mira". |
+| Dialogue Table, Start Row | What it says. |
+| Appears When | When it is there, in the words of the Condition column: `Flag:MetElder`, `!Flag:GateOpen`, `Value:Gold>=10`. Empty = always. It goes away when the condition stops holding, never in the middle of a conversation with it. |
+| Character Class | Your character or its Blueprint. Empty = a plain Character with the Body Mesh. |
+| Body Mesh, Idle Animation | A body to put on it, and an idle to play: with an idle the body plays through the Talk Anim Instance, so its head turns to you. |
+| Gives Voice To | An object of the level talks instead (a notice board, a bed): nobody appears, the object can be used only while Appears When holds. |
+| Remove Components | Components of your character class a story character does not need (a fighting brain, a health bar). |
+
+In the editor the spot shows the character standing where it will appear. Blueprint events: **On Appeared**, **On Vanishing**; call **Refresh** after a change of story to skip the one-second wait.
+
+## The Unreal way
+
+Everything here is ordinary Unreal: an Actor Component, an Anim Instance class, an Actor. Add the Talk Life component by hand to keep it always on; call **Start Looking**, **Stop Looking**, **Start Speaking** from your own Blueprints.
+
+## Limits
+
+| Topic | Status |
+|---|---|
+| Head turn | Head and one neck bone, at most 70 degrees to the side and 30 up or down (Talk Anim Instance). Beyond that the eyes and the body turn. |
+| Face | Curves only: a face rig that reads curves (MetaHuman). The demo mannequin has no face, so in the demo only the head turns. |
+| Mouth animations | Not made by the plugin: you make them from your voices. |
+| Multiplayer | Not supported, like the rest of the plugin. |
