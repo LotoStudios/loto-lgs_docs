@@ -16,6 +16,7 @@ description: "The settings page: graphics, display, audio and controls."
 | Display mode (fullscreen, windowed...) | The plugin |
 | VSync | The plugin |
 | Volume | The plugin (master volume) |
+| Music, Voices, Effects | The plugin, when *Volume Sliders* is set (see below). New in 1.4. |
 | Mouse sensitivity | **Your game** (see below) |
 | Invert look Y | **Your game** (see below) |
 
@@ -50,6 +51,28 @@ void AMyCharacter::ApplyLookSettings()
 }
 ```
 
+## Music, Voices and Effects sliders
+
+The page has one **Volume** slider. To add **Music**, **Voices** and **Effects** beside it, use Unreal's own Sound Classes:
+
+<Steps>
+  <Step title="Give your sounds a class">
+    Make three **Sound Class** assets (music, voices, effects) and set one on each of your sounds.
+  </Step>
+  <Step title="Make a Sound Mix">
+    Make one empty **Sound Mix** asset. The plugin uses it to set the volume of each class.
+  </Step>
+  <Step title="Name them in Project Settings">
+    *Project Settings > Game > Loto Save & Menu > Volume Sliders*: pick the Sound Mix and the three Sound Classes.
+  </Step>
+</Steps>
+
+A slider shows only when the mix and its class are set. With the group empty, the page is as before. The three values are saved with the player's other settings.
+
+<Note>
+  The sliders are tested for their rows and saved values. They were not checked by ear with real sounds for this version.
+</Note>
+
 ## Texts and translation
 
 Every word of the page (and its help texts in the console style) is in *Project Settings > Game > Loto Save & Menu > Texts*. Override them there or gather them with Unreal's Localization Dashboard.
@@ -66,6 +89,5 @@ With *Settings Details* on (the Console style), settings are grouped in sections
 
 | | |
 |---|---|
-| Separate music / effects / voice volumes | Not included: one master volume. |
 | Key rebinding | Not included. |
-| Adding your own rows to the settings page from Blueprint | Not supported in 1.2.0. |
+| Adding your own rows to the settings page from Blueprint | Not supported. |

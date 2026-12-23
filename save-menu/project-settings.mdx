@@ -15,7 +15,14 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `Theme` | Menus | `TSoftObjectPtr&lt;UObject>` | - | A look kept in a Loto Menu Theme asset; when set it is used instead of Style above. The plugin ships eleven ready-made looks plus Full Screen Text, ready to use or copy (Content/Themes). |
 | `MenuWidgetClass` | Menus | `TSoftClassPtr&lt;UUserWidget>` | - | The widget every menu is made from (main, pause, game over, load, save, settings). Empty: Loto Menu Widget as it comes. Pick a Widget Blueprint made from Loto Menu Widget to give some menus a look of their own. |
 | `bShowSavedNotice` | Saving | `bool` | `true` | "Game saved" on screen for a moment after resting at a save point. |
-| `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points. |
+| `AutosaveSlot` | Saving | `FString` | `TEXT("Autosave")` | Slot used by save points, and by the save made on arrival after a travel. |
+| `bAutosaveOnTravel` | Saving | `bool` | `true` | Travel To Level saves the game in the Autosave Slot a moment after the player arrives in the new level. |
+| `AutosaveEveryMinutes` | Saving | `float` | `0.f` | Saves the game in the Autosave Slot every this many minutes of play: only while the player plays (not paused, not in a menu, not while loading or travelling). 0 turns it off. |
+| `VolumeSoundMix` | Volume Sliders | `TSoftObjectPtr&lt;USoundMix>` | - | Volume sliders for music, voices and effects in the settings page, beside the one Volume slider (which stays). Unreal's own way: the game gives each sound a Sound Class; the sliders set the volume of these classes through this Sound Mix. A slider shows only when the mix and its class are set: empty, |
+| `MusicSoundClass` | Volume Sliders | `TSoftObjectPtr&lt;USoundClass>` | - |  |
+| `VoiceSoundClass` | Volume Sliders | `TSoftObjectPtr&lt;USoundClass>` | - |  |
+| `EffectsSoundClass` | Volume Sliders | `TSoftObjectPtr&lt;USoundClass>` | - |  |
+| `TravelHereDistance` | Saving | `float` | `1500.f` | A destination that names an Arrival Point of the level the player is in shows as "You are here" when the player stands within this many cm of that point; from further away it can be travelled to (a ride within one map). |
 | `NewGameLevel` | Saving | `TSoftObjectPtr&lt;UWorld>` | - | Level New Game and Start Over open. Empty = the level the menu is shown in. |
 | `bBuiltInUse` | Saving | `bool` | `true` | Save points are used by walking up and pressing a Use key. Untick when another interaction system calls Use. |
 | `UseKeys` | Saving | `TArray&lt;FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
@@ -49,5 +56,10 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `LoadingWidgetClass` | Loading Screen | `TSoftClassPtr&lt;UUserWidget>` | - | A Widget Blueprint of yours shown as the waiting page, in place of the picture and the wheel. While the level loads the game does not tick: use Slate-driven widgets (Throbber, Circular Throbber), not widget animations. |
 | `LoadingMinSeconds` | Loading Screen | `float` | `1.f` | The waiting page stays at least this long, so a level that opens at once does not flash it. |
 | `LoadingFadeSeconds` | Loading Screen | `float` | `0.6f` | Seconds the waiting page takes to fade away over the level. |
+| `bLoadingWaitForScene` | Loading Screen | `bool` | `true` | The waiting page also stays until the level is really there: nothing still loading behind it (meshes, animations, World Partition cells, streamed levels), no shaders still compiling, then a few frames of the game, so characters stand in their first animation pose instead of their reference pose. The |
+| `LoadingSettleFrames` | Loading Screen | `int32` | `5` | Frames the game plays behind the page once the level is there, before it fades: animations and physics run first. |
+| `LoadingMaxWaitSeconds` | Loading Screen | `float` | `20.f` | The longest the page waits for the level, from the moment it opened: a game that never stops streaming still gets its level. |
+| `TabMenuData` | Tab Menu | `TSoftObjectPtr&lt;UObject>` | - | The tab menu every Loto Tab Menu component uses when it has no Menu Data of its own: a Loto Tab Menu Data asset. Empty: Tab Menu below. |
+| `TabMenu` | Tab Menu | `FLoto` | - | The tabs, keys and look of the tab menu, kept in DefaultGame.ini; used when no Tab Menu Data is set. |
 | `bPackagePluginThemes` | Packaging | `bool` | `true` | The plugin's theme assets and their pictures go into the packaged game even when nothing of yours refers to them, so a look chosen while the game runs (loto.Menu.Theme, or a theme you load by path) keeps its pictures. About 12 MB. Untick when your game only uses the theme set above, or its own. |
 | `bPackagePluginDemo` | Packaging | `bool` | `false` | The plugin's demo map and what it uses (its Blueprints, materials and player) go into the packaged game. Leave it off for a release. |

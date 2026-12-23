@@ -80,9 +80,15 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 
 | Node | Type | Category | What it does |
 |---|---|---|---|
+| `FormatLocalDayFirstDateTime` | pure | Loto\|Menu | Convert a saved UTC instant to the OS local timezone (including DST at that instant). |
+| `CreateEmbedded` | callable | Loto\|Menu | Creates the project menu without viewport, music, input or pause ownership. Add it to a host panel. |
+| `OpenEmbedded` | callable | Loto\|Menu | Prepares content inside an existing host; unlike Open, never adds it to the viewport. |
 | `Open` | callable | Loto\|Menu | Adds the menu to the screen on Page and gives it the mouse. |
 | `Close` | callable | Loto\|Menu | Removes the menu and gives the controls back to the game. |
 | `ShowPage` | callable | Loto\|Menu |  |
+| `OpenTravel` | callable | Loto\|Travel | Adds the menu to the screen on its Travel page: the destinations of List, the chosen one's picture, Travel and Back. Pauses the game; Travel and Back close it. Open Travel Screen (Loto Travel Library) makes the menu and calls this. |
+| `CloseTravel` | callable | Loto\|Travel | Closes the travel screen and lets the game run again, as Back does. |
+| `GetChosenRow` | pure | Loto\|Menu | The row chosen in the list of the page shown: a save's slot on the Load and Save pages, a destination's Id on the Travel page. |
 | `GetPage` | pure | Loto\|Menu |  |
 | `HandleAction` | callable | Loto\|Menu | Presses a button of the menu by its action, as a click would: On Menu Action, then Run Menu Action. |
 | `RunMenuAction` | event (override in Blueprint) | Loto\|Menu | What a pressed button does. Override it in a Widget Blueprint to add actions of your own ("credits") or to replace one; call the parent for every action you leave to the menu. The menu's own actions: new, continue, load, restart, resume, mainmenu, quit, loadpage, savepage, savenew, overwrite, delete |
@@ -101,6 +107,8 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `TogglePause` | callable | Loto\|Menu |  |
 | `ShowGameOver` | callable | Loto\|Menu | The death screen. The world keeps running behind it. |
 | `IsMenuOpen` | pure | Loto\|Menu |  |
+| `IsGameOver` | pure | Loto\|Menu | Read-only state for an optional external screen router. |
+| `GetMenu` | pure | Loto\|Menu |  |
 
 ### ULotoSaveAsyncAction
 
@@ -148,9 +156,17 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `GetMasterVolume` | pure | Loto\|Settings | The volume the player chose in the settings page, 0 to 1. The plugin already applies it to the sound engine. |
 | `IsRestoring` | pure | Loto\|Save | True from a LoadGame until the saved state has been applied to the new level. |
 | `OpenLevelBehindLoadingScreen` | callable | Loto\|Loading | Opens a level behind the loading screen of Project Settings > Loto Save & Menu > Loading Screen: the page shows, the level loads, and the page fades away once the level is ready. New Game, Continue and Load already use it; call it for your own level changes. With the loading screen off it is a plain |
+| `OpenMainMenuLevel` | callable | Loto\|Menu | Explicit return to a title level, cancelling game-only restore/skip state. |
 | `ShowLoadingScreen` | callable | Loto\|Loading | Shows the loading screen now. It leaves by itself after the next level has loaded; when no level is opened, call Hide Loading Screen. False when it cannot show (switched off, or nothing is drawn). |
 | `HideLoadingScreen` | callable | Loto\|Loading | Fades the loading screen away over the Loading Fade Seconds of the settings. |
 | `IsLoadingScreenUp` | pure | Loto\|Loading |  |
+| `TravelToLevel` | callable | Loto\|Travel | Goes to another level and keeps the game: the level left is remembered as it is (its Loto Saveable actors, what was destroyed or spawned, the variables of its World subsystems), the player's own SaveGame variables travel with the player, System Data and Game Instance subsystems stay as they are. On  |
+| `TravelBack` | callable | Loto\|Travel | Goes back to the level the player travelled here from. Arrival Point empty: the player stands where he stood when he left it. False when the player did not travel here. |
+| `CanTravelBack` | pure | Loto\|Travel | The player travelled to this level: Travel Back has a level to return to. |
+| `GetPreviousLevel` | pure | Loto\|Travel | The level Travel Back goes to (long package name). Empty when the player did not travel here. |
+| `IsTravelling` | pure | Loto\|Travel | True from a Travel until the player stands in the new level, or at the new place of this one. |
+| `HasVisitedLevel` | pure | Loto\|Travel | The player travelled away from this level in this game: it is remembered as it was left. |
+| `ForgetLevel` | callable | Loto\|Travel | Forgets how a level was left: the next travel there finds it as new (a dungeon that resets). |
 | `ConsumeMenuSkip` | callable | Loto\|Save | True once right after New Game or Load reopened the level: a start menu should not show again. |
 | `GetPlayTime` | pure | Loto\|Save | Seconds played, across sessions of the loaded game. |
 | `SetSystemData` | callable | Loto\|Save | Data for systems without an actor (quests, money...): stored in the save under Key. |
@@ -170,12 +186,34 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `CaptureThumbnail` | callable | Loto\|Save | Takes the picture the next save keeps, from what is on screen now (menus are not in it). The pause menu calls it just before it opens, so a save made from the menu shows the game, not the menu. Saves made while the game runs take their own. |
 | `LoadThumbnail` | callable | Loto\|Save | The picture kept with a save, or null. |
 
+### ULotoTravelLibrary
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `OpenTravelScreen` | callable | Loto\|Travel | Shows the travel screen: the destinations of List, the chosen one's picture beside them, Travel and Back. It is a page of the Loto Menu Widget, so it has the look chosen in the Loto Menu Styler and is drawn by your Menu Widget Class. The game is paused while it is open. Returns the screen, or null w |
+| `TravelToDestination` | callable | Loto\|Travel | Travels to a destination of List by its Id, as the screen's Travel button does: its Cost is taken from the player's money, the screen fades, the player arrives at its Arrival Point (in this level or in another) and On Destination Reached fires. False, with nothing taken, when it is locked, missing,  |
+| `GetTravelMoney` | pure | Loto\|Travel | The money of the player who travels, wherever the game keeps it: a Loto Travel Wallet, else a Loto Merchant wallet, else a Loto Inventory, on the pawn, its components, the controller or the player state. 0 when there is none. |
+| `CanAffordDestination` | pure | Loto\|Travel | The player has the money for this destination of List. True for a free one. |
+| `IsDestinationOpen` | pure | Loto\|Travel | A destination can be travelled to: open at start or opened since, as this game's save remembers. |
+| `SetDestinationOpen` | callable | Loto\|Travel | Opens (or locks) a destination from now on. Kept in the save, forgotten by New Game. |
+| `IsDestinationHere` | pure | Loto\|Travel | The player is at this destination right now: in its level and, when it names an Arrival Point, standing near that point (Travel Here Distance of Project Settings). A named point further away in the same level can be travelled to. |
+
+### ALotoTravelGate
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `CanUse` | pure | Loto\|Travel | The gate has somewhere to go and no travel is under way. |
+| `Use` | callable | Loto\|Travel | What the Use key does: call it from your own interaction system when the built-in one is off. |
+| `GetUsePrompt` | pure | Loto\|Travel | The words beside the Use key: Prompt, or the Travel word of Project Settings when Prompt is empty. |
+| `ReceiveUsed` | event (override in Blueprint) | Loto\|Travel | The gate was used, just before the screen opens or the travel starts: a sound, a door swinging. |
+
 ### ULotoSaveUseSubsystem
 
 | Node | Type | Category | What it does |
 |---|---|---|---|
 | `SetEnabled` | callable | Loto\|Save | Another interaction system takes over (the Loto integration does this): no prompt, no key. |
 | `GetUseTarget` | pure | Loto\|Save | The save point the Use key would rest at right now, or none (out of reach, switched off, or something else has precedence). |
+| `GetUseActor` | pure | Loto\|Save | What the Use key would work right now, a save point or a travel gate, or none. |
 | `GetLotoUseClaim` | pure | Loto\|Save | What this plugin wants from the Use key right now. Every Loto plugin that answers a Use key has a function with this name and these outputs on its world subsystem; each looks the others up by name (no plugin depends on another) and gives way to an exclusive claim, to a higher priority, or to a neare |
 | `AddUseClaimant` | callable | Loto\|Save | An object with a Get Loto Use Claim function that save points give way to (see Get Loto Use Claim). |
 | `RemoveUseClaimant` | callable | Loto\|Save |  |
@@ -192,3 +230,60 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 |---|---|---|---|
 | `IsPlacedInLevel` | pure | Loto\|Save | The actor was placed in the level, not spawned during play. |
 | `GetSaveId` | pure | Loto\|Save |  |
+
+### ULotoTabMenuComponent
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `OpenMenu` | callable | Loto\|Tab Menu | Opens the menu on Tab (empty: the last tab, or First Tab). False when it cannot open now (see Can Open Menu). |
+| `CloseMenu` | callable | Loto\|Tab Menu |  |
+| `ToggleMenu` | callable | Loto\|Tab Menu |  |
+| `OpenTab` | callable | Loto\|Tab Menu | Shows another tab while the menu is open; opens the menu on it when it is closed. |
+| `NextTab` | callable | Loto\|Tab Menu |  |
+| `PreviousTab` | callable | Loto\|Tab Menu |  |
+| `IsMenuOpen` | pure | Loto\|Tab Menu |  |
+| `GetCurrentTab` | pure | Loto\|Tab Menu | The tab on screen; None when the menu is closed. |
+| `GetTabs` | pure | Loto\|Tab Menu | The tabs that are shown, in their order. |
+| `GetPage` | pure | Loto\|Tab Menu | The page of a tab while the menu is open (None: the tab on screen). |
+| `GetMenuWidget` | pure | Loto\|Tab Menu | The frame on screen while the menu is open. |
+| `AddTab` | callable | Loto\|Tab Menu | Adds a tab while the game runs (or replaces the one with the same Id). Not saved. |
+| `RemoveTab` | callable | Loto\|Tab Menu |  |
+| `SetTabEnabled` | callable | Loto\|Tab Menu | Shows or hides a tab while the game runs (a map found later, a page not ready yet). Not saved. |
+| `CanOpenMenu` | event (override in Blueprint) | Loto\|Tab Menu | Whether the menu may open now. By default not: with no local player, in a Blocked Level, over the main menu, the pause menu or the game over screen, during a loading screen, while the game is paused by something else, or with no tab to show. A Blueprint made from this component adds its own reasons  |
+
+### ULotoTabMenuPage
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `OnTabShown` | event (override in Blueprint) | Loto\|Tab Menu | The page is on screen (its tab was chosen, or the menu opened on it). Fill it here. |
+| `OnTabHidden` | event (override in Blueprint) | Loto\|Tab Menu | Another tab was chosen, or the menu closed. |
+| `HandleTabKey` | event (override in Blueprint) | Loto\|Tab Menu | A key was pressed while this page is shown, before the menu uses it to change tab or close. Return true when the page used it: a page with pages of its own goes back with the Close key here, and the menu stays open. |
+| `GetTabHints` | event (override in Blueprint) | Loto\|Tab Menu | The page's own keys, shown at the foot of the menu before the menu's (Close, Change tab). |
+| `GetFocusTarget` | event (override in Blueprint) | Loto\|Tab Menu | Where the keys and the pad start when the page is shown: a button, a list. None: the page itself. |
+| `GetTabMenu` | pure | Loto\|Tab Menu | The menu this page is in. |
+| `GetTabId` | pure | Loto\|Tab Menu | The Id of the tab this page belongs to. |
+| `IsTabShown` | pure | Loto\|Tab Menu | Shown on screen now. |
+| `RefreshHints` | callable | Loto\|Tab Menu | Asks the menu to read Get Tab Hints again (after the page changed what its keys do). |
+
+### ULotoTabMenuSystemPage
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetSystemMenu` | pure | Loto\|Tab Menu | The menu inside the page while it is shown. |
+
+### ULotoTabMenuControlsPage
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `RefreshControls` | callable | Loto\|Tab Menu | Fills the list again, for the device in use. |
+
+### ULotoTabMenuWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetTabMenu` | pure | Loto\|Tab Menu |  |
+| `GetPage` | pure | Loto\|Tab Menu | The page on screen. |
+| `RefreshTabs` | callable | Loto\|Tab Menu | Rebuilds the row of tabs (after tabs were added, removed, turned on or off). |
+| `RefreshHints` | callable | Loto\|Tab Menu | Rebuilds the keys line, for the device in use. |
+| `OnTabsRefreshed` | event (override in Blueprint) | Loto\|Tab Menu | The tabs and the page changed: a Widget Blueprint can animate or add to the frame here. |
+| `HandleMenuKey` | callable | Loto\|Tab Menu | What a key does in the menu: the page first (Loto Tab Menu Page > Handle Tab Key), then Previous / Next, the tabs' own keys, Open and Close. True when it was used. Keys the page's buttons take (Enter, the arrows) never get here. |

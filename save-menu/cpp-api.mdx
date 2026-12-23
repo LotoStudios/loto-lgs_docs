@@ -7,14 +7,23 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 |---|---|---|---|---|
 | `ALotoMainMenuDirector` | Actor | LotoSave | yes | Drop it in the level where the game starts: the main menu shows over a slow shot of the scene from this actor's camera. New Game hands the view back to the player; Continue and Load restore a save. It stays out of the way when the level was opened by New Game, Load or Start over. |
 | `ALotoSavePoint` | Actor | LotoSave | yes | A place to rest: using it saves the game, and after a game over the player starts again from the last rest. Put it on a bed, a bonfire, a shrine. Walk up and press the Use key (built in), or call Use from any interaction system. Restore health, pass the night or play a sound from OnRested. |
+| `ALotoTravelGate` | Actor | LotoSave | yes | A door, a gate, a cart, a caravan driver: walk up, press the Use key and travel. With a Destinations list it opens the travel screen (where each place may have a price); with Travel Back on it goes back where the player came from; else it goes straight to Level. Make a Blueprint from it (or duplicat |
+| `ALotoTravelPoint` | Actor | LotoSave | yes | Where the player stands after a travel: place one in the level of arrival and give it a name, then name it as the Arrival Point of Travel To Level, of a destination or of a Loto Travel Gate. The player arrives standing on it, looking along its arrow. A Player Start with the same Player Start Tag, or |
 | `ULotoControlsLibrary` | Blueprint function library | LotoSave | - | Read the player's current Enhanced Input bindings, including remapped keys. |
+| `ULotoTravelLibrary` | Blueprint function library | LotoSave | - | The travel screen and its destinations, from Blueprint. |
 | `ULotoPauseMenuComponent` | Component | LotoSave | add in Blueprint | Add to the player's pawn: Esc (or Start on a gamepad) pauses with the pause menu, and ShowGameOver offers to load the last save, start over or go back to the main menu. Brings its own input; the project's input assets stay untouched. |
 | `ULotoSaveableComponent` | Component | LotoSave | add in Blueprint | Makes an actor persist in saves: every property marked "SaveGame" on the actor and on its components is written into the save and restored on load (in Blueprint: tick "SaveGame" in the variable's advanced details). Placed actors are matched by name; give spawned actors a fixed SaveId. |
+| `ULotoTabMenuComponent` | Component | LotoSave | add in Blueprint | The player's menu with tabs (Inventory, Map, Journal, System...): Tab or the View button opens it, Q / E or LB / RB change tab, a click on a tab opens it, Esc or B close it. Each tab shows a page, a Widget Blueprint of yours. Add it to the player's pawn or Player Controller (on the controller the la |
 | `ULotoMenuTheme` | Data asset | LotoSave | yes | One look for the menus, kept in an asset: colours, font, layout, buttons, backgrounds, sounds, picture sizes. Pick it in Project Settings > Loto Save & Menu > Theme, or in a menu Widget Blueprint. Choose a Preset to start from one of the built-in looks, then change what you like: every picture (back |
+| `ULotoTabMenuData` | Data asset | LotoSave | yes | A tab menu kept in an asset: the tabs and their pages, keys, words and look. Give it to a Loto Tab Menu component (Menu Data), or to all of them in Project Settings > Loto Save & Menu > Tab Menu Data. |
+| `ULotoTravelList` | Data asset | LotoSave | yes | The places a travel screen offers: a Data Asset (Content Browser > Miscellaneous > Data Asset > Loto Travel List). Give it to Open Travel Screen or to a Loto Travel Gate. |
 | `ULotoMenuClick` | Object | LotoSave | - | Routes one button's click to its menu with the action it stands for. |
 | `ULotoSaveAsyncAction` | Object | LotoSave | - | Save Game Async / Load Game Async: one node with On Completed and On Failed exits, instead of binding the events of the save subsystem by hand. |
 | `ULotoSaveGame` | Object | LotoSave | yes | One saved game. |
 | `ULotoSaveIndex` | Object | LotoSave | - | The list of slots, kept apart so menus can show it without loading every save. |
+| `ULotoTabMenuClick` | Object | LotoSave | - | Routes a click on one tab of the row to its menu. |
+| `ULotoTabMenuControlsPage` | Object | LotoSave | yes | The player's keys, read from the game's Enhanced Input: one line per action, for the device in use. |
+| `ULotoTabMenuSystemPage` | Object | LotoSave | yes | The game's menu inside a tab: Resume, Save, Load, Settings, Main Menu and Quit, the same as the pause menu (Loto Menu Widget, with the project's buttons and words). Resume closes the tab menu. |
 | `ULotoUserSettings` | Object | LotoSave | - | Player preferences the engine's own settings do not cover. Saved per player in GameUserSettings.ini. |
 | `ULotoMenuSettings` | Project Settings page | LotoSave | - | Project Settings > Game > Loto Save & Menu. |
 | `ULotoSaveSubsystem` | Subsystem | LotoSave | - | Saves and loads games. A save holds the level, where the player stands, every actor with a Loto Saveable component, and the SaveGame variables of every subsystem (quests, inventories, dialogue flags... of any plugin, yours included). Loading reopens the saved level and restores everything once it ha |
@@ -24,14 +33,20 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 | `ULotoMenuOrnament` | Widget | LotoSave | - | Frames and focus fills drawn by Slate, with no picture assets. |
 | `ULotoMenuWidget` | Widget | LotoSave | yes | Main menu, pause menu, game over, load and save pages and settings in one widget, built in code: no widget asset to set up. A panel in the middle of the screen (or left / right), the saves listed beside a preview of the chosen one, with Load / Save / Delete / Back under them. Words, colours, positio |
 | `ULotoSaveUsePrompt` | Widget | LotoSave | - | "E Rest" at the bottom of the screen and "Game saved" at the top for a moment, built in code. |
-| `ALotoSaveDemoCharacter` | Actor | LotoSaveDemo | - | The demo player: the mannequin of the Loto demos in third person. E / X uses things, Esc / P / Start pauses (the Loto Pause Menu component), G shows the game over screen. Mouse sensitivity and invert Y come from the menu's settings. |
+| `ULotoTabMenuPage` | Widget | LotoSave | yes | A page of the Loto Tab Menu. Make a Widget Blueprint from it, draw the page in the Designer and put its class in a tab (Page Class). Any Widget Blueprint can be a page; one made from this class also hears when it is shown and hidden, gets the keys before the menu does and adds its own hints at the f |
+| `ULotoTabMenuWidget` | Widget | LotoSave | yes | The frame of the Loto Tab Menu: a title, the row of tabs with the keys that change them, the page of the chosen tab and the keys line. Built in code with the menus' look; a Widget Blueprint made from it (WBP_LotoTabMenu) shows the same layout in the Designer, to move and restyle. The code finds its  |
+| `ALotoSaveDemoCharacter` | Actor | LotoSaveDemo | - | The demo player: the mannequin of the Loto demos in third person. E / X uses things, Esc / P / Start pauses (the Loto Pause Menu component), Tab / View opens the tab menu (the Loto Tab Menu component), G shows the game over screen. Mouse sensitivity and invert Y come from the menu's settings. It car |
 | `ALotoSaveDemoCoin` | Actor | LotoSaveDemo | - | Placed in the level: picked up, it adds to the coin count and stays gone after loading (Remember Destroyed). |
 | `ALotoSaveDemoCrate` | Actor | LotoSaveDemo | - | A box spawned during play: loading spawns it again where it lay, in its colour (Respawn). |
 | `ALotoSaveDemoGameMode` | Actor | LotoSaveDemo | - | The demo room's game mode: set in its World Settings. While the room plays, the menus show the plugin's own words and colours, not the ones your project set in Project Settings (they come back when the room closes). |
 | `ALotoSaveDemoGate` | Actor | LotoSaveDemo | - | A lever and the door it opens: its state is a SaveGame variable, kept by the Loto Saveable component. |
 | `ALotoSaveDemoHUD` | Actor | LotoSaveDemo | - | The coin, crate and cube counters, "Saving...", the keys, and the prompt of the thing in reach. Hidden under the menus. |
 | `ALotoSaveDemoSpawner` | Actor | LotoSaveDemo | - | A button that spawns a crate, or (Wall Count above 0) builds and clears a wall of that many small crates. |
+| `ULotoSaveDemoInventoryPurse` | Component | LotoSaveDemo | - | Stands in for a Loto Inventory in the tests: money kept behind Get, Add and Spend Currency. |
+| `ULotoSaveDemoMerchantPurse` | Component | LotoSaveDemo | - | Stands in for a Loto Merchant wallet in the tests: money kept behind Get Wallet Balance and Spend From Wallet. |
 | `ULotoSaveDemoBuildCommandlet` | Object | LotoSaveDemo | - | Builds the demo map /LotoSave/Demo/Maps/L_LotoSave_Demo from code, in the arena of the Loto demos. Editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoSaveDemoBuild Run it again after changing the layout below; the map is overwritten. |
+| `ULotoSaveDemoRideProbe` | Object | LotoSaveDemo | - | Hears On Destination Reached and a menu's On Resume in the tests. |
+| `ULotoSaveDemoStatusPage` | Object | LotoSaveDemo | yes | The Status tab of the demo's tab menu: the level, the coins in the purse, the saves and the time played. An example of a page of yours: WBP_LotoSave_DemoStatusPage is made from it, and its texts are filled when the tab is shown. |
 | `ULotoSaveDemoUseProbe` | Object | LotoSaveDemo | - | Stands in for another plugin (or a game's own interaction system) in the tests: it claims the Use key as told. |
 | `ULotoSaveDemoState` | Subsystem | LotoSaveDemo | - | What the demo keeps without any actor: saved because it is a SaveGame variable of a subsystem, with no setup. |
 | `ULotoSaveDemoUse` | Subsystem | LotoSaveDemo | - | Lets any player use the lever and the buttons, not only the demo's own: with another pawn (your character, the Third Person template's) the nearest one in reach shows the plugin's prompt and answers the Use keys of Project Settings > Loto Save & Menu, exactly like a save point. It takes part in the  |
@@ -45,7 +60,7 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 | `ULotoSaveMenuAssetsCommandlet` | Object | LotoSaveEditor | - | Makes the plugin's menu assets from code: /LotoSave/UI/WBP_LotoMenu (the menu as a Widget Blueprint, its layout in the Designer) and /LotoSave/UI/EUW_LotoMenuStyler (the Loto Menu Styler). Editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoSaveMenuAssets [-Overwrite] Assets already ther |
 | `ULotoMenuStylerWidget` | Widget | LotoSaveEditor | - | The Loto Menu Styler: an Editor Utility Widget (Tools > Loto Menu Styler, or run EUW_LotoMenuStyler) that shows every colour, font, size, word and sound of the menus beside a live preview of each page. Changes show at once; Save To Project writes them to the project's settings (the same values as Pr |
 
-### Structs and enums (13)
+### Structs and enums (19)
 
 | Type | Kind | Module | What it is |
 |---|---|---|---|
@@ -61,4 +76,10 @@ description: "Generated from the code: every C++ class, struct and enum of the p
 | `FLotoMenuStyle` | Struct | LotoSave | How the menus look: colours, where the panel sits, sizes, font. Set it for the whole project here, or per menu in a Widget Blueprint made from Loto Menu Widget (untick Use Project Style there): the designer shows every change live. |
 | `FLotoMenuTexts` | Struct | LotoSave | Every word the menus show. English by default; translate here or with Unreal's localization. |
 | `FLotoSaveSlotInfo` | Struct | LotoSave | What a save slot shows in a load menu without reading the whole save. |
+| `FLotoSavedLevel` | Struct | LotoSave | A level the player travelled away from (Travel To Level), as it was left: its saved actors, where the player stood, and the SaveGame variables of its World subsystems. Coming back puts it all in place again. |
 | `FLotoSavedRecord` | Struct | LotoSave | The saved state of one actor that carries a Loto Saveable component. |
+| `FLotoTabMenuConfig` | Struct | LotoSave | Everything the tab menu needs: its tabs, keys, words and look. Kept in a Loto Tab Menu Data asset or in Project Settings. |
+| `FLotoTabMenuHint` | Struct | LotoSave | A key and what it does, in the hints line at the foot of the menu. Only the key of the device in use is shown. |
+| `FLotoTabMenuKeys` | Struct | LotoSave | The keys of the tab menu. Every list takes keyboard, mouse and gamepad keys together. |
+| `FLotoTabMenuTab` | Struct | LotoSave | One tab of the Loto Tab Menu: a title in the row of tabs and the page shown under it. |
+| `FLotoTravelDestination` | Struct | LotoSave | One place the travel screen offers. |

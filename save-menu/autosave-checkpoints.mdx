@@ -56,11 +56,15 @@ There is no checkpoint actor: a checkpoint is a trigger that calls the save node
 
 ## Autosave on a timer
 
-The plugin has no timed autosave of its own. To add one:
+Set *Project Settings > Game > Loto Save & Menu > Saving > Autosave Every Minutes* (0 = off, the default). The game then saves in the *Autosave Slot* every so many minutes of play. It never saves while the game is paused, a menu is open, a level is loading or the player is travelling. New in 1.4.
+
+For your own rule (not while the player is dead, only in some levels), leave it at 0 and use a timer of yours:
 
 1. In your Game Mode *Begin Play*, **Set Timer by Event**, *Time* `300`, *Looping* on.
 2. In the event call **Save Game Async**, *Slot Name* `Autosave`.
-3. Skip the save while a menu is open or the player is dead (your own check).
+3. Skip the save when your rule says so.
+
+With [Travel To Level](/save-menu/level-transitions) the game also saves a moment after the player arrives (*Autosave On Travel*, on by default).
 
 ## After a game over
 

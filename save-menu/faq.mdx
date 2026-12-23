@@ -73,7 +73,7 @@ the game. Turn off *Save From Pause Menu* for games that save only at save point
 No. It is made for single-player games; nothing in it replicates.
 
 **Does it work with World Partition or level streaming?**
-A save covers one level and the actors loaded at the moment of saving. Actors in cells or sub-levels that are not
+A save covers the open level (and the levels left with *Travel To Level*) and the actors loaded at the moment of saving. Actors in cells or sub-levels that are not
 loaded are not captured, and their saved values are applied only if they are loaded when the save is applied. World
 Partition and level streaming are not tested and are not listed as supported.
 
@@ -84,7 +84,7 @@ components in the level are not restored: keep an id or a name instead.
 
 **Pictures of a menu style are missing in my packaged game.**
 Unreal packages an asset only when something packaged refers to it. A theme picked in *Project Settings > Loto Save &
-Menu > Theme* is packaged with its pictures, and so are the plugin's nine themes while *Packaging > Package Plugin Themes*
+Menu > Theme* is packaged with its pictures, and so are the plugin's 14 theme assets while *Packaging > Package Plugin Themes*
 is ticked (it is by default). Themes of your own that you load by path in your code are not: add their folder to
 *Project Settings > Packaging > Additional Asset Directories to Cook*.
 

@@ -76,6 +76,9 @@ Picture, colours, words and times stay yours in every style.
 | *Loading Look Colors* | On: the colours of the menu look. Off: your own *Loading Indicator Color* and *Loading Text Color*. |
 | *Loading Min Seconds* | The page stays at least this long, so a level that opens at once does not flash it (1 by default). |
 | *Loading Fade Seconds* | How long the page takes to fade away (0.6 by default). |
+| *Loading Wait For Scene* | On (default): the page also waits until nothing is loading in the background, streamed levels are in place and no shader is still being prepared. New in 1.4. |
+| *Loading Settle Frames* | Frames the game plays behind the page once the level is there, before it fades (5 by default), so characters are not seen in their reference pose. |
+| *Loading Max Wait Seconds* | The longest the page waits (20 by default). Past it the page leaves anyway, with a warning in the log. |
 | *Loading Widget Class* | A Widget Blueprint of yours shown in place of the built-in page. |
 | *Texts > Loading* | The words beside the wheel ("Loading..."). |
 
@@ -97,3 +100,5 @@ To open any level behind the loading screen, call **Open Level Behind Loading Sc
 - In a standalone or packaged game the wheel turns during the load. In the editor's Play the page stands still while the level loads.
 - With your own *Loading Widget Class*: the game does not tick while the level loads. Use Throbber or Circular Throbber widgets, not widget animations.
 - Loading itself is not asynchronous: the level is reopened behind the page.
+- The log category `LogLotoLoading` says what the page waits for, the frame the level was there and the frame it fades.
+- [Travel To Level](/save-menu/level-transitions) uses the same page.

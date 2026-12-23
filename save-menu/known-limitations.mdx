@@ -1,6 +1,6 @@
 ---
 title: "Known Limitations"
-description: "What Loto Save & Menu 1.2.0 does not support, stated plainly."
+description: "What Loto Save & Menu 1.4.3 does not support, stated plainly."
 ---
 
 Read this page before you build on the plugin. Items marked *not tested* may work in part, but we do not list them as supported and cannot help with them yet.
@@ -9,7 +9,7 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 
 | Topic | Status |
 |---|---|
-| Unreal Engine | 5.8 only. |
+| Unreal Engine | 5.8 and 5.9. |
 | Platform | Windows (Win64) only. Other platforms are not tested. |
 | Multiplayer | **Not supported.** Nothing is replicated; the save covers the first local player. |
 | Split screen / several local players | Not supported: one player is saved and one menu is shown. |
@@ -18,7 +18,7 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 
 | Topic | Status |
 |---|---|
-| One save, one level | A save holds the level that was open. The state of the actors of other levels is not kept. See [Level Transitions](/save-menu/level-transitions). |
+| Several levels | With **Travel To Level** a save holds the open level and every level the player left. With a plain *Open Level* node only the open level is kept. See [Level Transitions & Travel](/save-menu/level-transitions). |
 | World Partition | **Not tested, not supported.** Only actors loaded at the moment of saving are captured; saved values are applied only to actors loaded when the save is applied (a moment after the level opens). Actors in cells that load later are not restored. |
 | Level streaming (sub-levels) | **Not tested, not supported**, for the same reason. |
 | Level instances, Data Layers | Not tested. |
@@ -55,19 +55,21 @@ Read this page before you build on the plugin. Items marked *not tested* may wor
 | Save file format | Unreal's SaveGame format; actor data inside it is readable JSON. **Not encrypted, not protected against editing.** |
 | Compression | None beyond Unreal's own. |
 | Cloud saves, platform save APIs | Not included. |
-| Timed autosave | Not included: call the save node from your own timer. |
 
 ## Menus
 
 | Topic | Status |
 |---|---|
 | Artwork | The pictures of the themes and of the demo are generic placeholders. |
-| Settings page | Graphics quality, resolution, display mode, VSync, one master volume, mouse sensitivity, invert Y. No key rebinding, no separate audio channels, no custom rows from Blueprint. |
+| Settings page | Graphics quality, resolution, display mode, VSync, a master volume (plus Music, Voices and Effects sliders when [Volume Sliders](/save-menu/game-settings#music-voices-and-effects-sliders) is set), mouse sensitivity, invert Y. No key rebinding, no custom rows from Blueprint. |
 | Mouse sensitivity and invert Y | Stored by the plugin, applied by your game to its own look input (Blueprint nodes and C++). |
 | Confirmation dialogs | None: overwrite and delete ask for a second press. |
+| Controls list | A key with no short name shows Unreal's own name, such as "Mouse XY 2D-Axis". *Key Labels* in Project Settings gives a key your own name. |
+| Volume sliders | Tested with a Sound Mix made by the test (the rows and the saved values), not by ear with real sounds. |
+| Tab menu, travel screen | Tested with keyboard keys and gamepad presses sent by the tests; not tried by hand with a real gamepad for this version. |
 | Touch input, VR | Not tested. |
 | Menu widgets | UMG. No Common UI integration. |
 
 ## Proposed improvements
 
-These are ideas, not promises: World Partition and streaming support, a Blueprint node for the look settings, a timed autosave option, save encryption. Tell us which matter to you: [Support](/support).
+These are ideas, not promises: World Partition and streaming support, a Blueprint node for the look settings, save encryption. Tell us which matter to you: [Support](/support).

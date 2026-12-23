@@ -1,0 +1,144 @@
+---
+title: "Tab Menu"
+description: "A player menu with tabs (Inventory, Map, Journal, Controls, System): one component and your own Widget Blueprints as pages. New in 1.4."
+---
+
+A player menu with tabs, the kind many games open with Tab or the View button. Each tab shows a page, and a page is a Widget Blueprint of yours. The plugin has two ready pages: **Controls**, which lists the player's keys, and **System**, which has Resume, Save, Load, Settings, Main Menu and Quit. You need no C++ for any of it.
+
+<Frame caption="The demo's tab menu on its Status tab (Default style).">
+  <img src="/images/save-menu/tab-menu-status.jpg" alt="Tab menu with the tabs Status, Controls and System" />
+</Frame>
+
+## Try it (1 minute)
+
+Open the [demo map](/save-menu/demo-map) and press Play.
+
+| Key | Gamepad | Does |
+|---|---|---|
+| **Tab** | **View** | Opens the menu |
+| **I** | | Opens it on the Status tab |
+| **Q / E** | **LB / RB** | Change tab |
+| Click on a tab | | Opens that tab |
+| **Esc** | **B** | Closes it |
+
+The demo's tabs are Status (`WBP_LotoSave_DemoStatusPage`), Controls and System. They are listed in `DA_LotoSave_DemoTabMenu` (*Demo/Data*).
+
+## Add it to your game (3 minutes)
+
+<Steps>
+  <Step title="Add the component">
+    Open your player character, or your Player Controller, and add the **Loto Tab Menu** component. On the controller, the menu remembers the last tab even after the pawn respawns.
+  </Step>
+  <Step title="Press Play, then Tab">
+    With nothing else set up, you get the Controls and System tabs.
+  </Step>
+  <Step title="Choose your own tabs">
+    Right-click in the Content Browser and pick **Miscellaneous > Data Asset > Loto Tab Menu Data**. You can also copy `DA_LotoTabMenu` from the plugin's *UI* folder. Add your tabs, then pick the asset in one of two places: in the component, as *Menu Data* (this menu only), or in **Project Settings > Loto Save & Menu > Tab Menu Data** (every tab menu in the project).
+  </Step>
+</Steps>
+
+Without any asset, the component uses *Tab Menu* in Project Settings, which is saved in `DefaultGame.ini`.
+
+## A tab
+
+| Field | What it does |
+|---|---|
+| Id | The tab's name. *Open Menu*, *Open Tab* and the events use it. |
+| Title | The text on the tab. |
+| Icon | A picture before the title (optional). |
+| Page Class | The page: any Widget Blueprint. |
+| Order | Tabs are shown from the lowest Order to the highest. |
+| Enabled | Off: the tab is hidden. *Set Tab Enabled* turns it on and off while the game runs. |
+| Open Keys | Keys that open the menu straight on this tab, such as I for an inventory or M for a map. Pressing the key again closes the menu. |
+
+## A page of yours
+
+1. Make a Widget Blueprint. Choose **Loto Tab Menu Page** as its parent class.
+2. Draw the page in the Designer.
+3. Put the Widget Blueprint in a tab's *Page Class*.
+
+A page made from **Loto Tab Menu Page** has these events and functions:
+
+| Event or function | Use |
+|---|---|
+| **On Tab Shown** | The page is on screen. Fill it here. |
+| **On Tab Hidden** | The player chose another tab, or the menu closed. |
+| **Handle Tab Key** | The page gets each key before the menu does. Return true to keep the key. For example, a page with sub-pages can use the Close key to go back one sub-page, and the menu stays open. |
+| **Get Tab Hints** | The page's own keys. They are shown in the line at the bottom of the menu. |
+| **Get Focus Target** | The widget that gets the keyboard and pad focus first. |
+| **Get Tab Menu**, **Get Tab Id** | The menu the page is in, and the page's tab. |
+
+A plain Widget Blueprint works as a page too. It just does not get these events.
+
+`WBP_LotoSave_DemoStatusPage` is a complete example, with a graph you can follow.
+
+## The two ready pages
+
+<Frame caption="Controls: the player's Enhanced Input keys, for the device in use.">
+  <img src="/images/save-menu/tab-menu-controls.jpg" alt="The Controls tab" />
+</Frame>
+
+<Frame caption="System: the plugin's pause menu inside the tab. Resume closes the tab menu.">
+  <img src="/images/save-menu/tab-menu-system.jpg" alt="The System tab" />
+</Frame>
+
+They are Widget Blueprints too: `WBP_LotoTabMenu_Controls` and `WBP_LotoTabMenu_System` (plugin *UI* folder).
+
+## The look
+
+The menu uses the same look as the plugin's other menus: the **Theme** or **Style** in Project Settings, or the [Menu Styler](/save-menu/menu-styler). To give the tab menu a look of its own, set *Theme* in its Data asset.
+
+To move or restyle the frame:
+
+1. Copy `WBP_LotoTabMenu` (plugin *UI* folder).
+2. Edit the copy in the Designer. Keep the names of its parts, because the code finds them by name:
+
+   | Part | What it is |
+   |---|---|
+   | `TabBar` | The row of tabs |
+   | `PageSlot` | Holds the page |
+   | `HintBar` | The keys line at the bottom |
+   | `Title` | The menu's title |
+   | `PreviousKey`, `NextKey` | The key names at the ends of the row |
+
+3. Pick the copy as *Frame Class* in the Data asset.
+4. To keep your own colours, tick *Keep Designer Look* in the copy's Class Defaults.
+
+## Rules
+
+Set in the Data asset or in Project Settings.
+
+| Rule | What it does |
+|---|---|
+| **Pause Game** | The game stops while the menu is open. |
+| **Hide Other Screens** | The HUD and your other widgets are hidden while the menu is open, and shown again after. *Keep Shown* lists the widget classes that stay on screen. |
+| **Blocked Levels** | Levels where the menu never opens, such as a title level or a cinematic. |
+| **Remember Last Tab** | The Open keys bring back the tab the player left. Off: the menu always opens on *First Tab*. |
+| **Wrap Around** | Next on the last tab goes to the first, and Previous on the first goes to the last. |
+| **Keys** | Open, Close, Previous and Next. Each list can hold keyboard, mouse and gamepad keys. |
+
+The menu does not open:
+
+- over the main menu, the pause menu or the game over screen;
+- during a loading screen;
+- while something else has paused the game.
+
+To add your own reasons, such as a conversation or a cutscene, make a Blueprint from the component and override **Can Open Menu**. Keep a call to *Parent* in it, so the plugin's own reasons still count.
+
+## Blueprint nodes (Loto Tab Menu component)
+
+| Node | What it does |
+|---|---|
+| Open Menu (Tab) | Opens the menu. Tab empty: the last tab, or *First Tab*. Returns false when the menu cannot open now. |
+| Close Menu, Toggle Menu | Closes the menu, or opens it when it is closed. |
+| Open Tab, Next Tab, Previous Tab | Change the tab. *Open Tab* also opens the menu when it is closed. |
+| Is Menu Open, Get Current Tab, Get Tabs, Get Page, Get Menu Widget | Tell you the menu's state. |
+| Add Tab, Remove Tab, Set Tab Enabled | Change the tabs while the game runs. These changes are not saved. |
+| On Menu Opened, On Menu Closed, On Tab Changed | Events. |
+| Keys Enabled | Off: the menu ignores its keys. The nodes still work, so your own input can drive the menu. |
+
+The full list is in [Blueprint API](/save-menu/blueprint-api).
+
+## Not verified
+
+The tab menu is tested with keyboard keys and with gamepad presses sent by the tests. A real gamepad and a real mouse click on a tab go through the same code, but were not tried by hand for this version.

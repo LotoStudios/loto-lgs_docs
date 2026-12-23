@@ -1,11 +1,97 @@
 ---
-title: "Level Transitions"
-description: "What is kept when the player moves from one level to another."
+title: "Level Transitions & Travel"
+description: "A game in more than one level: the player leaves, comes back, and finds everything as it was. Fast travel with a price."
 ---
 
-## The rule
+Since version 1.4 the plugin has its own way to change level: **Travel To Level**. The level left is remembered as it is, and a save holds every level the player has been in.
 
-A save holds **one level**: the one open when the game was saved. Loading reopens that level.
+A plain **Open Level** node keeps working as before: it remembers nothing of the level left. See [Open Level without travel](#open-level-without-travel) below.
+
+## The pieces
+
+| Piece | What it does |
+|---|---|
+| `Travel To Level` (Level, Arrival Point) | Node of the Loto Save Subsystem. Remembers the level being left (every Loto Saveable actor, what was picked up or spawned, the SaveGame variables of World subsystems, where the player stands), opens the other level behind the [loading screen](/save-menu/loading-screen) and puts the player at the arrival point. A level visited before is put back as it was left. |
+| `Travel Back` | Back to the level the player came from, where the player stood when leaving (or at an Arrival Point you name). Also `Can Travel Back`, `Get Previous Level`. |
+| **Loto Travel Point** (actor) | Where a travel arrives: drag it into the level and give it a *Point Name*. A Player Start with that *Player Start Tag*, or any actor with that tag, works too. |
+| **Loto Travel List** (data asset) | The places to go: for each an *Id*, *Name*, *Description*, *Level*, *Arrival Point*, *Picture*, *Open At Start* and *Cost*. |
+| `Open Travel Screen` (List) | The choice screen: the places on the left, picture and description on the right, **Travel** and **Back** below. It pauses the game and takes the look of your menus. |
+| `Set Destination Open` (Id) | Opens (or closes) a place of the list: call it when a quest is done or a key is found. Kept in the save, forgotten by New Game. Also `Is Destination Open`. |
+| **Loto Travel Gate** (actor) | A door, a cart, a ship: the Use key works it like a save point. Set *Destinations* (opens the screen), or *Travel Back*, or *Level* and *Arrival Point*. Its **Used** event is for a sound or an animation. |
+
+<Frame caption="A travel gate in the demo: the Use key opens the travel screen.">
+  <img src="/images/save-menu/travel-gate.jpg" alt="The demo's travel gate with its Travel prompt" />
+</Frame>
+
+<Frame caption="The travel screen. The place the player is in says 'You are here', a closed one 'Locked'.">
+  <img src="/images/save-menu/travel-screen.jpg" alt="Travel screen with three places" />
+</Frame>
+
+## Tutorial 13: a door to another level, and back
+
+<Steps>
+  <Step title="Name where to arrive">
+    In the second level, drag in a **Loto Travel Point** and set *Point Name* to `Door`.
+  </Step>
+  <Step title="Place the gate">
+    In the first level, drag in a **Loto Travel Gate**. Set *Level* to the second level and *Arrival Point* to `Door`.
+  </Step>
+  <Step title="Place the way back">
+    In the second level, drag in another **Loto Travel Gate** and tick *Travel Back*.
+  </Step>
+  <Step title="Play">
+    Pick something up, walk to the gate and press the Use key (E / gamepad X). In the second level use the other gate: you are back where you stood, and what you picked up is still gone.
+  </Step>
+</Steps>
+
+To offer several places, make a **Loto Travel List** (*Miscellaneous > Data Asset > Loto Travel List*) and set it as the gate's *Destinations*.
+
+## What travels with the player
+
+| Data | Travels |
+|---|---|
+| **System Data** values | Yes |
+| SaveGame variables of **Game Instance** subsystems | Yes |
+| SaveGame variables on the **player's pawn** (with Loto Saveable, *Save Id* `Player`) | Yes |
+| State of the **actors of the level left** | Stays with that level, and is there again when the player comes back |
+| SaveGame variables of **World** subsystems | Stay with their level |
+
+## Saves
+
+- A save holds the level being played **and every level left behind**, so loading brings all of them back.
+- Arriving saves the game to the Autosave slot (*Autosave On Travel* in Project Settings, on by default).
+- `Forget Level` makes a level start fresh the next time (a dungeon that resets).
+- Events on the Loto Save Subsystem: `On Travel Started` (From Level, To Level) and `On Travel Arrived` (Level, Arrival Point). `Is Travelling` is true in between.
+
+<Warning>
+  A save with travelled levels is not read by version 1.2 of the plugin: it is refused, never damaged. A game that never travels writes saves 1.2 still reads.
+</Warning>
+
+## Paid rides (fast travel)
+
+A caravan driver, a ferryman, a coach: the same gate and the same list, with a **Cost** on the places.
+
+<Frame caption="Rides with a price. The player's money is under the list.">
+  <img src="/images/save-menu/ride-prices.jpg" alt="Travel screen with prices in coins" />
+</Frame>
+
+| Topic | How it works |
+|---|---|
+| **A price** | Set *Cost* on a destination. The travel screen shows it on the row, shows the player's money under the list and, when the money is short, says so in red and does not travel. Nothing is taken unless the ride starts. |
+| **Whose money** | Add the **Loto Travel Wallet** interface to the player's pawn (or one of its components, the controller, the player state) and answer its two functions, `Get Travel Money` and `Pay For Travel`. With **Loto Inventory** or a **Loto Merchant** wallet on the player nothing is needed: their money is found and used by itself (no dependency on either plugin). |
+| **Within one level** | A destination whose *Level* is the level the player is in (or is left empty) and that names an *Arrival Point* is a ride across the same map: the screen fades, the player stands at the point, the level stays as it is. The destination the player stands near says "You are here" (*Travel Here Distance* in Project Settings, 15 m by default). |
+| **The event** | `On Destination Reached` (Destination Id, Cost) on the Loto Save Subsystem fires on arrival, in the same level or in another. |
+| **From a Blueprint** | `Travel To Destination` (List, Id) does the whole ride from a Blueprint, a dialogue or a trigger, and returns false when it did not start. `Get Travel Money` and `Can Afford Destination` read the money. |
+| **Mouse, keyboard and pad** | A press on the chosen row (or **Travel**) buys the ride; the first click on another row only chooses it, so a click never pays by mistake. |
+| **Saved** | The game saves a moment after arriving, also after a ride within the level. Where the money is saved is the wallet's business: Loto Inventory saves its own; the demo keeps a `Purse` SaveGame variable on the player. |
+
+<Frame caption="Station 8 of the demo: a cart that takes the coins you picked up.">
+  <img src="/images/save-menu/ride-caravan.jpg" alt="The demo's caravan" />
+</Frame>
+
+## Open Level without travel
+
+With a plain **Open Level** node the plugin remembers nothing of the level left:
 
 | Data | Kept when you open another level | In the next save |
 |---|---|---|
@@ -15,30 +101,7 @@ A save holds **one level**: the one open when the game was saved. Loading reopen
 | State of **actors of the level you left** (doors, pickups) | No | No |
 | SaveGame variables of **World** subsystems | No: they belong to one level | Of the current level only |
 
-So data that must travel with the player belongs in **System Data** or in a Game Instance subsystem. See [Custom Game Data](/save-menu/custom-game-data).
-
-## Tutorial 13: carry health and money to the next level
-
-<Steps>
-  <Step title="Before leaving">
-    Just before your **Open Level** node: `Set System Float` *Key* `Player.Health`, and `Set System Int` *Key* `Player.Money`.
-  </Step>
-  <Step title="On arrival">
-    In the character's *Begin Play*: if `Has System Data` (`Player.Health`), read both values back.
-  </Step>
-  <Step title="Save in the new level">
-    Call `Save Game` (or let the player reach a save point). The save now holds the new level and the carried values.
-  </Step>
-</Steps>
-
-## Remembering a level you left
-
-The state of the actors of a level is not kept once you leave it. If the player can come back and must find the door still open:
-
-1. When the door opens, also `Set System Bool` *Key* `Village.GateOpen` = true.
-2. In the door's *Begin Play*, read `Get System Bool` `Village.GateOpen` and open the door if true.
-
-Use this for the few things that matter across levels. It is your own logic: the plugin does not track every level automatically.
+To carry a value by hand, write it to **System Data** before *Open Level* (`Set System Float` *Key* `Player.Health`) and read it back in the character's *Begin Play*. See [Custom Game Data](/save-menu/custom-game-data).
 
 ## Names in the load list
 
@@ -48,6 +111,7 @@ Use this for the few things that matter across levels. It is your own logic: the
 
 *New Game Level* in Project Settings is the level **New Game** opens. Empty: the level the menu is shown in.
 
-## Not supported
+## Not supported, not verified
 
-World Partition and level streaming are not tested: see [Known Limitations](/save-menu/known-limitations).
+- World Partition and level streaming are not supported: see [Known Limitations](/save-menu/known-limitations).
+- Travel is tested with the two small levels of the demo, with gamepad presses sent by the tests. A packaged game and a Blueprint-only wallet were not tried for this version.

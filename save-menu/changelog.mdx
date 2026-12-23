@@ -9,14 +9,45 @@ The newest version is first. Each entry gives the plugin version, its date, the 
 
 | | |
 |---|---|
-| Plugin version | **1.2.0** |
-| Date | 15 December 2026 |
+| Plugin version | **1.4.3** |
+| Date | 23 December 2026 |
 | For Unreal Engine | 5.8 and 5.9 |
 | Platform | Windows (Win64) |
-| Save file format | 1 |
-| This documentation | Written for 1.2.0, last updated 15 December 2026 |
+| Save file format | 3 for a game that uses Travel; a game that never travels writes the format older versions read |
+| This documentation | Written for 1.4.3, last updated 23 December 2026 |
 
 To see which version you have: *Edit > Plugins*, search **Loto Save & Menu**; the version is under the plugin's name. It is also the `VersionName` in `LotoSave.uplugin`.
+
+## v1.4.3 (23 December 2026)
+
+**For UE:** 5.8 and 5.9
+
+The first version on Fab after 1.2.0. Versions 1.3.0 to 1.4.2 were made for our own game and tests and were not released: what they added is listed here.
+
+| | |
+|---|---|
+| **New** | [Tab menu](/save-menu/tab-menu): the **Loto Tab Menu** component, a player menu with tabs. Tabs are data (a Loto Tab Menu Data asset or Project Settings), pages are your own Widget Blueprints; ready pages Controls and System. |
+| **New** | [Travel between levels](/save-menu/level-transitions): *Travel To Level* and *Travel Back* remember the level left exactly as it is. Loto Travel Point, Loto Travel List, Loto Travel Gate and a travel screen in the menus' look. |
+| **New** | [Paid rides](/save-menu/level-transitions#paid-rides-fast-travel): a *Cost* on a destination, paid from the player's wallet (the Loto Travel Wallet interface; Loto Inventory and Loto Merchant money is found by itself). Rides within one level. Event *On Destination Reached*. |
+| **New** | [Music, Voices and Effects sliders](/save-menu/game-settings#music-voices-and-effects-sliders) on the settings page, when *Volume Sliders* in Project Settings names a Sound Mix and your Sound Classes. |
+| **New** | [Autosave Every Minutes](/save-menu/autosave-checkpoints#autosave-on-a-timer) in Project Settings (off by default), and *Autosave On Travel*. |
+| **New** | The [loading screen](/save-menu/loading-screen) waits until the level is really there: *Loading Wait For Scene*, *Loading Settle Frames*, *Loading Max Wait Seconds*. |
+| **New** | The menu inside your own panel: *Create Embedded*, *Open Embedded*. On the pause component: *Pause Key Enabled*, *Is Game Over*, *Get Menu*. Node *Open Main Menu Level*. |
+| **New** | Texts and look: *Key Labels* (your own name for a key in every hint), *Direction Pad Label*, *Date Time Pattern*, *Local Day First Date Time*, *Single Line Labels*, *Title Font File* / *Body Font File*. All off or empty by default. |
+| **New** | The built-in Use key works any actor that implements `ILotoSaveUsable` (C++). Node *Get Chosen Row* on the menu widget. |
+| **New** | Demo: eight stations (7 Travel, 8 Paid rides), a second level, the tab menu on the player. The words of the demo can be translated. |
+| **Changed** | The settings page shows the window's real resolution and display mode. |
+| **Changed** | A menu opened on a list starts on its chosen row. The Load and Save pages start as before. |
+| **Fixed** | Characters were seen for a moment in their reference pose when the loading screen left too early. |
+| **Fixed** | The loading picture was sometimes stretched. |
+| **Fixed** | The Menu Styler's line under the title shows the month ("built 16 Dec 2026"). |
+| **Fixed** | The demo's floor rings are drawn with their own material in a packaged game. |
+| **Fixed** | Packaging: the plugin's textures no longer keep the path of the file they were imported from, and the demo maps no longer name a map outside the plugin. |
+| **Save files** | Saves from 1.2.0 and earlier load as before. A save with travelled levels is refused (never damaged) by 1.2.0; a game that never travels writes saves 1.2.0 still reads. |
+
+Counts: 158 Blueprint nodes, 22 event dispatchers, 18 Blueprints, 2 demo maps.
+
+Not verified for this version: a real gamepad on the tab menu and the travel screen (the tests send the presses), the volume sliders by ear with real sounds, a packaged game.
 
 ## v1.2.0 (15 December 2026)
 

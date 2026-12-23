@@ -38,6 +38,7 @@
             "pages": [
               "save-menu/main-menu",
               "save-menu/pause-menu",
+              "save-menu/tab-menu",
               "save-menu/save-load-menus",
               "save-menu/loading-screen",
               "save-menu/menu-styler",

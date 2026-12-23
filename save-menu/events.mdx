@@ -11,6 +11,9 @@ description: "Generated from the code: every event dispatcher you can bind."
 | `ULotoSaveAsyncAction` | `OnCompleted` |  |
 | `ULotoSaveAsyncAction` | `OnFailed` |  |
 | `ALotoSavePoint` | `OnRested` | After a rest and its save: restore health, show a message, play a sound, advance time... |
+| `ULotoSaveSubsystem` | `OnTravelStarted` | A travel is leaving the level: the last moment to act in it. |
+| `ULotoSaveSubsystem` | `OnTravelArrived` | The player stands in the new level and everything is in place. |
+| `ULotoSaveSubsystem` | `OnDestinationReached` | The player reached a destination of a Loto Travel List (the travel screen, Travel To Destination), in this level or in another, right after On Travel Arrived: which one, and what was paid for the ride (0 for a free one). |
 | `ULotoSaveSubsystem` | `OnGameSaved` | The game has been saved (its state is taken; the file is written in the background, see On Save Written). |
 | `ULotoSaveSubsystem` | `OnSaveWritten` | The save's file reached the disk and the slot is in the load list. |
 | `ULotoSaveSubsystem` | `OnSaveFailed` | A save could not be written (disk full, no access). The previous save of the slot is still there. |
@@ -19,4 +22,8 @@ description: "Generated from the code: every event dispatcher you can bind."
 | `ULotoSaveSubsystem` | `OnPlayerSettingsChanged` | The player applied the settings page: read Get Mouse Sensitivity and Is Look Y Inverted again. |
 | `ULotoSaveSubsystem` | `OnRested` | Someone rested at a save point (any of them): restore health, pass the night... |
 | `ULotoSaveSubsystem` | `OnMigrate` | A save written by an older version of your game (Save Game Version in Project Settings) is being loaded: fix its data before it is applied. Subsystems can instead declare UFUNCTION() void OnMigrateSave(int32 FromVersion). |
+| `ALotoTravelGate` | `OnUsed` | The same moment as the Used event, for other Blueprints to bind. |
 | `ULotoSaveableComponent` | `OnRestored` | After a load wrote the saved values back. |
+| `ULotoTabMenuComponent` | `OnMenuOpened` |  |
+| `ULotoTabMenuComponent` | `OnMenuClosed` |  |
+| `ULotoTabMenuComponent` | `OnTabChanged` | Another tab is on screen. Also when the menu opens (Previous Tab: None). |
