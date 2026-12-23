@@ -1,0 +1,82 @@
+---
+title: "Saving"
+description: "What the quest system saves, with Loto Save & Menu, with another save system, or with a plain Save Game object."
+---
+
+Loto Quest & Map does not write save files itself. It keeps its state in one place, the **Loto Quest Subsystem**, as `SaveGame` variables, so any save system can store it. It works alone and needs no save plugin.
+
+## What is saved
+
+| Saved | |
+|---|---|
+| Every quest's progress | Its current objective, the count on it, completed or not |
+| The total score | |
+| The followed quest | |
+| The one-time tips already given | See [One-Time Tips](/quest/tips) |
+| What the player has collected, by id | So a "collect" step counts items picked up before it began |
+| The personal marker | Its position and the level it belongs to |
+
+Not saved, because they belong to the session: a compass style set with **Set Compass Style**, a menu look previewed with **Set Menu Variant**, and a Map set with **Set Level Map Override**. The quest definitions, the Map assets and the Project Settings are part of your project, not of the save.
+
+## With Loto Save & Menu
+
+Install both plugins and play. There is nothing to set up.
+
+| When | What happens |
+|---|---|
+| The player saves | The quest state is stored in the save, with the rest of the game. |
+| The player loads | The state comes back and the HUD catches up. |
+| New Game | Every quest is forgotten and the **Starting Quest** of the project settings starts. |
+
+This works because Loto Save & Menu saves every `SaveGame` variable of every Game Instance subsystem with no setup, and calls the functions named `OnNewGame` and `OnGameLoaded` on them. See its [Custom Game Data](/save-menu/custom-game-data) page.
+
+### Things to know when you use both
+
+| Topic | What to do |
+|---|---|
+| Both use **Esc / Start** by default | The player menu opens with Esc / Start (*Menu > Menu Input > Toggle*); Save & Menu's pause menu answers Esc / Start too. Give one of the two another key in its settings. |
+| Both use **E** by default | A Quest Target's prompt and a save point both answer E. Keep them out of each other's reach, or untick **Built In Use** in each plugin's settings and call each one's `Use` from your own interaction system. |
+| The mission in the save list | Save & Menu can write a line into every save with its *Set Save Detail* node: pass the followed quest's title from **On Quest Started**. See [Save Slots](/save-menu/save-slots#save-detail). |
+
+## With another save system
+
+Call two nodes on the Loto Quest Subsystem:
+
+| Node | Does |
+|---|---|
+| **Export State** | Returns every quest's progress, the score and the rest of the state as a JSON string. Call it before saving and put the string in your save. |
+| **Import State** (Json) | Puts back what Export State returned. Call it after your game is loaded. |
+
+When a new game starts, call **On New Game**: it forgets every quest and starts the Starting Quest. **Reset Quests** only forgets every quest.
+
+## With a plain Save Game object
+
+The demo has the plainest example: `ULotoQuestDemoSaveGame`, a Save Game class with the quest state in it, written with Unreal's *Save Game to Slot*. Put the text from **Export State** in its *Quest State Json* before saving, and pass it to **Import State** after loading. Duplicate it, or make a Blueprint child, to add your own fields.
+
+<Steps>
+  <Step title="Save">
+    Create your Save Game object, store the string from **Export State** in a String variable, call **Save Game to Slot**.
+  </Step>
+  <Step title="Load">
+    **Load Game from Slot**, then pass the string to **Import State**.
+  </Step>
+</Steps>
+
+## With no save system
+
+Progress then lasts until the game closes. Everything else works as described in these pages.
+
+## Reputation, day and waiting quests
+
+From version 1.1.0 the quest state also holds the reputation values, the built-in day counter, the quests that wait for their day or their reputation, and for each quest whether it failed and the day it started. A save made with 1.0.0 loads as it is: no reputation yet, day 1, nothing waiting.
+
+## Saves that lack newer fields
+
+The fields of the saved state are optional and keep their names and types. A save that has no personal marker or no collected items in it still loads: the quests come back, and the marker is cleared instead of keeping the current one.
+
+## Checking a save by hand
+
+1. In Play, start a quest and advance it: `loto.Quest.Start Q01`, `loto.Quest.Report Interact Lever`.
+2. Save with your save system.
+3. Run `loto.Quest.List`: it logs every quest and its current objective.
+4. Load, and run `loto.Quest.List` again: the same objectives are listed.

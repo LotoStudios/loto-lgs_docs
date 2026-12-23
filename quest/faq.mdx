@@ -1,0 +1,73 @@
+---
+title: "FAQ"
+description: "Common questions and fixes."
+---
+
+**Does it need another Loto plugin?**
+No. It works on its own: it depends only on engine modules and on the engine's Enhanced Input plugin, which it turns on by itself. The Loto Action RPG Kit (Complete) contains every Loto system in one plugin, already wired together.
+
+**Do I need C++ or widget assets?**
+No. Quests are Data Assets, the HUD and the menu are built in code and styled from Project Settings, and everything you call is a Blueprint node. The C++ source is included.
+
+**Can I write quests in a spreadsheet?**
+Yes. `Scripts/import_quests_csv.py` turns a CSV, one row per objective, into quest assets. See [Quests in a Spreadsheet](/quest/spreadsheet).
+
+**How do defeated enemies and collected items count?**
+Your game reports them: **Report** (Defeat Enemies / Collect Item, target id, amount) or **Report Actor**, which reads the actor's Quest Target id or its actor tags. An objective needs *Count* reports. See [Objectives](/quest/objectives).
+
+**The player picked up the item before the quest asked for it.**
+It counts. A "collect" objective also counts what was picked up before it became current: when its turn comes it completes at once.
+
+**Is progress saved?**
+Progress and score live in the Loto Quest subsystem as SaveGame variables: Loto Save & Menu saves them with no setup; any other save system uses **Export State** and **Import State**. See [Saving](/quest/saving).
+
+**Can quests branch?**
+Objectives run in order inside a quest and *Next Quest* chains quests. Branches come from starting different quests from your game or a dialogue with **Start Quest By Id**.
+
+**Can a quest fail?**
+No. Quests have no "failed" state: a quest is active or completed.
+
+**Can several quests be active at once?**
+Yes. One of them is the followed quest: the compass and the tracker show it. The player changes it on the Missions page with F / X; from Blueprint use **Track Quest**.
+
+**The HUD shows during my cutscene.**
+It hides itself while the camera is not on the player. For another look, subclass **Loto Quest HUD Widget** and set it as the tracker's *HUD Class*.
+
+**My interaction system already has a prompt.**
+Untick *Built In Use* in Project Settings > Game > Loto Quest & Map and call **Use** on the Quest Target from your system.
+
+**My dialogue system should complete a "talk to" step.**
+Call **Use** on the character's Quest Target, **Report** (Talk To, id), or **Complete Objective** (quest id, objective id) from the dialogue line.
+
+**Does the Map draw my level automatically?**
+No. You describe the level in a **Loto Quest Map** asset: places and shapes. Without an asset the page says the map is not available. See [Map Page](/quest/map-page).
+
+**Can I use my own widgets for the menu?**
+Yes. Add pages with **Register Page**, replace the Map, or subclass the frame, the Missions page and the Map page in Blueprint with your own widget tree. See [Your Own Pages](/quest/custom-pages).
+
+**I only want a simple quest log, not a tabbed menu.**
+Turn **Enable Player Menu** off: the Quest Tracker's own log is used, with its *Log Keys*. See [Player Menu](/quest/player-menu#the-simpler-log).
+
+**Can the player change the keys?**
+The plugin has no rebinding screen. You set the keys in Project Settings: *Use Keys*, *Log Keys*, *Menu Input*, *Map Marker Keys* and *Map Destination Keys*.
+
+**Does the gamepad work?**
+Yes: the use key, the menu, Missions and the Map all have gamepad defaults, and the key hints show the buttons of the device used last.
+
+**Is it multiplayer / replicated?**
+No. It is made for single-player games; nothing in it replicates.
+
+**Which platforms?**
+Windows (Win64) is the tested and supported platform. The code is plain Unreal C++ with no platform-specific calls, but other platforms are not tested and are not listed as supported.
+
+**How do I translate the texts?**
+Every word on screen is in the plugin's Project Settings page: *Texts* for the HUD and the log, *Menu Texts* for the tabbed menu. Edit them there (they are stored in your `DefaultGame.ini`), or gather them with Unreal's Localization Dashboard. Quest titles, descriptions and objective texts are text fields of your own assets.
+
+**Does the plugin add fonts or textures?**
+No. The HUD, the compass markers and the menu frames are drawn in code, and the fonts are the engine's until you set your own.
+
+**Can I remove the demo?**
+Yes: delete `Content/Demo` and the two demo modules, `LotoQuestDemo` and `LotoQuestDemoBase`. See [Demo Map](/quest/demo-map#removing-the-demo).
+
+**Where do I get help?**
+See [Support](/support).

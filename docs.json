@@ -122,6 +122,62 @@
         ]
       },
       {
+        "tab": "Quest & Map",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": ["quest/overview", "quest/installation", "quest/quick-start", "quest/demo-map"]
+          },
+          {
+            "group": "Quests",
+            "pages": [
+              "quest/quests",
+              "quest/objectives",
+              "quest/markers-targets",
+              "quest/reputation",
+              "quest/time-and-places",
+              "quest/tips",
+              "quest/tutorial",
+              "quest/quest-editor",
+              "quest/spreadsheet"
+            ]
+          },
+          {
+            "group": "HUD, Menu and Map",
+            "pages": [
+              "quest/hud-compass",
+              "quest/player-menu",
+              "quest/missions-page",
+              "quest/map-page",
+              "quest/personal-marker",
+              "quest/menu-looks",
+              "quest/custom-pages"
+            ]
+          },
+          {
+            "group": "Developer Reference",
+            "pages": [
+              "quest/blueprint-api",
+              "quest/cpp-api",
+              "quest/events",
+              "quest/project-settings",
+              "quest/console-commands",
+              "quest/saving"
+            ]
+          },
+          {
+            "group": "Help",
+            "pages": [
+              "quest/troubleshooting",
+              "quest/faq",
+              "quest/known-limitations",
+              "quest/changelog",
+              "support"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "VR Configurator",
         "groups": [
           {

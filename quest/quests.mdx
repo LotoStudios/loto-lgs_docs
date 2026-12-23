@@ -1,0 +1,94 @@
+---
+title: "Quests"
+description: "The quest Data Asset: id, title, score, objectives in order, chaining, and the optional fields the menu shows."
+---
+
+A quest is a **Loto Quest Definition** Data Asset: one per quest, with no code involved. Create it in the Content Browser with **Miscellaneous > Data Asset > Loto Quest Definition**, or in the [Loto Quest Editor](/quest/quest-editor), or from a [spreadsheet](/quest/spreadsheet).
+
+## The fields of a quest
+
+| Field | What it is |
+|---|---|
+| **Quest Id** | Unique id, used by saves, by **Start Quest By Id** and by your dialogues or scripts. |
+| **Title** | The name shown in banners, in the log and on the Missions page. |
+| **Description** | A longer text, several lines allowed. |
+| **Score** | Points (fame, experience...) given on completion. 10 by default, never below 0. |
+| **Objectives** | The steps, done in order. See [Objectives](/quest/objectives). |
+| **Next Quest** | Another quest that starts by itself when this one is completed. |
+| **Giver**, **Area**, **Rewards Text** | Optional texts for the [Missions page](/quest/missions-page). |
+
+## The fields of an objective
+
+| Field | What it is |
+|---|---|
+| **Objective Id** | Short unique name inside the quest. |
+| **Text** | What the tracker shows: "Reach your cell", "Win the duel". |
+| **Type** | What the objective asks: one of the seven [types](/quest/objectives). |
+| **Target Id** | The marker, actor, match, enemy kind or item this objective is about. |
+| **Point At** | Optional: the Quest Target, actor tag or Quest Marker the compass and the world marker point at. Empty uses Target Id. |
+| **Count** | How many times it has to happen. 1 or more. |
+| **Hint**, **Hint Keys** | An optional [tip](/quest/tips) shown once, the first time this objective becomes current. |
+
+## Starting a quest
+
+| How | When to use it |
+|---|---|
+| **Start Quest** (a quest asset) | From Blueprint, for example on Begin Play or when a character gives the quest. |
+| **Start Quest By Id** | The same by id: it finds the quest asset with this id anywhere in the project. Handy from a dialogue or a script. |
+| **Starting Quest** in Project Settings > Game > Loto Quest & Map | Started by every new game: Loto Save & Menu's New Game, or your own system calling **On New Game** on the subsystem. |
+| **Next Quest** on the previous quest | Starts by itself when the previous quest is completed. |
+| `loto.Quest.Start Q01` in the console | For tests. |
+
+All the nodes are on the **Loto Quest Subsystem**. Several quests can be active at the same time.
+
+## Chaining and branching
+
+Objectives run in order inside a quest, and **Next Quest** chains one quest to the next. There are no branches inside a quest: a branch is made by starting different quests from your game or from a dialogue with **Start Quest By Id**.
+
+<Note>
+  Quests have no "failed" state. A quest is active or completed.
+</Note>
+
+## The followed quest
+
+One quest is the followed (tracked) one: the tracker, the compass and the world marker show its current objective.
+
+| Node | Does |
+|---|---|
+| **Track Quest** (Quest Id) | Follows that quest. The player does the same with F / X on the Missions page. |
+| **Get Tracked Quest** | The quest shown by the tracker and the compass. |
+| **Get Tracked Objective Text** | Its current objective, with its count. Empty if none. |
+| **Get Tracked Destination** | Where the tracked objective is: the actor or area named by Point At, or by Target Id when Point At is empty. |
+
+## Score
+
+Each quest gives its **Score** when it is completed. **Get Total Score** returns the sum; the completion banner and the log show it. **On Quest Completed** carries the quest and its score, so your game can turn the points into experience, money or fame.
+
+## Reading the state
+
+| Node | Returns |
+|---|---|
+| **Is Quest Active**, **Is Quest Completed** | For one quest id. |
+| **Get Current Objective Id** | The objective the player is on in that quest; None when the quest is not running or is done. Useful for a tutorial on a given step, or a door that opens only then. |
+| **Get Quest Log** | Active quests first, then completed ones. |
+| **Get Quest Progress** | A read-only snapshot of one quest, for menus. |
+| **Get Objective Display Text** | An objective's text with the same tokens, counts and note as the HUD; past and future steps too. |
+
+| Event | Fires when |
+|---|---|
+| **On Quest Started** | A quest starts. |
+| **On Quest Updated** | An objective advanced or changed. |
+| **On Quest Completed** | A quest is completed; gives its score. |
+| **On Quest Log Changed** | The whole log changed: a reset, a load, a text token. |
+
+**Reset Quests** forgets every quest. **On New Game** forgets every quest and starts the Starting Quest.
+
+## Conditions, deadlines and places
+
+From version 1.1.0 a quest can also have a **Place Id**, an **Available From Day**, a number of **Days To Complete**, and reputation conditions and rewards. All are optional. See [Reputation](/quest/reputation) and [Days, Deadlines and Places](/quest/time-and-places).
+
+A quest with a condition is given with **Offer Quest** instead of **Start Quest**: it starts now if it can, otherwise it waits and starts by itself.
+
+## The optional menu fields
+
+**Giver**, **Area** and **Rewards Text** are shown on the [Missions page](/quest/missions-page) only. Left empty, no label is shown for them. They have no effect on progression or on saves.

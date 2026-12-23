@@ -1,0 +1,95 @@
+---
+title: "Update History"
+description: "Every version of Loto Quest & Map: the Unreal Engine versions it is for and what changed."
+---
+
+The newest version is first. Each entry gives the plugin version, the Unreal Engine versions it is built for, and what was added, changed or fixed.
+
+## Current version
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** |
+| Date | First release |
+| For Unreal Engine | 5.8, 5.9 |
+| Platform | Windows (Win64) |
+| This documentation | Written for 1.0.0 |
+
+To see which version you have: *Edit > Plugins*, search **Loto Quest & Map**; the version is under the plugin's name. It is also the `VersionName` in `LotoQuest.uplugin`.
+
+## v1.1.0 (next update, not released yet)
+
+**For UE:** 5.8, 5.9
+
+Additions only: nothing was removed or renamed, and projects made with 1.0.0 work without changes.
+
+| Area | Added |
+|---|---|
+| Reputation | The Loto Quest Reputation Data Asset: a named value for a faction or a place, with named tiers. Quests can ask for a tier and give or take reputation. Nodes, events and an optional Reputation page in the menu. See [Reputation](/quest/reputation). |
+| Time | Available From Day and Days To Complete on a quest. A built-in day counter, or your game's calendar through the Loto Quest Day Provider interface. Failed quests, Fail Quest, Forget Quest, On Quest Failed. See [Days, Deadlines and Places](/quest/time-and-places). |
+| Offered quests | Offer Quest: a quest whose day or reputation is not there yet waits and starts by itself. Next Quest and the Starting Quest use it. Get Quest Availability says why a quest cannot start. |
+| Places | Place Id on a quest; the Missions page groups active quests by place. |
+| Spreadsheet | Optional columns for place, days and reputation. Old sheets import as before. See [Quests in a Spreadsheet](/quest/spreadsheet). |
+| Tutorials | The Loto Tutorial Definition Data Asset: steps that wait for a key, a hold, an action, an objective, a place or the menu. Key names follow the device in hand (keyboard or gamepad). Key hints that open with a quest or a tutorial. Progress is saved with the quests. See [Tutorials and Key Hints](/quest/tutorial). |
+| Saving | Reputation, the day, waiting quests and tutorial progress are part of the quest state. 1.0.0 saves load as they are. |
+
+## v1.0.0 (first release)
+
+**For UE:** 5.8, 5.9
+
+First release.
+
+| Area | Included |
+|---|---|
+| Quests as data | The Loto Quest Definition Data Asset: id, title, description, score, objectives in order, Next Quest to chain quests, optional Giver, Area and Rewards Text. See [Quests](/quest/quests). |
+| Objectives | Seven types: Reach Location, Interact, Talk To, Win Match, Defeat Enemies, Collect Item, Custom. Counts, Point At, text tokens, a note beside the objective, items collected early. See [Objectives](/quest/objectives). |
+| Markers | Loto Quest Marker, the Loto Quest Target component with the built-in Use key, Loto Quest Spot, many things with one id, three ready-made Blueprints. See [Markers and Targets](/quest/markers-targets). |
+| Compass and tracker | The Loto Quest Tracker component: compass with direction and distance, current objective, marker over the destination, banners for new and completed quests. Six editable compass styles. See [HUD and Compass](/quest/hud-compass). |
+| Quest log | The tracker's own log, with keyboard, mouse wheel and gamepad. |
+| Player menu | A tabbed menu, on by default, with the [Missions](/quest/missions-page) page and an optional [Map](/quest/map-page) page described in a Loto Quest Map Data Asset. Your own pages with Register Page; Slate and UMG building blocks. See [Player Menu](/quest/player-menu). |
+| Personal marker | One marker put from the Map, shown on the compass and saved. See [Personal Marker](/quest/personal-marker). |
+| Menu looks | Two: Bronze Engraved and Tabula Papyrus, each editable. See [Menu Looks](/quest/menu-looks). |
+| Quest editor | The Loto Quest Editor window: list, search, create, duplicate, edit, check all quests, preview the compass styles. See [Quest Editor](/quest/quest-editor). |
+| Spreadsheet import | `Scripts/import_quests_csv.py`: a CSV, one row per objective, becomes quest assets. See [Quests in a Spreadsheet](/quest/spreadsheet). |
+| One-time tips | Tips on an objective, in a Hint Zone or from Blueprint, shown once and saved. See [One-Time Tips](/quest/tips). |
+| Saving | State kept as SaveGame variables: saved by Loto Save & Menu with no setup, or by any save system with Export State and Import State. See [Saving](/quest/saving). |
+| Demo level | `L_LotoQuest_Demo`: two quests that use every kind of objective, seven demo Blueprints and a Map of the level. See [Demo Map](/quest/demo-map). |
+| Dependencies | Enhanced Input only (an engine plugin, enabled automatically). |
+
+See [Known Limitations](/quest/known-limitations) for what this version does not support.
+
+## How to read an entry
+
+| Part | Meaning |
+|---|---|
+| **New** | Something the plugin could not do before. |
+| **Changed** | Something that works differently. Read these before you update. |
+| **Fixed** | A bug that is gone. |
+| **Save files** | Whether saved quest state from the previous version still loads. |
+
+## How versions are numbered
+
+| Change | Example | What to expect |
+|---|---|---|
+| Third number | 1.0.0 to 1.0.1 | Fixes only. |
+| Second number | 1.0.x to 1.1.0 | New features. Your Blueprints keep working. |
+| First number | 1.x to 2.0 | Changes that can need work in your project; the entry says which. |
+
+A version made for a new Unreal Engine release keeps the same number: the entry lists the engine versions it is available for.
+
+## Before you update
+
+<Steps>
+  <Step title="Back up your project">
+    Or commit it to source control.
+  </Step>
+  <Step title="Read the entries between your version and the new one">
+    Above all the **Changed** and **Save files** lines.
+  </Step>
+  <Step title="Replace the plugin">
+    From Fab, update the plugin in the Epic Games Launcher. With a zip install, close the editor, delete `Plugins/LotoQuest` in your project and copy the new folder in its place. Assets you changed inside the plugin's folder are replaced: keep your own quests, Map assets and Blueprints in your project's `Content` folder.
+  </Step>
+  <Step title="Test an old save">
+    Load a save made before the update and check that the quests come back.
+  </Step>
+</Steps>

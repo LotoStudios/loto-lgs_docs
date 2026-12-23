@@ -1,0 +1,72 @@
+---
+title: "Known Limitations"
+description: "What Loto Quest & Map 1.0.0 does not support, stated plainly."
+---
+
+Read this page before you build on the plugin. Items marked *not tested* may work in part, but we do not list them as supported and cannot help with them yet.
+
+## Engine, platform and game type
+
+| Topic | Status |
+|---|---|
+| Unreal Engine | 5.8 and 5.9. |
+| Platform | Windows (Win64) only. Other platforms are not tested. |
+| Multiplayer | **Not supported.** Nothing is replicated. |
+
+## Quests
+
+| Topic | Status |
+|---|---|
+| Failed quests | **None.** A quest is active or completed; there is no "failed" state. |
+| Branches inside a quest | None: objectives run in order. Branch by starting different quests. |
+| Optional or parallel objectives | None: one objective of a quest is current at a time. |
+| Enemies, matches, items, custom steps | The plugin does not detect them: your game reports them with **Report** or **Report Actor**. |
+| Rewards | A quest gives a score. *Rewards Text* is a text for the menu: items, money or experience are your game's own logic, wired to **On Quest Completed**. |
+
+## Map
+
+| Topic | Status |
+|---|---|
+| Automatic world map | **None.** The Map is drawn from a Loto Quest Map asset: you provide the places and the shapes. Nothing is captured from the level. |
+| Shapes | Rectangles, circles and ellipses, dashed rectangles and dashed lines. No pictures, no free polygons. |
+| One asset per level | Linked by the level's short name: use unique short level names. |
+| Unmeasured places | Listed and readable, but with no dot, label or actions on the plan. |
+| Places from actor tags | The first actor of the current world with the tag gives the position. |
+| Packaged games | The assets named in the settings must be included when you package the game. |
+
+## Personal marker
+
+| Topic | Status |
+|---|---|
+| Number | One marker. |
+| Over the world | Not drawn: the marker floating over the world is the quest's. The personal marker is on the compass and the Map. |
+| Other levels | Kept, but shown only in the level it was put in. |
+
+## HUD and menu
+
+| Topic | Status |
+|---|---|
+| Fonts and textures | None included: everything is drawn in code, with the engine's fonts until you set your own. |
+| Menu looks | Two: Bronze Engraved and Tabula Papyrus. A look previewed from the console or Blueprint is not kept after the session. |
+| Compass styles | Six presets. A style set with **Set Compass Style** lasts for the game session. |
+| Key rebinding by the player | Not included: keys are set in Project Settings. |
+| Compass preview in the editor | Shows the bar and the marker; how the marker sits over the world and hides by distance is seen in play. |
+
+## Tools
+
+| Topic | Status |
+|---|---|
+| Spreadsheet import | In 1.0.0 the CSV has no columns for Point At, Hint, Hint Keys, Giver, Area and Rewards Text, and importing again rebuilds a quest's objectives, losing the Point At and hints set by hand. From 1.1.0 they are kept, and Point At, Hint, Giver, Area and Rewards Text have optional columns; Hint Keys is still set in the editor only. See [Quests in a Spreadsheet](/quest/spreadsheet#importing-again). |
+| Level ids in the Quest Editor | Read from the level open in the editor. Unloaded World Partition cells are not included. |
+| Quest checks | An id missing from the open level is a warning, not an error. |
+
+## Saving
+
+| Topic | Status |
+|---|---|
+| Save files | The plugin writes none itself: Loto Save & Menu or your own save system stores the state. See [Saving](/quest/saving). |
+| Session overrides | A compass style, a menu look preview and a Map override set at run time are not saved. |
+
+## Tell us
+
+If one of these limits matters to your game, tell us: [Support](/support).

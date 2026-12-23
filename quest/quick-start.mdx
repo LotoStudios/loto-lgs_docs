@@ -1,0 +1,72 @@
+---
+title: "Quick Start"
+description: "From install to a quest the compass points at, in 10 minutes."
+---
+
+Unreal Engine 5.8 or 5.9, Windows. No C++ and no widget assets needed.
+
+## 1. Install (1 minute)
+
+1. Epic Games Launcher: **Fab Library > Loto Quest & Map > Install to Engine**.
+2. **Edit > Plugins**, search **Loto**, tick **Loto Quest & Map**, restart the editor.
+
+The engine's Enhanced Input plugin is turned on with it. Nothing else is needed. For a zip install see [Installation](/quest/installation).
+
+## 2. The tracker on your player (1 minute)
+
+Open your player character Blueprint and add the **Loto Quest Tracker** component (the player's controller works too). It draws the compass, the current objective, the destination marker and the banners.
+
+## 3. Your first quest (4 minutes)
+
+<Steps>
+  <Step title="Create the asset">
+    Content Browser > **Miscellaneous > Data Asset > Loto Quest Definition**. Name it `DA_Quest_Gate`.
+  </Step>
+  <Step title="Fill it">
+    **Quest Id** (`Q01`), **Title**, **Description**, **Score**, and two **Objectives** in order:
+
+    | Objective Id | Type | Target Id | Text |
+    |---|---|---|---|
+    | `O1` | Reach Location | `Gate` | Go to the gate |
+    | `O2` | Interact | `Lever` | Pull the lever |
+  </Step>
+  <Step title="Start it">
+    In your level Blueprint's **Event BeginPlay**, call **Get Loto Quest Subsystem > Start Quest** with `DA_Quest_Gate`.
+  </Step>
+</Steps>
+
+<Note>
+  With a new-game system such as Loto Save & Menu, set **Project Settings > Game > Loto Quest & Map > Starting Quest** instead: every New Game starts it.
+</Note>
+
+## 4. Tell the world where things are (3 minutes)
+
+1. Drag a **Loto Quest Marker** to the gate and set its *Marker Id* to `Gate`: walking into it completes `O1`.
+2. On the lever actor add a **Loto Quest Target** component with Target Id `Lever` and a Prompt ("Pull the lever"). The player walks up and presses **E**, or your own interaction system calls its `Use`.
+3. For things to examine (a letter, a grave) drop a **Loto Quest Spot** and set its id and prompt.
+
+More in [Markers and Targets](/quest/markers-targets).
+
+## 5. Play (1 minute)
+
+The compass points at the gate with the distance, the objective shows at the top right, and the quest ends with a banner.
+
+| Key | Gamepad | What it does |
+|---|---|---|
+| E | X | Use the quest target in reach |
+| J | D-pad up | Open the menu on Missions |
+| Esc | Start | Open or close the menu |
+| Q / E | LB / RB | Previous / next page of the menu |
+
+Report anything else from Blueprint with **Report** (type, target id, amount): defeated enemies, won matches, collected items. See [Objectives](/quest/objectives).
+
+## Next
+
+| You want to... | Read |
+|---|---|
+| Chain quests, give a score, fill the menu's optional fields | [Quests](/quest/quests) |
+| Change the compass, the words or the colours | [HUD and Compass](/quest/hud-compass) |
+| Show a Map of your level in the menu | [Map Page](/quest/map-page) |
+| Teach the keys with tips shown once | [One-Time Tips](/quest/tips) |
+| Keep progress between sessions | [Saving](/quest/saving) |
+| Write many quests quickly | [Quest Editor](/quest/quest-editor), [Quests in a Spreadsheet](/quest/spreadsheet) |

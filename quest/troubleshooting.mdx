@@ -1,0 +1,105 @@
+---
+title: "Troubleshooting"
+description: "Symptoms, causes and fixes."
+---
+
+## Installing
+
+| Symptom | Cause and fix |
+|---|---|
+| "Missing modules... rebuild?" then the build fails | Visual Studio 2022 with the *Game development with C++* workload is needed for a zip install, also in a Blueprint-only project. |
+| The plugin's content is not in the Content Browser | Turn on **Settings > Show Plugin Content**. |
+| Errors about duplicate modules | The plugin is both in the engine and in the project's `Plugins` folder. Keep one copy. |
+| After an update the editor does not start | Delete the plugin's `Binaries` and `Intermediate` folders and rebuild. |
+
+## Quests and objectives
+
+| Symptom | Cause and fix |
+|---|---|
+| Nothing starts on Play | No quest was started: call **Start Quest**, or set *Starting Quest* and start a new game. |
+| *Starting Quest* is set but no quest starts | It starts on a new game: Loto Save & Menu's New Game, or your own call to **On New Game**. Opening a level directly does not start it. |
+| An objective does not complete | Its *Target Id* is not the *Marker Id*, the Quest Target id or an actor tag of the thing; or it is not the current objective (objectives advance in order). |
+| Using a character does not complete a "talk to" step | Its Quest Target has *Reports As* set to *Interact*. Set it to *Talk To*. |
+| Reporting the *Point At* id does nothing | Point At only guides the compass. Completion uses *Target Id*. |
+| A counted objective stays at 0 | Your game does not report it: call **Report** or **Report Actor** for defeated enemies, won matches and collected items. |
+| **Complete Objective** returns false | The quest is not active, the objective is already done, or a step before it that is not a "talk to" step is still open. |
+| A "collect" step completes at once | The items were already picked up: collected items count from before the step began. |
+
+To see where things stand, run `loto.Quest.List` in the console: it logs every quest and its current objective.
+
+## Using things
+
+| Symptom | Cause and fix |
+|---|---|
+| No prompt near a Quest Target | Its *Prompt* is empty, *Built In Use* is off, the player is farther than *Use Radius*, *Finished* is ticked, or *Only When Awaited* is on and no current objective asks for it. |
+| Two prompts answer the same key | Another system uses E too. Keep them apart, or untick *Built In Use* and call **Use** from your own interaction system. |
+| A herb or a dummy is used up before the quest | Tick *Only When Awaited* on its Quest Target. |
+
+## HUD and compass
+
+| Symptom | Cause and fix |
+|---|---|
+| No compass, no objective on screen | The **Loto Quest Tracker** is not on the possessed pawn or its controller; or *Show Compass* is off; or the camera is not on the player. |
+| The compass shows no destination | Nothing in the level has the objective's *Target Id* (or *Point At*); or every target with that id is *Finished* or hidden. |
+| No marker over the destination | The player is nearer than *Marker Hide Distance* (or *Marker Hide Distance Area* for a Quest Marker). |
+| The compass points at the wrong herb | It points at the nearest one still to do. Tick *Finished* on the ones already done, or hide them. |
+| North is wrong | Set *North Yaw* to the world direction your level calls north. |
+| A preset's colours do not change | *Use Legacy Colours* is ticked on that preset: it takes *Panel*, *Accent* and *Text* instead. |
+| A style set from Blueprint is gone after restarting | **Set Compass Style** lasts for the game session. Set *Compass Style* in Project Settings to keep it. |
+| **Save styles to project** fails | `DefaultGame.ini` is not writable. Make it writable (check it out), then save again. |
+
+## Player menu
+
+| Symptom | Cause and fix |
+|---|---|
+| The menu does not open | *Enable Player Menu* is off, the keys in *Menu Input* were emptied, or the game is already paused by another system: the menu does not open over a pause it did not make. |
+| Esc stops the play session in the editor | Esc is also the editor's own key for ending Play. Use **J** in the editor, or play in a standalone window. |
+| Esc opens two menus | Another menu of your game answers Esc too. Change *Menu Input > Toggle*, or the other menu's key. |
+| The game does not pause with the menu open | *Menu Pauses Game* is off. |
+| The words of the menu are not in my language | They are in English by default. Write your own in *Menu > Menu Texts*. |
+| A footer action is dimmed and its key does nothing | The action is disabled for the current selection: a completed mission cannot be followed, an unmeasured place has no map actions. |
+| My page does not appear | Its *Page Id* is empty (an empty id is ignored), or it was not registered on the local player's **Loto Menu Subsystem**. |
+| Opening or registering a page from a menu event does not work | Do not open or register a page from inside *On Open*, *On Close* or the menu events: do it on the next frame. |
+| My footer does not update | Call **Refresh Key Hints** after your actions change. |
+
+## Map
+
+| Symptom | Cause and fix |
+|---|---|
+| There is no Map tab | *Enable Map Page* is off and nothing called **Enable Map Page**. |
+| "No map for this level" | No asset is linked to the level: add its short name to *Level Maps*, or call **Set Level Map Override**. |
+| The Map asks to set its limits | *World Max* must be greater than *World Min* on both axes. |
+| A place is in the list but not on the plan | Its *Measured* is off. |
+| A shape is not drawn | It is not measured, or its *Place Id* names a missing or unmeasured place. |
+| A place is in the wrong spot | An actor with its *Actor Tag* gives the position; with none, *Fallback Position* is used. |
+| The Map works in the editor but not in the packaged game | Make sure the assets named in the settings are included when you package the game. |
+| "Show on the map" does nothing | There is no Map page: only **On Show On Map Requested** fires. |
+| The personal marker is not shown | It belongs to another level: it is kept but shown only in its own level. |
+
+## Tips
+
+| Symptom | Cause and fix |
+|---|---|
+| A tip does not show | It was already given once (run `loto.Quest.ForgetHints`), *Show Hints* is off, or the objective it belongs to is already behind the player. |
+| A tip shows the wrong key | Give *Keys* both a keyboard key and a gamepad button: the HUD shows the one of the device in use. |
+| A tip stays while the game is paused | *Hint Seconds* is game time: it waits while the game is paused. |
+
+## Saving
+
+| Symptom | Cause and fix |
+|---|---|
+| Progress is lost after loading with my own save system | Call **Export State** before saving and **Import State** after loading. |
+| The personal marker is gone after loading | The save had no marker in it: loading clears the marker. |
+| One-time tips come back in a new session | The tips given are part of the saved state: they need the same save. |
+
+## Quest Editor
+
+| Symptom | Cause and fix |
+|---|---|
+| A quest cannot be found by id or title | Save the asset once: it becomes searchable by id and title after that. Its asset name and path are always searchable. |
+| **Level ids** is empty | No actor of the open level has a tag, a Quest Target id or a Quest Marker id; unloaded World Partition cells are not included. |
+| A check warns about an id missing from the level | It is a warning: another level or game code may supply it. |
+
+## Still stuck
+
+See [Support](/support). Say which Unreal Engine version you use and what `loto.Quest.List` prints.

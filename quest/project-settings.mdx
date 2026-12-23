@@ -1,0 +1,61 @@
+---
+title: "Project Settings"
+description: "Generated from the code: every field of the plugin's Project Settings page."
+---
+
+Edit > Project Settings > Game > the page named below. Values are stored in your project's `Config/DefaultGame.ini`.
+
+### Loto Quest & Map (`ULotoQuestSettings`)
+
+| Field | Group | Type | Default | What it does |
+|---|---|---|---|---|
+| `bEnablePlayerMenu` | Menu | `bool` | `true` | The subsystem owns all menu input. Disable to retain the legacy tracker log. |
+| `bMenuPausesGame` | Menu | `bool` | `true` |  |
+| `MenuFrameWidget` | Menu | `TSoftClassPtr&lt;UUserWidget>` | - | Empty uses the built-in C++ frame. A subclass can replace its widget tree. |
+| `MissionsPageWidget` | Menu | `TSoftClassPtr&lt;UUserWidget>` | - | Empty uses the built-in C++ Missions page. |
+| `bEnableMapPlaceholder` | Menu | `bool` | `false` | Legacy empty Map tab; bEnableMapPage takes precedence and supplies the real page. |
+| `bGroupMissionsByPlace` | Menu | `bool` | `true` | The Missions page lists the active quests that have a Place Id under the name of their place. |
+| `bEnableReputationPage` | Menu\|Reputation | `bool` | `false` | Adds the Reputation page to the menu, between Missions and Map: every reputation with its tier and a bar. |
+| `ReputationPageWidget` | Menu\|Reputation | `TSoftClassPtr&lt;UUserWidget>` | - | Empty uses the built-in page; set a child of Loto Reputation Page Widget to draw your own. |
+| `bEnableMapPage` | Menu\|Map | `bool` | `false` |  |
+| `MapPageWidget` | Menu\|Map | `TSoftClassPtr&lt;UUserWidget>` | - | Empty uses Loto Quest Map Page Widget. The Map id remains replaceable with RegisterPage. |
+| `LevelMaps` | Menu\|Map | `TMap<FName, TSoftObjectPtr&lt;ULotoQuestMapData>>` | - | Short level name (without PIE prefix) -> data asset. No wildcard/fabricated fallback map. |
+| `MapMarkerKeys` | Menu\|Map | `TArray&lt;FKey>` | `{ EKeys::F, EKeys::Gamepad_FaceButton_Left }` |  |
+| `MapDestinationKeys` | Menu\|Map | `TArray&lt;FKey>` | `{ EKeys::M, EKeys::Gamepad_FaceButton_Top }` |  |
+| `MenuInput` | Menu | `FLoto` | - |  |
+| `MenuStyle` | Menu | `FLotoQuest` | - |  |
+| `MenuVariant` | Menu | `ELotoQuest` | `ELotoQuestMenuVariant::BronzeEngraved` | MenuStyle remains the editable bronze style, preserving existing project overrides. |
+| `TabulaPapyrusStyle` | Menu | `FLotoQuestMenuStyle` | `FLotoQuestMenuStyle::MakePreset(ELotoQuestMenuVariant::Tabul` |  |
+| `MenuTexts` | Menu | `FLotoQuest` | - |  |
+| `MenuHeaderImage` | Menu | `TSoftObjectPtr<UTexture2D>` | - | Header is empty unless the customer supplies an image or text. |
+| `MenuHeaderName` | Menu | `FText` | - |  |
+| `MenuHeaderSubtitle` | Menu | `FText` | - |  |
+| `MenuZOrder` | Menu | `int32` | `100` |  |
+| `CompassStyle` | Compass | `ELotoQuest` | `ELotoQuestCompassStyle::Classic` |  |
+| `ClassicStyle` | Compass | `FLotoQuestCompassAppearance` | `FLotoQuestCompassAppearance::Preset(ELotoQuestCompassStyle::` |  |
+| `RomanStyle` | Compass | `FLotoQuestCompassAppearance` | `FLotoQuestCompassAppearance::Preset(ELotoQuestCompassStyle::` |  |
+| `MinimalStyle` | Compass | `FLotoQuestCompassAppearance` | `FLotoQuestCompassAppearance::Preset(ELotoQuestCompassStyle::` |  |
+| `RibbonStyle` | Compass | `FLotoQuestCompassAppearance` | `FLotoQuestCompassAppearance::Preset(ELotoQuestCompassStyle::` |  |
+| `DotsStyle` | Compass | `FLotoQuestCompassAppearance` | `FLotoQuestCompassAppearance::Preset(ELotoQuestCompassStyle::` |  |
+| `ArrowStyle` | Compass | `FLotoQuestCompassAppearance` | `FLotoQuestCompassAppearance::Preset(ELotoQuestCompassStyle::` |  |
+| `Texts` | Quests | `FLotoQuest` | - |  |
+| `StartingQuest` | Quests | `TSoftObjectPtr&lt;ULotoQuestDefinition>` | - | Started by every new game (Loto Save & Menu's New Game, or any system broadcasting the new-game hook). |
+| `Reputations` | Quests | `TArray<TSoftObjectPtr<class ULotoQuestReputation>>` | - | The factions and places the player has a reputation with, in the order the Reputation page lists them. |
+| `bBuiltInUse` | Quests | `bool` | `true` | Quest targets with a prompt are used by walking up and pressing a Use key. Untick when another interaction system calls Use. |
+| `UseKeys` | Quests | `TArray&lt;FKey>` | `{ EKeys::E, EKeys::Gamepad_FaceButton_Left }` |  |
+| `LogKeys` | Quests | `TArray&lt;FKey>` | `{ EKeys::J, EKeys::Gamepad_DPad_Up }` | Keys that open and close the quest log. The gamepad's View button is left free for your own screens. |
+| `LogCloseKeys` | Quests | `TArray&lt;FKey>` | `{ EKeys::Escape, EKeys::Gamepad_FaceButton_Right }` | Also close the open log. |
+| `LogScrollUpKeys` | Quests | `TArray&lt;FKey>` | `{ EKeys::Up, EKeys::PageUp, EKeys::MouseScrollUp, EKeys::Gam` | Scroll the open log, held or pressed (the mouse wheel too). |
+| `LogScrollDownKeys` | Quests | `TArray&lt;FKey>` | `{ EKeys::Down, EKeys::PageDown, EKeys::MouseScrollDown, EKey` |  |
+| `bLogPausesGame` | Quests | `bool` | `true` | The game stops while the log is open, so the sticks and buttons scroll and close it instead of moving the player. |
+| `bShowCompass` | Quests | `bool` | `true` | The compass and the destination marker. |
+| `NorthYaw` | Quests | `float` | `0.f` | World direction the compass calls north (degrees of yaw; 0 = +X). |
+| `MarkerAboveTarget` | Compass | `float` | `25.f` | Space above the top of an object or character for the world marker, in cm. |
+| `MarkerHeight` | Compass | `float` | `180.f` | World marker height above a place or a position without an actor, in cm. |
+| `MarkerHideDistance` | Compass | `float` | `150.f` | Hide an object's or character's world marker at or below this distance from its position, in cm. |
+| `MarkerHideDistanceArea` | Compass | `float` | `400.f` | Hide a Quest Marker's world marker at or below this distance from the area's position, in cm. |
+| `bShowHints` | Hints | `bool` | `true` | One-time tips (objective hints, Hint Zones, Show Hint) on the quest HUD. |
+| `HintSeconds` | Hints | `float` | `6.f` | How long a tip stays on screen (game time: it waits while the game is paused). |
+| `Accent` | Quests | `FLinearColor` | `FLinearColor(0.95f, 0.78f, 0.42f, 1.f)` |  |
+| `Text` | Quests | `FLinearColor` | `FLinearColor(0.92f, 0.88f, 0.8f, 1.f)` |  |
+| `Panel` | Quests | `FLinearColor` | `FLinearColor(0.03f, 0.025f, 0.02f, 0.78f)` |  |

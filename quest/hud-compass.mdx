@@ -1,0 +1,101 @@
+---
+title: "HUD and Compass"
+description: "The tracker, the compass and its six styles, the marker over the destination, and the announcements."
+---
+
+Add the **Loto Quest Tracker** component to your player character (or its controller). It shows the quest HUD, built in code:
+
+<Frame caption="The compass, the objective and the marker over the destination.">
+  <img src="/images/quest/compass.jpg" alt="Compass and objective tracker in play" />
+</Frame>
+
+| Part | What it shows |
+|---|---|
+| Compass | The directions, and the destination's direction and distance. |
+| Tracker | The current objective of the followed quest at the top right, with its count. |
+| World marker | A marker floating over the destination. |
+| Announcements | Banners for a new quest and for a completed quest, with the points gained. |
+| Tips | [One-time tips](/quest/tips), low in the middle of the screen. |
+
+The HUD hides itself while the camera is not on the player: title screens, dialogue shots, cutscenes.
+
+## The tracker component
+
+| Field or node | What it does |
+|---|---|
+| **HUD Class** | The HUD to show. Any subclass of **Loto Quest HUD Widget** works: subclass it for a different look. |
+| **HUD Z Order** | 5 by default. |
+| **Get HUD** | The HUD widget. |
+| **Toggle Log** | Opens or closes the quest log; with the [player menu](/quest/player-menu) on, it opens the menu instead. |
+
+## General settings
+
+In **Project Settings > Game > Loto Quest & Map**, group *Quests*:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Show Compass** | On | The compass and the destination marker. |
+| **North Yaw** | 0 | The world direction the compass calls north, in degrees of yaw (0 = +X). |
+| **Texts** | English | Every word of the HUD and the log: "NEW QUEST", "QUEST COMPLETED", the points line, the log title, the distance, the eight compass letters. |
+| **Accent**, **Text**, **Panel** | - | The three colours of the HUD. The Classic compass uses them while *Use Legacy Colours* is ticked. |
+
+## The marker over the world
+
+Group *Compass*. All distances are in centimetres.
+
+| Setting | Default | What it controls |
+|---|---|---|
+| **Marker Above Target** | 25 | Space above the top of an object's or character's bounds. |
+| **Marker Height** | 180 | Height above a Loto Quest Marker's position, independent of its area size, or above a destination with no actor. |
+| **Marker Hide Distance** | 150 | Hides an object's or character's world marker at or below this distance from the player to the actor's position. |
+| **Marker Hide Distance Area** | 400 | Hides a Loto Quest Marker's world marker at or below this distance from the player to the area's position. |
+
+- The compass direction and distance still use the destination itself, not the raised marker.
+- An actor without usable bounds uses its position plus *Marker Above Target*. A missing destination shows no marker.
+- The hide distance follows the kind of destination, also when **Point At** names it.
+
+## Compass styles
+
+Group *Compass* offers six independent, editable presets. **Compass Style** picks the one in use; **Classic** is the default.
+
+| Style | Starting look | Marker |
+|---|---|---|
+| Classic | A 640 x 30 bar with letters and distance; no ticks or pulse | Diamond |
+| Roman | Dark red and gold, taller bar and long ticks | Star |
+| Minimal | Transparent compact bar, white marker, no ticks | Ring |
+| Ribbon | Wide blue ribbon and cyan marker | Pin |
+| Dots | Small green bar, ticks without letters, pulse | Circle |
+| Arrow | Violet bar and pulsing directional marker | Chevron |
+
+Each preset stores:
+
+| Group | Values |
+|---|---|
+| Colours | Bar, ticks, letters, north, marker, distance. *Use Legacy Colours*. |
+| Layout | Bar width, height and opacity; letters on or off and their sizes; ticks on or off, their height and thickness. |
+| Marker | Shape (Diamond, Circle, Chevron, Pin, Star, Ring), size on the compass (11 in Classic) and in the world (14 in Classic), pulse, distance text and its size. |
+| Personal marker | Its own shape, colour and size: see [Personal Marker](/quest/personal-marker). |
+
+Markers and ticks are drawn in code, with no textures.
+
+<Note>
+  **Use Legacy Colours** makes a preset take the *Panel*, *Accent* and *Text* colours of the Quests group. Untick it to edit the preset's own colours.
+</Note>
+
+### Preview and save
+
+The [Loto Quest Editor](/quest/quest-editor)'s third tab, **Compass & Marker**, shows the selected preset with a live sample bar and world marker. **Reset preset** resets only that preset; **Save styles to project** writes the settings to `DefaultGame.ini`.
+
+### Changing the style while playing
+
+Get the **Loto Quest Subsystem**, then:
+
+| Node | Does |
+|---|---|
+| **Set Compass Style** | Changes the style for this game session. It takes effect on the next HUD tick and does not change project defaults or quest saves. |
+| **Get Compass Style** | The style in use. |
+| **Get Active Compass Appearance** | The resolved values of the style in use. |
+
+## A HUD of your own
+
+Subclass **Loto Quest HUD Widget** and set it as the tracker's *HUD Class*. For a HUD built from scratch, the Loto Quest Subsystem gives everything the built-in one shows: **Get Tracked Objective Text**, **Get Tracked Destination**, **Get Tracked Marker Location**, **Get Tracked Marker Hide Distance**, **Get Total Score**, the quest events, and the tip queue described in [One-Time Tips](/quest/tips).

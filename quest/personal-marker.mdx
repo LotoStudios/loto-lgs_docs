@@ -1,0 +1,48 @@
+---
+title: "Personal Marker"
+description: "One marker the player puts on a place, shown on the compass and the Map apart from the quest's destination, and saved."
+---
+
+The personal marker is a destination the player chooses. There is one, and it is independent of the followed quest: it does not replace the quest's destination.
+
+## What the player sees
+
+| Where | What |
+|---|---|
+| [Map page](/quest/map-page) | **Enter / A** follows the selected place with the marker; **F / X** puts it there or removes it. |
+| Compass | The marker is shown apart from the quest's destination, with its own shape and colour, even with no active quest. |
+| Over the world | Nothing: the marker floating over the world remains the quest's. |
+
+## Its look
+
+Each [compass style](/quest/hud-compass#compass-styles) has three values for it, group *Personal Marker*:
+
+| Value | Default |
+|---|---|
+| **Personal Marker Shape** | Ring |
+| **Personal Marker Colour** | Light blue |
+| **Personal Marker Size** | 13 |
+
+The Map uses the same shape and colour. They stay independent of the quest marker, also when *Use Legacy Colours* is ticked.
+
+## From Blueprint
+
+On the **Loto Quest Subsystem**:
+
+| Node or event | Does |
+|---|---|
+| **Set Personal Marker** (Location) | Sets the marker. It does not change the tracked quest. A value that is not a finite number is ignored. |
+| **Clear Personal Marker** | Removes it. |
+| **Has Personal Marker** | Whether there is one. |
+| **Get Personal Marker** | Its location. False in a different level. |
+| **On Personal Marker Changed** | An event with no parameters: read the data with **Get Personal Marker**. |
+
+Setting the same position, or clearing when there is none, does not repeat the event. A reset and a load do notify.
+
+## Levels
+
+The marker stores its position and the short name of its level. In another level it is kept but not shown.
+
+## Saving
+
+The marker is saved with the quest progress: see [Saving](/quest/saving). Saves made without a marker still load; loading one clears the marker instead of keeping the current one.

@@ -1,0 +1,18 @@
+---
+title: "Console Commands"
+description: "Generated from the code: every console command of the plugin."
+---
+
+Open the console in Play (the ` key) and type the command. *First player* = the local player's pawn.
+
+| Command | Kind | Module | What it does |
+|---|---|---|---|
+| `loto.Quest.ForgetHints` | command | LotoQuest | Every one-time tip can show again. |
+| `loto.Quest.List` | command | LotoQuest | Logs every quest and its current objective. |
+| `loto.Quest.Log` | command | LotoQuest | Opens or closes the quest log of the first player. |
+| `loto.Quest.MenuVariant` | command | LotoQuest | Preview BronzeEngraved, TabulaPapyrus or Reset; no config writes. |
+| `loto.Quest.Report` | command | LotoQuest | Reports progress: loto.Quest.Report <ReachLocation\|Interact\|TalkTo\|WinMatch\|DefeatEnemies\|CollectItem\|Custom> &lt;TargetId> [Amount] |
+| `loto.Quest.Start` | command | LotoQuest | Starts the quest with this id: loto.Quest.Start Q01 |
+| `loto.QuestDemo.MapCheck` | command | LotoQuestDemo | Drives the Map page with gamepad buttons and the mouse, checks each step, one screenshot per step. 'quit' closes the game after. |
+| `loto.QuestDemo.SaveCheck` | command | LotoQuestDemo | write: makes progress and writes a new save, an old (1.0) save and a Save Game slot. read (next run): loads them and checks. 'quit' closes the game after. |
+| `loto.QuestDemo.Walk` | command | LotoQuestDemo | Plays the Loto Quest demo by itself, following the compass, with a screenshot per step. 'quit' closes the game after. |

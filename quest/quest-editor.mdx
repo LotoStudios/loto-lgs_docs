@@ -1,0 +1,67 @@
+---
+title: "Quest Editor"
+description: "The Loto Quest Editor window: list, create, edit and check quests, and preview the compass styles."
+---
+
+Open **Tools > Loto Quest Editor** (in the *Loto Studios* section), or right-click a quest definition in the Content Browser and choose **Open in Loto Quest Editor**. It is a dockable window with three tabs: **Quest & Objectives**, **Checks** and **Compass & Marker**.
+
+<Frame caption="The Loto Quest Editor window.">
+  <img src="/images/quest/quest-editor.jpg" alt="Loto Quest Editor" />
+</Frame>
+
+The window edits the original Data Assets. It does not keep a separate quest database.
+
+## The quest list
+
+- Search by asset name, quest id, title or path.
+- Filter project quests, plugin quests or all quests.
+- Opening the window does not load quest assets: the list reads the Asset Registry.
+
+<Note>
+  An existing asset becomes searchable by id and title once it has been saved again. Before that, its asset name and path are searchable.
+</Note>
+
+| Button | Does |
+|---|---|
+| **New** | Asks for a folder and an asset name, used as the initial quest id. |
+| **Duplicate** | Asks for a new name and uses it as the copy's id. |
+| **Save quests** | Saves the loaded quest assets that changed, with the standard checkout and save flow. |
+| **Delete...** | Uses Unreal's confirmation and reference checks; it does not force deletion. |
+| **Open in Content Browser** | Locates the selected asset. |
+| **Refresh** | Updates the list. |
+
+## Quest & Objectives
+
+All the fields of a [quest](/quest/quests) are editable here: id, title, description, score, objectives and Next Quest.
+
+- Expand **Objectives** to add steps. Each step has **Up**, **Down**, **Duplicate** and **Remove**.
+- **Target Id** and **Point At** accept typed ids or **Level ids**: the actor tags, Quest Target ids and Quest Marker ids of the level now open in the editor. Unloaded World Partition cells are not included.
+- The selected quest's **Next Quest** chain appears above its details.
+- Edits and the ordering of objectives use the editor's undo and redo shortcuts.
+
+## Checks
+
+**Check all quests** loads the definitions and looks for:
+
+| Problem | Kind |
+|---|---|
+| Repeated quest ids or objective ids | Error |
+| Empty ids | Error |
+| Broken Next Quest links, loops in the chain | Error |
+| Missing targets, counts below one | Error |
+| An id that is not in the open level | Warning: another level or game code may supply it |
+
+Fight objectives with an empty target or `Any` are allowed. Click a problem to open its quest. A check can be cancelled while assets load.
+
+Only selecting a quest (and following its chain) or running the check loads definitions.
+
+## Compass & Marker
+
+The third tab shows the selected [compass style](/quest/hud-compass#compass-styles) with a live sample bar and world marker.
+
+| Button | Does |
+|---|---|
+| **Reset preset** | Resets only that preset. Supports undo. |
+| **Save styles to project** | Writes the settings to `DefaultGame.ini`. The file must be writable. |
+
+The sample draws markers and ticks exactly as the HUD does. How the marker sits over the world and when it hides by distance are seen in play, not in this sample.

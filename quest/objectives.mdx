@@ -1,0 +1,75 @@
+---
+title: "Objectives"
+description: "The seven objective types, when each one completes and who reports it."
+---
+
+An objective is one step of a quest. Objectives advance in order; **Count** sets how many reports an objective needs.
+
+<Frame caption="Objectives advance in order and show on screen.">
+  <img src="/images/quest/objectives.jpg" alt="Objectives on screen" />
+</Frame>
+
+## The types
+
+| Type | Completes when | Reported by |
+|---|---|---|
+| **Reach Location** | The player enters the area of the Quest Marker whose id is Target Id | The marker, by itself |
+| **Interact** | The player uses the actor with that id (a lever, a bed, a station) | Its Quest Target: the built-in use key, or your `Use` call |
+| **Talk To** | The player talks to the character with that id | Its Quest Target, or your dialogue system |
+| **Win Match** | A match or challenge is won (Target Id = the arena's id, or *Any*) | Your game: **Report** / **Report Actor** |
+| **Defeat Enemies** | *Count* enemies are down (Target Id = a kind; empty or *Any* = any enemy) | Your game |
+| **Collect Item** | *Count* items with that id enter the inventory | Your game |
+| **Custom** | Anything else | Your game, by name |
+
+The first three need no node if you use the plugin's own [markers and targets](/quest/markers-targets). The last four are things only your game knows: it tells the quest system with one node.
+
+## Reporting from your game
+
+Both nodes are on the **Loto Quest Subsystem**.
+
+| Node | Does |
+|---|---|
+| **Report** (Type, Target Id, Amount) | Something happened: objectives of this type and target advance. Amount is 1 by default. |
+| **Report Actor** (Type, Actor, Amount) | Something happened to an actor: objectives aimed at any of its quest ids advance, each once. The actor's quest ids are its Loto Quest Target id and its **actor tags**. |
+| **Complete Objective** (Quest Id, Objective Id) | Completes an objective by name, from a dialogue line, a script or a cutscene. It also completes "talk to" steps still open before it. False when the quest is not active, the objective is already done, or another kind of step before it is still open. |
+
+Examples:
+
+| In your game | Node |
+|---|---|
+| An enemy dies | **Report Actor** (Defeat Enemies, the enemy). Give the enemy a Quest Target id or an actor tag such as `Wolf`. |
+| The player wins in the arena | **Report** (Win Match, `Arena01`) |
+| An item enters the inventory | **Report** (Collect Item, `Herb`, 1) |
+| A puzzle is solved | **Report** (Custom, `PuzzleSolved`) |
+
+From the console: `loto.Quest.Report CollectItem Herb 3`. The type is one of `ReachLocation`, `Interact`, `TalkTo`, `WinMatch`, `DefeatEnemies`, `CollectItem`, `Custom`.
+
+## Items collected early
+
+A "collect" objective also counts the items picked up before it became the current objective, or before the quest started. As soon as its turn comes it completes and the quest moves to the next step. What was collected is saved with the quests.
+
+## Point At: where the compass points
+
+**Point At** names a Quest Target, an actor tag or a Quest Marker to guide the compass and the world marker. It is optional for every objective type: empty uses Target Id.
+
+- For a **Custom** objective, set Point At to show the player where to go.
+- Completion still uses Target Id. Reporting the Point At id does not complete the objective.
+
+## Words filled in by the game
+
+An objective's text can contain a token in braces, which your game fills in:
+
+| Node | Does |
+|---|---|
+| **Set Text Token** (Name, Value) | `{Name}` in an objective's text becomes Value. Written as `Take the bowl ({Interact})`, the objective shows the key your game passes: E on the keyboard, A on the gamepad. A token that is not set stays as written. |
+| **Fill Text Tokens** (Text) | Returns a text with the tokens filled in, for your own widgets. |
+| **Set Objective Note** (Text) | A short note shown after the followed objective, for example a key and a counter: `[F] 1/2`. Empty = none. The tracker refreshes at once. |
+| **Get Objective Note** | The note now set. |
+
+## Tips on an objective
+
+Fill **Hint** and **Hint Keys** on an objective to show a tip the first time it becomes current. See [One-Time Tips](/quest/tips).
+
+## Which objective is the player on
+
+**Get Current Objective Id** (Quest Id) returns the objective the player is on, or None when the quest is not running. Use it for game systems that change what happens at one step. **Is Awaiting** (Type, Actor) tells whether an active quest's current objective of that type names the actor by one of its quest ids (*Any* does not count).

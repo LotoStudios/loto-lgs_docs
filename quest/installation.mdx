@@ -1,0 +1,92 @@
+---
+title: "Installation"
+description: "Install Loto Quest & Map from Fab or from a zip, and update it later."
+---
+
+## Requirements
+
+| | |
+|---|---|
+| Unreal Engine | 5.8 or 5.9 |
+| Platform | Windows (Win64) |
+| Visual Studio 2022 | Only if the editor asks to rebuild the plugin (zip install): *Game development with C++* workload, also in a Blueprint-only project |
+
+## Engine plugin it turns on
+
+| Engine plugin | Needed by |
+|---|---|
+| Enhanced Input | The demo character |
+
+It ships with the engine and is turned on automatically. No other Loto plugin and no third-party plugin is required.
+
+## Modules
+
+| Module | Type | What it is |
+|---|---|---|
+| `LotoQuest` | Runtime | Quests, markers, HUD, player menu, Map, tips, saving |
+| `LotoQuestEditor` | Editor | The [Loto Quest Editor](/quest/quest-editor) window |
+| `LotoQuestDemoBase`, `LotoQuestDemo` | Runtime | The optional [demo](/quest/demo-map) |
+
+## Install from Fab
+
+<Steps>
+  <Step title="Install to the engine">
+    In the Epic Games Launcher open **Fab Library**, find **Loto Quest & Map** and choose **Install to Engine** (5.8 or 5.9).
+  </Step>
+  <Step title="Enable it">
+    In your project open **Edit > Plugins**, search **Loto**, tick **Loto Quest & Map** and restart the editor.
+  </Step>
+  <Step title="Try the demo">
+    Open `Content/Demo/Maps/L_LotoQuest_Demo` in the plugin's content and press Play. See [Demo Map](/quest/demo-map).
+  </Step>
+</Steps>
+
+## Install from a zip into an existing project
+
+Nothing of your project is changed: the plugin adds its own folder.
+
+<Steps>
+  <Step title="Close the editor" />
+  <Step title="Copy the folder">
+    Unzip and copy the `LotoQuest` folder into your project's `Plugins` folder (create `Plugins` beside the `.uproject` if it is missing). You should end with `YourProject/Plugins/LotoQuest/LotoQuest.uplugin`.
+  </Step>
+  <Step title="Open the project and rebuild">
+    The editor says the plugin's modules are missing and asks to rebuild them: answer **Yes**.
+  </Step>
+  <Step title="Check it is enabled">
+    **Edit > Plugins**, search **Loto**: **Loto Quest & Map** is ticked.
+  </Step>
+</Steps>
+
+<Note>
+  Plugin content is hidden in the Content Browser until you turn on **Settings > Show Plugin Content**.
+</Note>
+
+<Warning>
+  Keep one copy only: either in the engine (launcher install) or in the project's `Plugins` folder, not both.
+</Warning>
+
+## What you get after enabling it
+
+| Where | What |
+|---|---|
+| Place Actors, search "Loto" | **Loto Quest Marker**, **Loto Quest Spot**, **Loto Quest Hint Zone** |
+| Add Component | **Loto Quest Tracker**, **Loto Quest Target** |
+| Content Browser > Miscellaneous > Data Asset | **Loto Quest Definition**, **Loto Quest Map** |
+| Project Settings > Game | The **Loto Quest & Map** page |
+| Tools menu, *Loto Studios* section | **Loto Quest Editor** |
+| Plugin content | `Content/Blueprints` (three ready-made Blueprints) and `Content/Demo` |
+
+## Updating the plugin
+
+| Installed from | How to update |
+|---|---|
+| Fab / launcher | Update it from the launcher's library, then open the project. |
+| Zip in the project | Close the editor, replace the `LotoQuest` folder, delete its `Binaries` and `Intermediate` folders, open the project and rebuild. |
+
+Before you update:
+
+1. Back up your project (or commit it to source control).
+2. Keep your changes in **your own copies**. A Blueprint or a Data Asset you edited inside the plugin's folder is overwritten by an update: duplicate the ready-made Blueprints and the demo's Map asset into your `Content` folder first.
+3. Your Project Settings are stored in your project's `Config/DefaultGame.ini` and are kept.
+4. Read the [Changelog](/quest/changelog).

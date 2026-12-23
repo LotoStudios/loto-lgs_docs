@@ -1,0 +1,73 @@
+---
+title: "Quest & Map"
+description: "Quests as data, a compass that points where to go, an objective tracker, a tabbed player menu with Missions and Map, for single-player Unreal Engine games."
+---
+
+Loto Quest & Map gives a single-player project quests written as data, and everything the player needs to follow them: a compass with direction and distance, the current objective on screen, a marker over the destination, banners for new and completed quests, and a tabbed menu with a Missions page and an optional Map page.
+
+<Frame caption="Loto Quest & Map in the demo level.">
+  <img src="/images/quest/cover.jpg" alt="Loto Quest and Map" />
+</Frame>
+
+There are no widget assets to set up. The HUD and the menu are built in code and restyled from Project Settings; the only content is three ready-made Blueprints and the optional demo.
+
+## What is in it
+
+| Piece | What it does |
+|---|---|
+| Quest definitions | One Data Asset per quest: id, title, description, score and objectives done in order. **Next Quest** chains quests. See [Quests](/quest/quests). |
+| Objectives | Seven types: reach a location, interact, talk to, win a match, defeat enemies, collect items, custom. See [Objectives](/quest/objectives). |
+| Markers and targets | **Loto Quest Marker** for places, the **Loto Quest Target** component for actors, **Loto Quest Spot** for things to examine. See [Markers and Targets](/quest/markers-targets). |
+| Compass and tracker | The **Loto Quest Tracker** component draws the compass, the current objective, the destination marker and the banners. Six editable compass styles. See [HUD and Compass](/quest/hud-compass). |
+| Player menu | A tabbed menu, on by default: [Missions](/quest/missions-page) and, when you turn it on, a [Map](/quest/map-page) you describe in a Data Asset. Your own pages can be added. Two looks. |
+| Personal marker | One marker the player puts on the map, shown on the compass apart from the quest's destination and saved with the progress. See [Personal Marker](/quest/personal-marker). |
+| Loto Quest Editor | A dockable editor window to list, create, edit and check quests, and to preview the compass styles. See [Quest Editor](/quest/quest-editor). |
+| Spreadsheet import | A Python script turns a CSV, one row per objective, into quest assets. See [Quests in a Spreadsheet](/quest/spreadsheet). |
+| One-time tips | Tips with the key of the device in hand, shown only the first time: on an objective, in a zone, or from Blueprint. See [One-Time Tips](/quest/tips). |
+| Saving | Progress, score, tips given and the personal marker are saved by Loto Save & Menu with no setup, or by any save system through two nodes. See [Saving](/quest/saving). |
+| Demo | A level with two quests that use every kind of objective, and a Map of the level. See [Demo Map](/quest/demo-map). |
+
+## At a glance
+
+| | |
+|---|---|
+| Plugin version | **1.0.0** (first release): [Update History](/quest/changelog) |
+| Engine | Unreal Engine 5.8 and 5.9 |
+| Platform | Windows (Win64). Other platforms are not tested. |
+| Game type | Single-player. Nothing is replicated. |
+| Code | Full C++ source; everyday use needs Data Assets and Blueprint only |
+| Modules | `LotoQuest` (Runtime), `LotoQuestEditor` (Editor), `LotoQuestDemoBase` and `LotoQuestDemo` (Runtime, the optional demo) |
+| Dependencies | Enhanced Input (engine plugin, turned on automatically). No other Loto plugin, no third-party plugin |
+
+This documentation is written for version 1.0.0 and is updated with every plugin version.
+
+Read [Known Limitations](/quest/known-limitations) before you plan around multiplayer, quests that can fail, or a map drawn automatically from the level.
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/quest/installation">
+    From Fab or from a zip, into a new or existing project.
+  </Card>
+  <Card title="Quick Start" icon="rocket" href="/quest/quick-start">
+    Ten minutes from install to a quest the compass points at.
+  </Card>
+  <Card title="Demo Map" icon="door-open" href="/quest/demo-map">
+    Press Play and finish two quests.
+  </Card>
+  <Card title="Objectives" icon="list-check" href="/quest/objectives">
+    The seven types and who reports each one.
+  </Card>
+  <Card title="Player Menu" icon="table-columns" href="/quest/player-menu">
+    Missions, Map, your own pages and the default controls.
+  </Card>
+  <Card title="Map Page" icon="map" href="/quest/map-page">
+    Describe a level in a Data Asset and show it in the menu.
+  </Card>
+  <Card title="Saving" icon="floppy-disk" href="/quest/saving">
+    With Loto Save & Menu, or with any save system.
+  </Card>
+  <Card title="Known Limitations" icon="triangle-exclamation" href="/quest/known-limitations">
+    What is not supported.
+  </Card>
+</CardGroup>

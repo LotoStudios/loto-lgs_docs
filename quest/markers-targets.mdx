@@ -1,0 +1,91 @@
+---
+title: "Markers and Targets"
+description: "Tell the world where things are: Quest Marker for places, Quest Target for actors, Quest Spot for things to examine."
+---
+
+An objective names a **Target Id**. Three pieces give that id to something in the level; the compass then points at it and the objective completes there.
+
+| Piece | Use it for | Completes |
+|---|---|---|
+| **Loto Quest Marker** (actor) | A place: "go to the gate" | *Reach Location*, when the player walks into its area |
+| **Loto Quest Target** (component) | Any actor the player uses or talks to | *Interact* or *Talk To*, when it is used |
+| **Loto Quest Spot** (actor) | Something to examine: a letter, a grave, notches on a wall | *Interact*, when the player uses it |
+| Actor tags | Any actor your game reports with **Report Actor** | Whatever type your game reports |
+
+## Loto Quest Marker
+
+Drag it into the level and set its fields.
+
+| Field | What it is |
+|---|---|
+| **Marker Id** | The id objectives use as Target Id. |
+| **Display Name** | The name of the place. |
+| **Area** | A sphere: size it to the place. Walking into it completes the objective. |
+
+## Loto Quest Target
+
+Add the component to any actor: a lever, a door, a character.
+
+| Field | Default | What it does |
+|---|---|---|
+| **Target Id** | - | The id objectives use. |
+| **Reports As** | Interact | What using the owner counts as: *Interact* for things, *Talk To* for characters. |
+| **Prompt** | - | When set, the owner can be used just for the quest: "Read the notches", "Talk". |
+| **Only When Awaited** | off | Usable only while an active quest's current objective asks for it (a herb to pick, a dummy to strike), so nothing is used up before it counts. |
+| **Finished** | off | Nothing more to do here (a dummy down, a lever pulled): it cannot be used, and the compass points at the nearest other target with the same id. |
+| **Use Radius** | 200 | How close the player must stand to use it with the built-in Use key, in cm. |
+
+| Node or event | Does |
+|---|---|
+| **Use** (User) | Counts for the objectives aimed at this target, as *Reports As*. |
+| **Can Use** (User) | Whether it can be used now. |
+| **Get Use Prompt** | The prompt text. |
+| **On Used** | After a use: play an animation, open a door. |
+
+### The built-in Use key
+
+A Quest Target with a Prompt can be used with no setup: the nearest one in reach shows its prompt at the bottom of the screen and the Use key uses it.
+
+| Setting (Project Settings > Game > Loto Quest & Map) | Default |
+|---|---|
+| **Built In Use** | On |
+| **Use Keys** | E, gamepad X |
+
+### With your own interaction system
+
+Untick **Built In Use** and call **Use** on the Quest Target from your system. Your game can also skip the component and call **Report Actor**, which reads the actor's Quest Target id or its actor tags.
+
+## Loto Quest Spot
+
+An actor made for things to look at. Drop it in the level, then set the id and the prompt on its **Quest Target**. It has an optional mesh (what the player looks at) and a **Use Area** (where the player can use it from).
+
+## Many things with one id
+
+Three herbs, five wolves: give them the same id.
+
+- The compass points at the **nearest one still to do**.
+- A Quest Target with *Finished* ticked, or a hidden actor, no longer counts as a destination.
+- *Only When Awaited* keeps a target from being used before a quest asks for it.
+
+Set the objective's **Count** to the number needed.
+
+## Ready-made Blueprints
+
+In the plugin's `Content/Blueprints`:
+
+| Blueprint | What it is |
+|---|---|
+| `BP_LotoQuest_Marker` | A Quest Marker |
+| `BP_LotoQuest_Spot` | A Quest Spot |
+| `BP_LotoQuest_HintZone` | A zone that shows a [tip](/quest/tips) |
+
+Drag them into a level, or duplicate them into your own Content to make your own.
+
+## Finding quest actors from Blueprint
+
+| Node | Returns |
+|---|---|
+| **Get Quest Ids** (Actor) | The ids objectives can use for the actor: its Quest Target id and its actor tags. |
+| **Find Quest Actor** (Id) | The quest marker, or the actor with this quest id, in the world. |
+| **Find Nearest Quest Actor** (Id, From) | The quest marker with this id, else the nearest actor with this id that is still to do. It is what the compass points at when several things share an id. |
+| **Is Quest Actor Done** (Actor) | Hidden, being destroyed, or its Quest Target *Finished*. |

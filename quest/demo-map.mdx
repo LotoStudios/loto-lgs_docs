@@ -1,0 +1,60 @@
+---
+title: "Demo Map"
+description: "A level with two quests that use every kind of objective, and a Map of the level."
+---
+
+Open `Content/Demo/Maps/L_LotoQuest_Demo` in the plugin's content (turn on **Settings > Show Plugin Content** in the Content Browser), then press Play. Every Play starts from scratch: no quest, no tip shown yet, and the demo Game Mode gives the first quest.
+
+Keys: WASD / left stick move, mouse / right stick look, Space / A jump, **E / X** use the thing in reach, **J / D-pad up** open the menu on Missions.
+
+## The two quests
+
+The quests are `DA_LotoQuestDemo_Coin` and `DA_LotoQuestDemo_Yard`, in `Content/Demo/Quests`. Together they use every kind of objective:
+
+| Step | Objective type |
+|---|---|
+| Pick up a coin | Collect Item |
+| Walk into the mess hall | Reach Location |
+| Talk to the cook | Talk To |
+| Pull a lever | Interact |
+| Knock down three dummies | Defeat Enemies, counted |
+| Gather three herbs | Collect Item, counted |
+| Report to the trainer | Talk To |
+
+The compass follows each step; with three dummies or three herbs it points at the nearest one still to do (see [Many things with one id](/quest/markers-targets#many-things-with-one-id)).
+
+## Demo objects you can copy
+
+Every object in the map is a Blueprint in `Content/Demo/Blueprints`. Most have an event you can override in a child Blueprint.
+
+| Blueprint | What it shows | Event |
+|---|---|---|
+| `BP_LotoQuest_DemoPickup` | Something to pick up for a "collect" objective: a coin, a herb. It waits until a quest asks for it (*Only When Awaited* on its Quest Target). The *Target Id* of its Quest Target is the objective's Target Id | **On Picked Up** |
+| `BP_LotoQuest_DemoNpc` | Somebody to talk to, with a Loto Quest Target that reports *Talk To* | **On Talked** |
+| `BP_LotoQuest_DemoLever` | A lever for a "use" objective: pulling it opens the gate. Pulled once | **On Pulled** |
+| `BP_LotoQuest_DemoDummy` | A training dummy for a "defeat" objective: strike it with the use key and it falls. Its Target Id is the enemy kind | **On Defeated** |
+| `BP_LotoQuest_DemoCharacter` | The demo's player: a mannequin with a **Loto Quest Tracker**, the one component a character needs for the quest HUD | - |
+| `BP_LotoQuest_DemoGameMode` | Gives the first quest and turns the Map page on. Properties *First Quest*, *Demo Map* and *Show Map Page* | **On Demo Started** |
+| `BP_LotoQuest_DemoHUD` | The demo's own HUD: the score at the top right and the keys at the bottom | - |
+
+In a game of your own, **Project Settings > Loto Quest & Map > Starting Quest** does what the demo Game Mode does at start.
+
+## The demo's Map
+
+`Content/Demo/Maps/DA_LotoQuestDemo_Map` is a **Loto Quest Map** asset that describes the arena of the demo level (30 x 20 m): eight measured places, one "to be measured" (Old cellar) that shows how an unmeasured place behaves, and five shapes.
+
+The demo Game Mode links the asset and turns the Map page on at start, without touching Project Settings. To try your own, duplicate the asset and change *Demo Map* on `BP_LotoQuest_DemoGameMode`. See [Map Page](/quest/map-page).
+
+## Demo console commands
+
+| Command | What it does |
+|---|---|
+| `loto.QuestDemo.Walk` | Plays the demo by itself, following the compass, with a screenshot per step. |
+| `loto.QuestDemo.MapCheck` | Drives the Map page with gamepad buttons and the mouse and checks each step, with a screenshot per step. |
+| `loto.QuestDemo.SaveCheck write`, then `loto.QuestDemo.SaveCheck read` in a second run | Writes saves, then loads them back and checks quests and marker. It uses `ULotoQuestDemoSaveGame`, a plain Save Game class you can copy: see [Saving](/quest/saving). |
+
+Add `quit` to any of them to close the game afterwards.
+
+## Removing the demo
+
+The demo is optional: delete `Content/Demo` and the two demo modules, `LotoQuestDemo` and `LotoQuestDemoBase` (their folders in `Source/` and their entries in `LotoQuest.uplugin`), if you do not need it. The three ready-made Blueprints in `Content/Blueprints` are not part of the demo.

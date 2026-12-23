@@ -1,0 +1,89 @@
+---
+title: "Player Menu"
+description: "The tabbed menu: default controls, settings, pause, and the switch back to the simpler quest log."
+---
+
+A tabbed menu is on by default. It needs neither a Blueprint widget nor the Quest Tracker: the **Missions** page is registered for every local player, and the **Map** page when you turn it on. The Quest Tracker component still gives the compass and the on-screen objective.
+
+<Frame caption="The menu shows keyboard or gamepad prompts by itself.">
+  <img src="/images/quest/gamepad.jpg" alt="Player menu with gamepad prompts" />
+</Frame>
+
+| Page | Order | On |
+|---|---|---|
+| [Missions](/quest/missions-page) | 0 | Always |
+| [Map](/quest/map-page) | 10 | With **Enable Map Page** |
+| [Your own pages](/quest/custom-pages) | 20 and up | When you register them |
+
+## Default controls
+
+| Action | Keyboard / mouse | Gamepad |
+|---|---|---|
+| Open / close the menu | Esc | Start / Menu |
+| Open Missions | J | D-pad up, when the menu is closed |
+| Close | Esc | B |
+| Previous / next page | Q / E, or click the tab | LB / RB |
+| Previous / next mission | Up / down arrows, or click | D-pad or left stick |
+| Press the focused control | Enter | A |
+| Scroll the details | Wheel over the details, PgUp / PgDn | Right stick |
+| Follow the selected mission | F, or the button in the details | X |
+| Show on the map | M, or the button in the details | Y |
+
+J goes back to Missions from any other page. The footer shows the keys of the device used last; gamepad keys are labelled A/B/X/Y/LB/RB.
+
+Change the keys in **Project Settings > Game > Loto Quest & Map > Menu > Menu Input**. The Map page's own two actions are *Map Marker Keys* and *Map Destination Keys*.
+
+## Settings
+
+Everything is in the **Menu** group of **Project Settings > Game > Loto Quest & Map**.
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Enable Player Menu** | On | Off: the menu is not used and the tracker's simpler log comes back (below). |
+| **Menu Pauses Game** | On | Turns the pause off without turning the menu off. |
+| **Menu Frame Widget**, **Missions Page Widget** | Built in | Your own subclasses: see [Your Own Pages](/quest/custom-pages). |
+| **Enable Map Page**, **Map Page Widget**, **Level Maps** | Off, built in, empty | See [Map Page](/quest/map-page). |
+| **Menu Input** | See above | The keys of every menu action. |
+| **Menu Variant**, **Menu Style**, **Tabula Papyrus Style** | Bronze Engraved | See [Menu Looks](/quest/menu-looks). |
+| **Menu Texts** | - | Every word of the menu, in English by default. Write them in your game's language here. |
+| **Menu Header Image**, **Menu Header Name**, **Menu Header Subtitle** | Empty | An optional header. |
+| **Menu Z Order** | 100 | The layer of the menu on screen. |
+
+## Pause, focus and input
+
+- "The game is paused" is shown only when the world really is paused.
+- On close the menu restores focus, cursor, mouse capture and input mode, and lifts only the pause it set itself.
+- Opening and closing the menu does not affect saved quest progress.
+- While the menu is closed no menu widget and no timer stays alive.
+
+## Opening the menu from Blueprint
+
+Get the local player's **Loto Menu Subsystem**.
+
+| Node | Does |
+|---|---|
+| **Open Menu** (Page Id) | Opens that page; with no id, the page used last, or the first one. An unknown id changes nothing. |
+| **Close Menu**, **Toggle Menu** | Close it, or switch between open and closed. |
+| **Next Page**, **Previous Page** | Change page; they wrap around. |
+| **Is Menu Open**, **Get Open Page Id** | The state. With the menu closed the page id is None. |
+| **Is Gamepad Input**, **Get Input Key Label** | The device in use and the name the footer shows for a key. |
+
+| Event | Fires when |
+|---|---|
+| **On Menu Opened**, **On Menu Closed** | The menu opens or closes. |
+| **On Page Changed** (Old Page, New Page) | The page changes. Closing sends the last page and None. |
+| **On Show On Map Requested** (Quest Id) | The player asked to see a mission on the map. |
+| **On Registry Changed** | A page was registered or removed. |
+
+## The simpler log
+
+With **Enable Player Menu** off, the Quest Tracker's own log is used instead. It opens with **J** (gamepad D-pad up), pauses the game, scrolls with the sticks, the arrows or the wheel, and closes with J, Esc or B.
+
+| Setting (group *Quests*) | Default |
+|---|---|
+| **Log Keys** | J, D-pad up |
+| **Log Close Keys** | Esc, gamepad B |
+| **Log Scroll Up Keys**, **Log Scroll Down Keys** | Arrows, PgUp / PgDn, mouse wheel, both sticks |
+| **Log Pauses Game** | On |
+
+**Toggle Log** and **Is Log Open** keep working either way: with the player menu on they forward to the menu, so input has a single owner. `loto.Quest.Log` in the console opens or closes the log of the first player; it needs a Loto Quest Tracker on that player's pawn.

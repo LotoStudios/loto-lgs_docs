@@ -1,0 +1,126 @@
+---
+title: "Your Own Pages"
+description: "Add pages to the player menu with Register Page, the Loto Menu Page interface, and the Slate and UMG building blocks."
+---
+
+The [player menu](/quest/player-menu) is a registry of pages. The plugin provides `Missions` (order 0) and, with **Enable Map Page**, `Map` (order 10). You can add pages and replace either of these.
+
+## Registering a page
+
+In Blueprint, get the local player's **Loto Menu Subsystem**, make a **Loto Menu Page** and call **Register Page**.
+
+| Field of Loto Menu Page | What it is |
+|---|---|
+| **Page Id** | Unique id. An empty id is ignored. |
+| **Title** | The text of the tab. |
+| **Order** | Position among the tabs. 0 and 10 are used by Missions and Map; use 20, 30, 40... |
+| **Icon** | Optional. |
+| **Page Widget** | Any User Widget class, also Blueprint-only. |
+| **On Open**, **On Close** | Optional events of the page. |
+
+In C++:
+
+```cpp
+#include "LotoMenuSubsystem.h"
+#include "Engine/LocalPlayer.h"
+
+// Where the LocalPlayer and your widget class are available:
+FLotoMenuPage Extra;
+Extra.PageId = TEXT("Extra");
+Extra.Title = NSLOCTEXT("ExampleMenu", "Extra", "EXTRA");
+Extra.Order = 20;
+Extra.PageWidget = ExtraWidgetClass;
+LocalPlayer->GetSubsystem<ULotoMenuSubsystem>()->RegisterPage(Extra);
+```
+
+| Rule | |
+|---|---|
+| Same id again | Replaces the page instead of adding a second one. This is how you replace the built-in Map. |
+| **Get Pages** | Returns a copy sorted by Order, then by id. |
+| **Unregister Page** | Removing the open page selects the first one left; removing the last one closes the menu. |
+
+## The Loto Menu Page interface
+
+A page widget can implement the **Loto Menu Page Interface**. Every function is optional.
+
+| Function | Use it to |
+|---|---|
+| **On Page Shown**, **On Page Hidden** | Bind and unbind your data. |
+| **Get Page Keys** | Return the footer actions, each with *Key*, optional *Gamepad Key*, *Label* and *Enabled* (true by default). |
+| **Handle Menu Key** (Key, Repeat) | Handle one of your actions. Return false to leave the key to the focused widget. |
+
+Things to know:
+
+- The menu handles open, back and page switching before the page's own keys. Do not add another listener for Esc, Start or LB / RB.
+- Call **Refresh Key Hints** on the subsystem when your footer actions change.
+- A disabled action stays visible, dimmed, and the menu swallows its keys before the page or the focused control sees them.
+- A custom input layer can call **Handle Key** on the subsystem instead of listening on its own.
+
+### Order of events
+
+A page is shown before its *On Open* and hidden before its *On Close*. Opening the page that is already open does not repeat the events. Replacing the open page calls close and open without changing the id.
+
+<Warning>
+  Transitions are guarded against re-entry. If you open or register a page from inside one of these events, do it on the next frame.
+</Warning>
+
+## Building blocks
+
+Four parts of the menu are available for your pages, in UMG and in Slate. Colours and fonts follow the active [menu look](/quest/menu-looks).
+
+### UMG
+
+Find them in the widget palette (C++: `LotoQuestMenuWidgets.h`).
+
+| Widget | What it is | Data and nodes |
+|---|---|---|
+| **Loto Quest Menu Panel** | Double frame with diamonds. One child, which can be a complete layout | **Set Content Padding**, **Set Paper** |
+| **Loto Quest Menu Row** | Selectable list entry with a gradient and a visible focus | *Label*, *Note*, *Selected*; **Set Label**, **Set Note**, **Set Selected**; event **On Clicked** |
+| **Loto Quest Menu Key Hint** | Key cap with a label; follows the device in use and can be clicked | *Key*, *Gamepad Key*, *Label*, *Action Enabled*; **Set Hint**, **Set Action Enabled**; event **On Clicked** |
+| **Loto Quest Menu Blade** | Blade-shaped bar | *Fraction*, *Desired Size*; **Set Fraction**, **Set Desired Size**, **Set Colour**, **Clear Colour Override** |
+
+- Set the starting data in the designer; after construction use the setters.
+- A key hint on its own is a clickable display and installs no key listener: keep the keyboard and gamepad action in **Handle Menu Key**.
+- The blade uses the look's *Highlight* colour when no colour is given. Pass *Blood* from **Get Active Menu Style** to make it a health bar; **Clear Colour Override** goes back to the active look.
+
+### Slate
+
+Include `LotoQuestMenuVisual.h`. The functions of the `LotoQuestMenuVisual` namespace are:
+
+```cpp
+const FLotoQuestMenuStyle& Style();
+FSlateFontInfo Font(bool bTitle = false, int32 Size = 0);
+TSharedRef<SWidget> Text(const FText& Value, bool bTitle = false, bool bMuted = false, bool bPaper = false);
+TSharedRef<SWidget> Pair(const FText& Label, const FText& Value, bool bPaper = false);
+TSharedRef<SWidget> Columns(TSharedRef<SWidget> Left, TSharedRef<SWidget> Right);
+TSharedRef<SWidget> Panel(TSharedRef<SWidget> Content, FMargin Padding = FMargin(24.f), bool bPaper = false);
+TSharedRef<SWidget> Row(const FText& Label, const FText& Note, TAttribute<bool> Selected,
+    FSimpleDelegate OnClicked, TAttribute<bool> Enabled = true);
+TSharedRef<SWidget> KeyHint(FKey Keyboard, FKey Gamepad, const FText& Label,
+    FSimpleDelegate OnClicked = FSimpleDelegate(), TAttribute<bool> Enabled = true);
+TSharedRef<SWidget> Blade(TAttribute<float> Fraction, FVector2D Size = FVector2D(160.f, 8.f),
+    TAttribute<FLinearColor> Colour = TAttribute<FLinearColor>());
+```
+
+Example (the delegate needs a valid owner, such as `CreateWeakLambda` for a UObject):
+
+```cpp
+namespace Kit = LotoQuestMenuVisual;
+auto Row = Kit::Row(FText::FromString(TEXT("Yard")), FText::GetEmpty(), true,
+    FSimpleDelegate::CreateWeakLambda(this, [this]() { SelectPlace(0); }));
+auto Framed = Kit::Panel(Row);
+```
+
+No private include is needed. `Columns` already adds the panels: do not frame them a second time. `bPaper=true` uses the details colours: dark in Bronze, paper and ink in Tabula.
+
+## Customising in Blueprint
+
+A Blueprint subclass with its own widget tree replaces the built-in look of the frame, of Missions or of the Map. Pick it in the **Menu** settings (*Menu Frame Widget*, *Missions Page Widget*, *Map Page Widget*).
+
+| Subclass of | Implement | Read with |
+|---|---|---|
+| **Loto Menu Frame Widget** | **On Content Changed** (Page Widget) to place the page in your container, **On Frame Refreshed** for the tabs, **On Keys Refreshed** for the footer, **Create Header Widget** for a header of your own | **Get Menu**, **Get Current Page Widget** |
+| **Loto Missions Page Widget** | See [Missions Page](/quest/missions-page#a-missions-page-of-your-own) | |
+| **Loto Quest Map Page Widget** | See [Map Page](/quest/map-page#blueprint-nodes-of-the-page) | |
+
+A frame with its own tree also owns the background, the blur and the header. Close with **Close Menu**. In C++, a custom frame can call `ULotoMenuFrameWidget::RoutePageKey(Page, Key, bRepeat)` to keep the rule on disabled actions.

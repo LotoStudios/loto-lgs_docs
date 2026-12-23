@@ -1,0 +1,61 @@
+---
+title: "Missions Page"
+description: "The quest list of the player menu: active and completed missions, steps, follow and show on the map."
+---
+
+Missions is the first page of the [player menu](/quest/player-menu). It reads the Loto Quest Subsystem and needs no setup.
+
+<Frame caption="The Missions page of the player menu.">
+  <img src="/images/quest/missions.jpg" alt="Missions page" />
+</Frame>
+
+## What it shows
+
+| Part | Content |
+|---|---|
+| The list | Active quests first, completed ones after. The followed quest is marked. |
+| The details | Title, description and score of the selected quest, from its [definition](/quest/quests). |
+| The steps | Each objective with its text, filled tokens and counter. |
+| Optional labels | **Giver**, **Area** and **Rewards Text** of the quest. Left empty, no label is shown for them. |
+
+How a step is drawn in the default look:
+
+| Step | Drawn as |
+|---|---|
+| Finished | A filled bronze diamond, text struck through |
+| Current | Orange |
+| Next ones | Empty |
+
+The [objective note](/quest/objectives#words-filled-in-by-the-game) appears only on the current step of the followed quest. Quests have no "failed" state, so there is no such group.
+
+## Actions
+
+| Action | Keys | What it does |
+|---|---|---|
+| Select | Up / down, D-pad or left stick, click | Shows the details at once. |
+| Follow the mission | F / X, or the button in the details | Calls **Track Quest**: compass and tracker follow it. Disabled on completed quests. |
+| Show on the map | M / Y, or the button in the details | Fires **On Show On Map Requested** (Quest Id) and switches to the Map page when there is one. |
+| Scroll the details | Wheel, PgUp / PgDn, right stick | |
+
+With a [Map page](/quest/map-page), *Show on the map* follows the requested quest, if still active, and selects the measured place nearest to its destination. Without a Map page only the event fires and the menu stays on Missions: bind the event to open a map of your own.
+
+## Refreshing
+
+The page refreshes on events while it is shown: also after a reset, a load, and when the followed quest changes by itself. The list is virtualised. Closing the menu removes the widgets and unbinds everything.
+
+## A Missions page of your own
+
+Make a Blueprint subclass of **Loto Missions Page Widget**, give it your own widget tree and pick it in **Menu > Missions Page Widget**. Selection and navigation keep working in the plugin's code; your Blueprint draws.
+
+| Event to implement | Use it to |
+|---|---|
+| **On Missions Refreshed** | Rebuild your list from **Get Missions**. |
+| **On Selected Quest Changed** | Redraw the details of **Get Selected Quest Id**. |
+| **On Details Scroll Requested** | Connect scrolling to your own container. |
+
+| Node | Does |
+|---|---|
+| **Select Quest**, **Move Selection** | Change the selection. |
+| **Follow Selected** | Follows the selected mission. |
+| **Show Selected On Map** | Asks to show it on the map. |
+| **Refresh Missions** | Reads the quests again. |

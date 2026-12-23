@@ -1,0 +1,59 @@
+---
+title: "Menu Looks"
+description: "The two looks of the player menu, Bronze Engraved and Tabula Papyrus: choose one, edit it, preview it."
+---
+
+The [player menu](/quest/player-menu) has two looks. Frames, diamonds, key caps and the pointed bar are drawn in code: the plugin adds no font or texture files.
+
+<Frame caption="The two looks: Bronze Engraved and Tabula Papyrus.">
+  <img src="/images/quest/two-looks.jpg" alt="The two menu looks" />
+</Frame>
+
+| Look | What it is like |
+|---|---|
+| **Bronze Engraved** | The default: dark panels, bronze, ivory text and an orange focus. Double frames with diamonds. |
+| **Tabula Papyrus** | Red tabs and selection, details on paper with ink, round steps. |
+
+## Choosing and editing
+
+In **Project Settings > Game > Loto Quest & Map > Menu**:
+
+| Setting | What it is |
+|---|---|
+| **Menu Variant** | The look in use: Bronze Engraved or Tabula Papyrus. |
+| **Menu Style** | The Bronze style. |
+| **Tabula Papyrus Style** | The Tabula style. |
+
+Each style is editable on its own:
+
+| Group | Values |
+|---|---|
+| Colours | Panel, Text, Bronze, Highlight, Ember, Blood, Secondary, Selection, Background Tint |
+| Paper details | Use Paper Details, Paper Panel, Paper Text, Paper Secondary, Paper Accent |
+| Fonts | Title Font, Body Font, Title Size, Body Size, Tab Size, Letter Spacing |
+| Layout | Screen Margin, Side Margin, Header Height, Header Gap, Footer Gap, Panel Gap, Inner Frame Inset, List Fraction, Banner Tabs |
+| Background | Blur Strength |
+
+Fonts are the engine's (Roboto) until you set **Title Font** and **Body Font** to your own.
+
+## The header
+
+**Menu Header Image**, **Menu Header Name** and **Menu Header Subtitle** start empty. Fill them for a picture, a name and a line at the top of the menu, or build a header of your own in a frame subclass (see [Your Own Pages](/quest/custom-pages#customising-in-blueprint)).
+
+## Previewing a look
+
+| How | Command or node |
+|---|---|
+| Console | `loto.Quest.MenuVariant TabulaPapyrus`, `loto.Quest.MenuVariant BronzeEngraved`, `loto.Quest.MenuVariant Reset` |
+| Blueprint | **Loto Quest Menu Style Library**: **Set Menu Variant**, **Reset Menu Variant** |
+
+The preview lasts for the session. It writes neither settings nor saves, and *Reset* goes back to the configured look. It is shared by the local players of the process. Case does not matter in the console; an unknown name prints a warning and changes nothing. Open menus are rebuilt to update background and layout, so they receive the normal close and open events.
+
+## Reading the style
+
+| Node (Loto Quest Menu Style Library) | Returns |
+|---|---|
+| **Make Preset** (Variant) | Every starting value of a look. |
+| **Get Active Menu Style** | The style now in use. |
+
+The [building blocks](/quest/custom-pages#building-blocks) follow the active look, also when they are used outside the menu.

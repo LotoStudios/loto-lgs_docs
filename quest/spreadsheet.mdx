@@ -1,0 +1,95 @@
+---
+title: "Quests in a Spreadsheet"
+description: "Write quests in a CSV, one row per objective, and turn them into quest assets with the import script."
+---
+
+Writers can keep the quests in Excel or Google Sheets. `Scripts/import_quests_csv.py`, in the plugin's folder, creates or updates **Loto Quest Definition** assets from a CSV.
+
+## The columns
+
+One row per objective. The header is:
+
+```text
+QuestId,Title,Description,Score,ObjectiveId,ObjectiveText,Type,TargetId,Count,NextQuest
+```
+
+| Column | What to write |
+|---|---|
+| `QuestId` | The quest's id. Rows with the same id are the objectives of one quest, in the file's order. |
+| `Title`, `Description`, `Score` | The quest's own fields, read from the first row of each quest; later rows may leave them empty. An empty `Score` is 0. |
+| `ObjectiveId`, `ObjectiveText` | The objective's id and the text the tracker shows. |
+| `Type` | `ReachLocation`, `Interact`, `TalkTo`, `WinMatch`, `DefeatEnemies`, `CollectItem` or `Custom`. |
+| `TargetId` | The marker, actor, match, enemy kind or item. |
+| `Count` | How many times; empty means 1. |
+| `NextQuest` | The `QuestId` of the quest that follows, from the same file. Empty for none. Read from the first row of the quest. |
+
+An example:
+
+```text
+QuestId,Title,Description,Score,ObjectiveId,ObjectiveText,Type,TargetId,Count,NextQuest
+Q01,The gate,Open the old gate.,10,O1,Go to the gate,ReachLocation,Gate,1,Q02
+Q01,The gate,Open the old gate.,10,O2,Pull the lever,Interact,Lever,1,Q02
+Q02,Herbs,Gather herbs for the cook.,15,O1,Gather three herbs,CollectItem,Herb,3,
+```
+
+Save the file as CSV in UTF-8.
+
+## Optional columns
+
+From version 1.1.0 the sheet can have more columns, in any position. A sheet without them imports exactly as before; a column that is missing leaves that field of an existing asset as it is. All of them are read from the first row of each quest.
+
+| Column | What to write |
+|---|---|
+| `PointAt`, `Hint` | Per objective row: what the compass points at instead of the target, and the one-time tip. |
+| `PlaceId` | The quest's place: the id of a place of the level's map, or any name. See [Places](/quest/time-and-places#quests-of-a-place). |
+| `Giver`, `Area`, `RewardsText` | The optional lines of the Missions page. |
+| `AvailableFromDay` | The first day the quest can start. Empty or 0: any day. |
+| `DaysToComplete` | Days the player has after the quest starts. Empty or 0: no deadline. |
+| `ReputationRequired` | `Market:Friendly; Guard:20`. A tier name, or a number for a plain value. |
+| `ReputationOnCompleted` | `Market:+10; Guard:-5` |
+| `ReputationOnFailed` | `Market:-10` |
+
+Several entries in one cell are separated by `;` (or `|`). An example:
+
+```text
+QuestId,Title,Description,Score,ObjectiveId,ObjectiveText,Type,TargetId,Count,NextQuest,PlaceId,AvailableFromDay,DaysToComplete,ReputationRequired,ReputationOnCompleted,ReputationOnFailed
+Q03,The debt,Bring the money before the fair ends.,20,O1,Talk to the lender,TalkTo,Lender,1,,Market,3,2,Market:Friendly,Market:+10; Guard:-5,Market:-10
+```
+
+## Running the import
+
+<Tabs>
+  <Tab title="From the editor">
+    **Tools > Execute Python Script**, with the script, the CSV path and the content folder for the assets.
+  </Tab>
+  <Tab title="Headless">
+    ```text
+    UnrealEditor-Cmd.exe <Project>.uproject -run=pythonscript -script="<path>/import_quests_csv.py <csv path> /Game/MyGame/Quests"
+    ```
+  </Tab>
+</Tabs>
+
+| Argument | What it is |
+|---|---|
+| CSV path | The file to read. |
+| Content folder | Where the assets go, for example `/Game/MyGame/Quests`. |
+| Asset prefix | Optional third argument; `DA_Quest_` by default. |
+
+Each quest becomes the asset `<prefix><QuestId>`, for example `DA_Quest_Q01`. The script needs Unreal's Python scripting to be available in the editor.
+
+## Importing again
+
+Run the script again after editing the sheet: an asset that already exists at that path is updated, not duplicated. The id, title, description, score, the whole list of objectives and Next Quest are written again from the sheet.
+
+From version 1.1.0:
+
+- An objective keeps the **Point At**, **Hint** and **Hint Keys** you set by hand in the editor, as long as its `ObjectiveId` does not change. The optional columns `PointAt` and `Hint` (one per objective row) write them from the sheet instead.
+- A `NextQuest` id that is not in the same file is looked up among the quests already imported in the same folder with the same prefix. If none is found, Next Quest is left empty and the Output Log says so.
+- A sheet without the `NextQuest` column leaves Next Quest as it is.
+- **Giver**, **Area** and **Rewards Text** have their own optional columns; without them the import leaves those fields as they are.
+
+<Warning>
+  In version 1.0.0 the list of objectives is rebuilt from nothing at every import: the Point At and the hints set by hand are lost, and a `NextQuest` id that is not in the same file empties Next Quest. With 1.0.0, set those fields after the last import, or keep those quests out of the sheet.
+</Warning>
+
+After an import, run **Check all quests** in the [Loto Quest Editor](/quest/quest-editor#checks) to find wrong ids and broken links.

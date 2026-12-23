@@ -1,0 +1,26 @@
+---
+title: "Events"
+description: "Generated from the code: every event dispatcher you can bind."
+---
+
+| Class | Event | What it reports |
+|---|---|---|
+| `ULotoMenuSubsystem` | `OnMenuOpened` |  |
+| `ULotoMenuSubsystem` | `OnMenuClosed` |  |
+| `ULotoMenuSubsystem` | `OnPageChanged` |  |
+| `ULotoMenuSubsystem` | `OnShowOnMapRequested` |  |
+| `ULotoMenuSubsystem` | `OnRegistryChanged` |  |
+| `ULotoQuestMenuRow` | `OnClicked` |  |
+| `ULotoQuestMenuKeyHint` | `OnClicked` |  |
+| `ULotoQuestSubsystem` | `OnPersonalMarkerChanged` |  |
+| `ULotoQuestSubsystem` | `OnQuestLogChanged` | Whole-log changes (reset/load/text tokens), including when no tracked quest exists. |
+| `ULotoQuestSubsystem` | `OnHintQueued` | A tip was queued: a HUD of your own can show it (and PopHint it). |
+| `ULotoQuestSubsystem` | `OnHintQueuedNow` | A tip was queued at the front instead of OnHintQueued: PopHint it now, then ReturnHint the interrupted tip. |
+| `ULotoQuestSubsystem` | `OnQuestStarted` |  |
+| `ULotoQuestSubsystem` | `OnQuestUpdated` | An objective advanced or changed. |
+| `ULotoQuestSubsystem` | `OnQuestCompleted` |  |
+| `ULotoQuestSubsystem` | `OnQuestFailed` |  |
+| `ULotoQuestSubsystem` | `OnDayChanged` |  |
+| `ULotoQuestSubsystem` | `OnReputationChanged` |  |
+| `ULotoQuestSubsystem` | `OnReputationTierChanged` | The value crossed into another tier. |
+| `ULotoQuestTargetComponent` | `OnUsed` | After a use: play an animation, open a door... |

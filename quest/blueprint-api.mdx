@@ -1,0 +1,279 @@
+---
+title: "Blueprint API"
+description: "Generated from the code: every Blueprint node, grouped by class."
+---
+
+Grouped by the class they belong to. *callable* = execution node, *pure* = value node, *event* = a function you can override in a Blueprint child.
+
+### ALotoQuestDemoNpc
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceiveTalked` | event (override in Blueprint) | Loto\|Quest Demo | After the player talked: wire a sound, an animation, a Loto Dialogue conversation. |
+
+### ALotoQuestDemoPickup
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceivePickedUp` | event (override in Blueprint) | Loto\|Quest Demo | Taken: counted by the quest, gone right after this event. |
+
+### ALotoQuestDemoLever
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `Pull` | callable | Loto\|Quest Demo |  |
+| `ReceivePulled` | event (override in Blueprint) | Loto\|Quest Demo | Pulled: the gate is opening. |
+
+### ALotoQuestDemoDummy
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceiveDefeated` | event (override in Blueprint) | Loto\|Quest Demo | Struck down: counted by the quest. |
+
+### ALotoQuestDemoGameMode
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ReceiveDemoStarted` | event (override in Blueprint) | Loto\|Quest Demo | The first quest was given: wire a sound, a camera move. |
+
+### ULotoMenuFrameWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetCurrentPageWidget` | pure | Loto\|Menu |  |
+| `GetMenu` | pure | Loto\|Menu |  |
+| `RefreshFrame` | callable | Loto\|Menu |  |
+| `RefreshKeys` | callable | Loto\|Menu |  |
+| `CreateHeaderWidget` | event (override in Blueprint) | Loto\|Menu | Return a customer widget (image/name/subtitle). Empty uses optional settings fields. |
+| `OnContentChanged` | event (override in Blueprint) | Loto\|Menu | WBP frames insert PageWidget into their own content slot here. |
+| `OnFrameRefreshed` | event (override in Blueprint) | Loto\|Menu |  |
+| `OnKeysRefreshed` | event (override in Blueprint) | Loto\|Menu |  |
+
+### ULotoMenuSubsystem
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `RegisterPage` | callable | Loto\|Menu |  |
+| `UnregisterPage` | callable | Loto\|Menu |  |
+| `EnableMapPage` | callable | Loto\|Menu\|Map | Adds the built-in Map page (or Project Settings' Map Page Widget) when Enable Map Page is off, for this session only. Does nothing if a page with a widget already has the id Map. Pair it with Set Level Map Override. |
+| `EnableReputationPage` | callable | Loto\|Menu | Adds the Reputation page for this player now, without touching Project Settings. |
+| `GetPages` | pure | Loto\|Menu |  |
+| `OpenMenu` | callable | Loto\|Menu |  |
+| `CloseMenu` | callable | Loto\|Menu |  |
+| `ToggleMenu` | callable | Loto\|Menu |  |
+| `IsMenuOpen` | pure | Loto\|Menu |  |
+| `GetOpenPageId` | pure | Loto\|Menu |  |
+| `NextPage` | callable | Loto\|Menu |  |
+| `PreviousPage` | callable | Loto\|Menu |  |
+| `RequestShowOnMap` | callable | Loto\|Menu | Broadcast even without Map. Switch only when a Map page exists. |
+| `GetFrameWidget` | pure | Loto\|Menu |  |
+| `HandleKey` | callable | Loto\|Menu | The sole route used by the input processor (also useful for custom input integrations). |
+| `IsGamepadInput` | pure | Loto\|Menu\|Input | Read the same device and key names used by the frame, without depending on private Slate helpers. |
+| `GetInputKeyLabel` | pure | Loto\|Menu\|Input |  |
+| `RefreshKeyHints` | callable | Loto\|Menu | Rebuilds the footer after a custom page changes its actions. |
+
+### ULotoMissionsPageWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetMissions` | pure | Loto\|Menu |  |
+| `GetSelectedQuestId` | pure | Loto\|Menu |  |
+| `SelectQuest` | callable | Loto\|Menu |  |
+| `MoveSelection` | callable | Loto\|Menu |  |
+| `FollowSelected` | callable | Loto\|Menu |  |
+| `ShowSelectedOnMap` | callable | Loto\|Menu |  |
+| `RefreshMissions` | callable | Loto\|Menu |  |
+| `OnMissionsRefreshed` | event (override in Blueprint) | Loto\|Menu |  |
+| `OnSelectedQuestChanged` | event (override in Blueprint) | Loto\|Menu |  |
+| `OnDetailsScrollRequested` | event (override in Blueprint) | Loto\|Menu |  |
+
+### ULotoQuestHUDWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ToggleLog` | callable | Loto\|Quest |  |
+| `IsLogOpen` | pure | Loto\|Quest |  |
+| `GetShownHint` | pure | Loto\|Quest | The tip on screen now, if any. |
+
+### ALotoQuestHintZone
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `OnPlayerEntered` | event (override in Blueprint) | Loto\|Quest | The player walked in: shows the tip. Override to add a condition or a sound; call the parent to show it. |
+
+### ULotoQuestMapData
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `ResolvePlacePosition` | pure | Loto\|Quest\|Map |  |
+| `IsPlaceDrawable` | pure | Loto\|Quest\|Map |  |
+| `IsShapeDrawable` | pure | Loto\|Quest\|Map |  |
+| `HasValidBounds` | pure | Loto\|Quest\|Map |  |
+| `ProjectPosition` | pure | Loto\|Quest\|Map | +X is up and +Y is right; returns normalized coordinates. No clamping of source geometry. |
+| `FindNearestPlace` | pure | Loto\|Quest\|Map |  |
+
+### ULotoQuestMapPageWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetMapData` | pure | Loto\|Quest\|Map |  |
+| `GetSelectedPlace` | pure | Loto\|Quest\|Map |  |
+| `SelectPlace` | callable | Loto\|Quest\|Map |  |
+| `MoveSelection` | callable | Loto\|Quest\|Map |  |
+| `FollowSelectedPlace` | callable | Loto\|Quest\|Map | Select/follow the current place in the compass, independent from the quest. |
+| `ToggleSelectedMarker` | callable | Loto\|Quest\|Map | Toggle the marker at the selected place. A different place moves the marker. |
+| `SelectNearestDestination` | callable | Loto\|Quest\|Map |  |
+| `RefreshMap` | callable | Loto\|Quest\|Map |  |
+| `GetPlaceRowScreenPosition` | pure | Loto\|Quest\|Map | Absolute (desktop) centre of a place's row in the list, as last drawn: for tutorials, highlights and input tests. |
+| `OnMapRefreshed` | event (override in Blueprint) | Loto\|Quest\|Map |  |
+| `OnSelectedPlaceChanged` | event (override in Blueprint) | Loto\|Quest\|Map |  |
+
+### ULotoQuestMenuStyleLibrary
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `MakePreset` | pure | Loto\|Menu\|Style |  |
+| `GetActiveMenuStyle` | pure | Loto\|Menu\|Style |  |
+| `SetMenuVariant` | callable | Loto\|Menu\|Style | Preview in every local player's menu in this process. No ini file or save is written. |
+| `ResetMenuVariant` | callable | Loto\|Menu\|Style |  |
+
+### ULotoQuestMenuPanel
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetContentPadding` | callable | Loto\|Menu |  |
+| `SetPaper` | callable | Loto\|Menu |  |
+
+### ULotoQuestMenuRow
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetSelected` | callable | Loto\|Menu |  |
+| `SetLabel` | callable | Loto\|Menu |  |
+| `SetNote` | callable | Loto\|Menu |  |
+
+### ULotoQuestMenuKeyHint
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetActionEnabled` | callable | Loto\|Menu |  |
+| `SetHint` | callable | Loto\|Menu |  |
+
+### ULotoQuestMenuBlade
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetFraction` | callable | Loto\|Menu |  |
+| `SetDesiredSize` | callable | Loto\|Menu |  |
+| `SetColour` | callable | Loto\|Menu | For example pass Blood from GetActiveMenuStyle for a health bar. |
+| `ClearColourOverride` | callable | Loto\|Menu |  |
+
+### ULotoQuestReputation
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `FindTierIndex` | pure | Loto\|Quest\|Reputation | Index in Tiers of the tier Value falls in; -1 when there are no tiers. |
+| `GetTierId` | pure | Loto\|Quest\|Reputation |  |
+| `GetTierName` | pure | Loto\|Quest\|Reputation |  |
+| `GetTier` | pure | Loto\|Quest\|Reputation | False when no tier has this id. |
+
+### ULotoQuestSubsystem
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetPersonalMarker` | callable | Loto\|Quest\|Map | Sets an independent, saved destination. Does not change the tracked quest. |
+| `ClearPersonalMarker` | callable | Loto\|Quest\|Map |  |
+| `HasPersonalMarker` | pure | Loto\|Quest\|Map |  |
+| `GetPersonalMarker` | pure | Loto\|Quest\|Map | False in a different level. OutLocation is zero when no marker is available here. |
+| `SetLevelMapOverride` | callable | Loto\|Quest\|Map | Uses this Map for the current level until the level changes; wins over Project Settings > Level Maps. Never saved to config or to quest saves. None removes the override. Meant for a Game Mode or level Blueprint. |
+| `GetLevelMap` | pure | Loto\|Quest\|Map | The Map of the current level: the override set here, else Project Settings > Level Maps, else none. |
+| `SetCompassStyle` | callable | Loto\|Quest\|Compass | A session override; does not write project settings or quest saves. |
+| `GetCompassStyle` | pure | Loto\|Quest\|Compass |  |
+| `GetActiveCompassAppearance` | pure | Loto\|Quest\|Compass |  |
+| `StartQuest` | callable | Loto\|Quest |  |
+| `StartQuestById` | callable | Loto\|Quest | Finds the quest asset with this id anywhere in the project and starts it. |
+| `Report` | callable | Loto\|Quest | Something happened: objectives of this type and target advance. |
+| `CompleteObjective` | callable | Loto\|Quest | Completes an objective by name (a dialogue line, a script, a cutscene), and "talk to" steps still open before it. False when the quest is not active, the objective is already done, or another kind of step before it is still open. |
+| `ReportActor` | callable | Loto\|Quest | Something happened to Actor: objectives aimed at any of its quest ids advance (see GetQuestIds), each once. |
+| `GetQuestIds` | pure | Loto\|Quest | The ids objectives can use for Actor: its Loto Quest Target id and its actor tags. |
+| `IsAwaiting` | pure | Loto\|Quest | An active quest's current objective of this type names Actor (by one of its quest ids; "Any" does not count). |
+| `FindQuestActor` | callable | Loto\|Quest | The quest marker, or the actor with this quest id (Quest Target or tag), in the world. |
+| `FindNearestQuestActor` | callable | Loto\|Quest | The quest marker with this id, else the nearest actor to From with this quest id that is still to do: not hidden, its Quest Target not Finished. What the compass points at when several things share an id (three herbs). |
+| `IsQuestActorDone` | pure | Loto\|Quest | Hidden, being destroyed or its Quest Target Finished: nothing more to do there. |
+| `IsQuestActive` | pure | Loto\|Quest |  |
+| `IsQuestCompleted` | pure | Loto\|Quest |  |
+| `GetCurrentObjectiveId` | pure | Loto\|Quest | The id of the objective the player is on in this quest; None when the quest is not running (or is done). |
+| `GetTrackedQuest` | pure | Loto\|Quest | The quest shown by the tracker and the compass. |
+| `TrackQuest` | callable | Loto\|Quest |  |
+| `GetTrackedObjectiveText` | pure | Loto\|Quest | Current objective of the tracked quest, with its count. Empty if none. |
+| `SetObjectiveNote` | callable | Loto\|Quest | A short note the game shows after the tracked objective, e.g. the key to press and a counter: "[F] 1/2". Empty = none. The objective's own text and count stay as they are; the tracker refreshes at once. |
+| `GetObjectiveNote` | pure | Loto\|Quest |  |
+| `SetTextToken` | callable | Loto\|Quest | A word the game fills in objective texts: {Name} in an objective becomes Value (the key of the device in use, «(E)» on the keyboard and «(A)» on the pad, written in the sheet as «({Interact})»). Unset tokens stay as written. |
+| `FillTextTokens` | pure | Loto\|Quest | Text with the tokens of SetTextToken filled in. |
+| `GetTrackedDestination` | callable | Loto\|Quest | Where the tracked objective is: the actor or area named by Point At, or by Target Id when Point At is empty. |
+| `GetTrackedMarkerLocation` | pure | Loto\|Quest | Where to draw the world marker: above the target's bounds, or at the marker height for a place. |
+| `GetTrackedMarkerHideDistance` | pure | Loto\|Quest | Hide distance in cm for the same destination: area setting for Quest Markers, actor setting otherwise. |
+| `GetTotalScore` | pure | Loto\|Quest |  |
+| `GetQuestLog` | callable | Loto\|Quest | Active quests first, then completed ones. |
+| `GetQuestProgress` | pure | Loto\|Quest | Read-only snapshot for menus; no new saved fields. |
+| `GetObjectiveDisplayText` | pure | Loto\|Quest | Same tokens, counts and tracked note as the HUD; includes past and future steps. |
+| `ResetQuests` | callable | Loto\|Quest | Forgets every quest. |
+| `OnNewGame` | callable | Loto\|Quest | A new game: forgets every quest and starts the Starting Quest of the project settings. |
+| `OnGameLoaded` | callable | Loto\|Quest | After a load put the state back: the HUD catches up. |
+| `ExportState` | callable | Loto\|Quest | Every quest's progress and the score, as JSON: for save systems other than Loto Save & Menu. |
+| `ImportState` | callable | Loto\|Quest |  |
+| `ShowHint` | callable | Loto\|Quest\|Hints | Shows a tip on the quest HUD ("E Pick it up", "J Quest log"). With bOnce it is shown only the first time this id asks, ever: the ids already shown are saved with the quests. False when it was shown before (or is waiting) and nothing was queued. Tips wait in line and each stays Hint Seconds (Project  |
+| `ShowHintNow` | callable | Loto\|Quest\|Hints | Shows a tip now, ahead of the others. The built-in HUD returns its interrupted tip to the front of the line if it is still current. Uses the same one-time and Show Hints rules as ShowHint. |
+| `ReturnHint` | callable | Loto\|Quest\|Hints | Returns an interrupted tip to the front of the line, without marking or announcing it again. Call after popping the urgent tip. Tips no longer current, or already waiting, are not returned. |
+| `WasHintShown` | pure | Loto\|Quest\|Hints |  |
+| `ForgetHints` | callable | Loto\|Quest\|Hints | Every one-time tip can show again. |
+| `IsHintCurrent` | pure | Loto\|Quest\|Hints | False for an objective's tip once the player is past that objective: no use showing it any more. |
+| `PopHint` | callable | Loto\|Quest\|Hints | The next tip waiting, taken out of the line (tips no longer current are skipped): for a HUD of your own (the built-in one calls it). |
+| `GetQuestAvailability` | pure | Loto\|Quest | Whether Quest can start now, and why not. OutReason is a line for the player ("From day 3", "Market: Friendly needed"), empty when available. |
+| `CanStartQuest` | pure | Loto\|Quest | True when Start Quest would start it: not started yet, its day has come, its reputation is met. |
+| `OfferQuest` | callable | Loto\|Quest | Starts the quest if it can start now (returns true). If its day or its reputation is not there yet, the quest waits and starts by itself as soon as it can (returns false). Next Quest and the Starting Quest are offered this way. |
+| `IsQuestWaiting` | pure | Loto\|Quest | Offered, and waiting for its day or its reputation. |
+| `FailQuest` | callable | Loto\|Quest | Fails a running quest: it leaves the active list, Reputation On Failed is applied, On Quest Failed fires. |
+| `IsQuestFailed` | pure | Loto\|Quest |  |
+| `ForgetQuest` | callable | Loto\|Quest | Forgets one quest (running, completed, failed or waiting) so it can be offered or started again. Score and reputation stay. |
+| `GetQuestPlaceName` | pure | Loto\|Quest | The quest's place for the player: the name of the place with its Place Id in the level's Loto Quest Map, else its Area, else the id itself. Empty when the quest has no Place Id. |
+| `GetCurrentDay` | pure | Loto\|Quest\|Time | The day quests count with: your Day Provider's, else the built-in counter (starts at 1, saved with the quests). |
+| `SetCurrentDay` | callable | Loto\|Quest\|Time | Sets the built-in counter and checks deadlines and waiting quests. Not read while a Day Provider is set. |
+| `AdvanceDays` | callable | Loto\|Quest\|Time | Moves the built-in counter forward (a night's sleep) and checks deadlines and waiting quests. |
+| `SetDayProvider` | callable | Loto\|Quest\|Time | Uses your game's calendar: an object that implements Loto Quest Day Provider. None goes back to the built-in counter. Not saved: set it again when the game starts. Call Notify Day Changed when your day changes. |
+| `NotifyDayChanged` | callable | Loto\|Quest\|Time | With a Day Provider: tell the quest system the day changed, so deadlines pass and waiting quests start. |
+| `GetQuestDaysLeft` | pure | Loto\|Quest\|Time | Days left before the quest's deadline: 0 on the last day, -1 with no deadline or when the quest is not running. |
+| `GetReputationDefinition` | pure | Loto\|Quest\|Reputation | The reputation asset with this id: from Project Settings > Reputations, Register Reputation, or found in the project. |
+| `RegisterReputation` | callable | Loto\|Quest\|Reputation | Adds a reputation asset at run time (a mod, a DLC, a test). |
+| `GetReputation` | pure | Loto\|Quest\|Reputation | The current value: the saved one, else the asset's Start Value, else 0. Works for ids with no asset too. |
+| `SetReputation` | callable | Loto\|Quest\|Reputation | Sets the value (kept inside the asset's Min and Max). Returns the value now. |
+| `AddReputation` | callable | Loto\|Quest\|Reputation | Adds (or takes, with a negative amount). Returns the value now. |
+| `GetReputationTier` | pure | Loto\|Quest\|Reputation | The id of the tier the player is in; None with no asset or no tiers. |
+| `GetReputationTierName` | pure | Loto\|Quest\|Reputation |  |
+| `HasReputationTier` | pure | Loto\|Quest\|Reputation | The player is in this tier or a higher one. False when the reputation has no such tier. |
+| `IsReputationMet` | pure | Loto\|Quest\|Reputation | One requirement, as quests check it. |
+| `GetReputationLog` | callable | Loto\|Quest\|Reputation | Every known reputation with its value and tier, for a menu: the settings' list first, then the others by id. |
+
+### ULotoQuestTargetComponent
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `CanUse` | callable | Loto\|Quest |  |
+| `Use` | callable | Loto\|Quest | Counts for the objectives aimed at this target, as ReportsAs. |
+| `GetUsePrompt` | pure | Loto\|Quest |  |
+
+### ULotoQuestTrackerComponent
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetHUD` | pure | Loto\|Quest |  |
+| `ToggleLog` | callable | Loto\|Quest |  |
+
+### ULotoReputationPageWidget
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetReputations` | pure | Loto\|Menu | The list as last refreshed. |
+| `GetDay` | pure | Loto\|Menu | The day shown at the top (Get Current Day of the quest system). |
+| `RefreshReputations` | callable | Loto\|Menu |  |
+| `OnReputationsRefreshed` | event (override in Blueprint) | Loto\|Menu |  |

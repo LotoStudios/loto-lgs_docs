@@ -1,0 +1,108 @@
+---
+title: "Map Page"
+description: "Describe a level in a Loto Quest Map asset and show it in the player menu: places, shapes, the player, the destination."
+---
+
+The Map is an optional page of the [player menu](/quest/player-menu): the places on the left, the plan in the middle, the notes on the right. You describe the level in a Data Asset.
+
+<Frame caption="The Map page: places, plan and notes.">
+  <img src="/images/quest/map.jpg" alt="Map page" />
+</Frame>
+
+<Warning>
+  The Map is not an automatic map of the world. Nothing is drawn from the level's geometry: you provide the places and the shapes. Without an asset the page says the map is not available for the level; no plan is ever made up.
+</Warning>
+
+## Setting up a Map
+
+<Steps>
+  <Step title="Create the asset">
+    In the Content Browser create a Data Asset of class **Loto Quest Map**.
+  </Step>
+  <Step title="Title and limits">
+    Fill **Title**, **Notes**, **World Min** and **World Max**: the XY limits of the world in centimetres, max greater than min.
+  </Step>
+  <Step title="Places">
+    In **Places** add one entry per place (table below).
+  </Step>
+  <Step title="Shapes">
+    In **Shapes** add the outlines of the plan (table below).
+  </Step>
+  <Step title="Link it to the level">
+    In **Project Settings > Game > Loto Quest & Map > Menu > Map**, add the level's short name to **Level Maps** and pick the asset, then turn **Enable Map Page** on.
+  </Step>
+</Steps>
+
+Use unique short level names; the editor's Play prefix is removed for you. Make sure the assets named in the settings are included when you package the game.
+
+### A place
+
+| Field | What it is |
+|---|---|
+| **Place Id** | Unique id. |
+| **Name**, **Description** | Shown in the list and in the notes. |
+| **Fallback Position** | The position, in cm, used when no actor gives one. |
+| **Actor Tag** | Optional. The first actor of the current world with this actor tag gives the position. |
+| **Measured** | On by default. Off keeps the place in the list and the notes, but leaves it off the plan: no dot, no label, no actions. |
+
+### A shape
+
+| Field | What it is |
+|---|---|
+| **Shape** | Rectangle, Circle (also an ellipse), Dashed Rectangle or Dashed Line. |
+| **Min**, **Max** | World XY in centimetres. For a line they are its two ends. |
+| **Thickness** | 1 to 8; 2 by default. |
+| **Place Id** | Optional: ties the shape to a place. |
+| **Measured** | A shape that is not measured, or tied to a missing or unmeasured place, is not drawn. |
+
+## What the plan shows
+
+- The plan keeps the proportions of the limits: +X is up, +Y is right.
+- North uses the **North Yaw** setting; the player's arrow uses the pawn's real rotation.
+- The quest's destination, with a dashed line and the horizontal distance in metres.
+- The [personal marker](/quest/personal-marker), with the same shape and colour it has on the compass.
+- Positions and tags refresh every 0.2 seconds of real time, only while the page is visible, so the plan stays readable with the game paused.
+
+## Map actions
+
+| Action | Keyboard / gamepad | What it does |
+|---|---|---|
+| Choose a place | Up / down, D-pad, left stick, click on the row | Selects it and shows its notes. |
+| Follow the place | Enter / A | Puts the personal marker on the selected place. |
+| Put / remove the marker | F / X (*Map Marker Keys*) | Removes the marker if it is already there, else moves it there. |
+| Go to the destination | M / Y (*Map Destination Keys*) | Selects the measured place nearest to the quest's destination, without placing a marker. |
+
+The three actions can also be clicked in the footer. With no asset, an unmeasured selection or no destination, the matching actions are disabled: they stay visible, dimmed.
+
+## A Map without touching Project Settings
+
+A Game Mode or a Level Blueprint can turn the Map on by itself with two nodes:
+
+| Node | On | Does |
+|---|---|---|
+| **Set Level Map Override** (Map) | Loto Quest Subsystem | Uses that asset for the current level until the level changes. It wins over *Level Maps* and is never written to config or saves. None removes it. |
+| **Enable Map Page** | Loto Menu Subsystem | Adds the Map page for this session, even when the setting is off. |
+| **Get Level Map** | Loto Quest Subsystem | The Map in use: the override, else *Level Maps*, else none. |
+
+This is how the [demo](/quest/demo-map#the-demos-map) shows its Map.
+
+## Blueprint nodes of the page
+
+The page is **Loto Quest Map Page Widget**. A Blueprint subclass with its own widget tree keeps the commands and replaces the built-in view; pick it in **Menu > Map > Map Page Widget**.
+
+| Node or event | Does |
+|---|---|
+| **Get Map Data**, **Get Selected Place** | The asset and the selection. |
+| **Select Place**, **Move Selection** | Change the selection. |
+| **Follow Selected Place** | Follows the selected place with the personal marker. |
+| **Toggle Selected Marker** | Puts or removes the marker at the selected place. |
+| **Select Nearest Destination** | Selects the measured place nearest to the destination. |
+| **Refresh Map** | Reads positions again. |
+| **Get Place Row Screen Position** (Index) | The centre of a place's row on screen, for tutorials and highlights. |
+| **On Map Refreshed**, **On Selected Place Changed** | Events to implement in a subclass. |
+
+The asset itself has **Resolve Place Position**, **Is Place Drawable**, **Is Shape Drawable**, **Has Valid Bounds**, **Project Position** and **Find Nearest Place**, for a map widget of your own.
+
+## Replacing the Map
+
+**Register Page** with the id `Map` replaces the built-in page with your own widget: see [Your Own Pages](/quest/custom-pages). The older **Enable Map Placeholder** setting only adds an empty reserved tab; with both options on, the real Map wins.

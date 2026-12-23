@@ -1,0 +1,117 @@
+---
+title: "Tutorials and Key Hints"
+description: "Teach the controls one step at a time, and show each key when the player first needs it. Steps are Data Assets, keys follow the device in hand, progress is saved."
+---
+
+<Note>
+  New in version 1.1.0. Version 1.0.0 does not have it. Everything here is optional: a project with no tutorial works as before, and 1.0.0 saves load as they are.
+</Note>
+
+A tutorial is a list of steps. Each step shows a card with one line ("Press **Space** to jump") and waits until the player does it. The card names the keys of the device in hand: keyboard and mouse, or gamepad. When the player switches device, the card changes.
+
+<Frame>
+  <img src="/images/quest/tutorial-step.jpg" alt="A tutorial card at the top of the screen in the demo map" />
+</Frame>
+
+No widget to set up: the card, the banner and the key list are built in code, in the colours of the quest HUD.
+
+## A tutorial in five minutes
+
+<Steps>
+  <Step title="Create the asset">
+    In the Content Browser: *right-click > Miscellaneous > Data Asset*, pick **Loto Tutorial Definition**. Name it, for example `DA_Tutorial_FirstSteps`.
+  </Step>
+  <Step title="Fill the steps">
+    Set **Tutorial Id** (`FirstSteps`) and **Title**, then add the **Steps** in order. Each step has:
+
+    | Field | What it is |
+    |---|---|
+    | **Instruction** | The line on the card. `{0}`, `{1}`... are replaced by the step's keys, named for the device in use. |
+    | **Keys** | One entry per placeholder. An entry lists the keys (for example `E` and `Gamepad Face Button Left`). Its name is the first key of the device in use, or the **Keyboard Name** / **Pad Name** you write (`W A S D`, `Left stick`). |
+    | **Condition** | What the player must do (see the table below). **Count** asks for it more than once. |
+    | **Give Up Seconds** | Optional: after this long the step moves on by itself, so nobody stays stuck. |
+    | **Voice** | Optional: a sound played when the step starts. |
+  </Step>
+  <Step title="Say when it starts">
+    **Start When**: *Game Start* (after a short delay, so a save is loaded first), *Quest Objective* (when a quest reaches an objective) or *Manual*.
+  </Step>
+  <Step title="List it">
+    *Project Settings > Game > Loto Quest Tutorial > Tutorials*: add the asset. Or call **Register Tutorial** on the **Loto Tutorial Subsystem** from a level or a Game Mode, or start it yourself with **Start Tutorial**.
+  </Step>
+</Steps>
+
+A finished or skipped tutorial does not start again by itself. A tutorial left half way goes on from the same step after a load. **Reset Tutorial** forgets it; New Game (**Reset Quests**) forgets every tutorial.
+
+## Conditions
+
+| Condition | Done when | Fields |
+|---|---|---|
+| **Press Key** | one of the step's keys is pressed | Keys, Count |
+| **Hold Key** | one of the keys is held for Hold Seconds (each hold counts once) | Keys, Hold Seconds, Count |
+| **Action** | your Blueprint calls **Report Tutorial Action** with this id | Action Id, Count |
+| **Quest Objective** | the quest has passed this objective (or is complete) | Quest Id, Objective Id |
+| **Reach Target** | the player is within Radius of the nearest actor with this quest id | Target Id, Radius |
+| **Open Menu** | the player menu opens (on Page Id, if set) | Page Id |
+| **Wait** | never by itself: use Give Up Seconds as a timer, or **Advance Tutorial** | Give Up Seconds |
+
+Any step can also be finished from Blueprint with **Advance Tutorial**. With **Complete Objective** ticked, a step completes its quest objective when done. **Complete Quest Id** and **Complete Objective Id** on the asset do the same when the whole tutorial ends.
+
+<Tip>
+  Game-specific steps (a combo, a parry, a craft) use **Action**: call **Report Tutorial Action** from the code or Blueprint that already knows it happened.
+</Tip>
+
+The player can skip a tutorial (when **Can Skip** is on) by holding the skip key: Backspace or the gamepad View button, for 1.5 seconds. Key and time are in the settings.
+
+## Key hints
+
+A key hint introduces one key when the player first needs it: a banner ("New: press **E** to use things") and a line in the key list.
+
+<Frame>
+  <img src="/images/quest/tutorial-keys.jpg" alt="The end of the demo tutorial with the key list open" />
+</Frame>
+
+Add them in *Project Settings > Game > Loto Quest Tutorial > Key Hints*, or with **Add Key Hint** at run time. Each hint has a key, a label for the key list and an optional banner text. **Unlock** says when it opens:
+
+| Unlock | Opens when | Condition |
+|---|---|---|
+| *Always* | at once | – |
+| *Quest Started* | the quest starts | quest id |
+| *Quest Completed* | the quest is completed | quest id |
+| *Tutorial Done* | the tutorial ends | tutorial id |
+| *Manual* | your Blueprint calls **Unlock Key Hint** | – |
+
+The banner is shown once per save; **Forget Seen Key Hints** brings the banners back. **Hidden Until Unlocked** hides the actors of a class (and turns off their collision) until the hint opens: a door, a training post, a merchant.
+
+## Blueprint
+
+Get the **Loto Tutorial Subsystem** (*Get Tutorial Subsystem*), then:
+
+| Kind | Nodes |
+|---|---|
+| Events | *On Tutorial Started*, *On Tutorial Step Started*, *On Tutorial Step Done*, *On Tutorial Finished* (with *Skipped*), *On Key Hint Unlocked* |
+| Do | *Start Tutorial*, *Advance Tutorial*, *Skip Tutorial*, *Reset Tutorial*, *Report Tutorial Action*, *Register Tutorial*, *Add Key Hint*, *Unlock Key Hint*, *Forget Seen Key Hints* |
+| Read | *Is Tutorial Running*, *Get Current Tutorial*, *Get Step Index*, *Get Step Count*, *Is Tutorial Done*, *Is Tutorial Skipped*, *Get Current Instruction*, *Is Key Hint Unlocked* |
+| Helpers | *Get Tutorial Key Name*, *Format Instruction* |
+
+## Your own card
+
+Make a Blueprint child of **Loto Tutorial Widget**, set it in the settings' **Widget Class**, and override *On Card Changed*, *On Banner Changed* and *On Key List Changed*. The texts (title, step counter, "Good!", banners, key list) are in the settings' **Texts**; card position, banner position and Z order are there too.
+
+## Saving
+
+Progress lives in the quest state, so it is saved wherever the quests are: Loto Save & Menu, **Export State** / **Import State**, or your own Save Game with the quest state struct (see [Saving](/quest/saving)). Saves made with 1.0.0 load as they are, with no tutorial progress in them. **Get Tutorial Save State** on the **Loto Quest Subsystem** returns it (steps reached, tutorials done and skipped, key hints seen and open) for your own screens.
+
+## In the demo map
+
+`L_LotoQuest_Demo` runs a five-step tutorial, `/LotoQuest/Demo/Quests/DA_LotoQuestDemo_FirstSteps`: walk, jump, open the quests, follow the compass to the coin, pick it up (the first objective of the demo quest). Two key hints open as you play. See [Demo Map](/quest/demo-map).
+
+Console commands:
+
+| Command | What it does |
+|---|---|
+| `loto.Tutorial.Start <Id> [fromstart]` | Starts a tutorial, from where it was or from the first step. |
+| `loto.Tutorial.Next` | Finishes the current step. |
+| `loto.Tutorial.Skip` | Skips the tutorial. |
+| `loto.Tutorial.Reset <Id>` | Forgets a tutorial. |
+| `loto.Tutorial.Status` | Prints the tutorial and step in the log. |
+| `loto.QuestDemo.TutorialCheck` | Plays the demo tutorial by itself and prints PASS or FAIL. |

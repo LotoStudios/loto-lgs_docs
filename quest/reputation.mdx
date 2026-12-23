@@ -1,0 +1,93 @@
+---
+title: "Reputation"
+description: "Named values for factions and places, with named tiers. Quests can ask for a reputation and give or take it."
+---
+
+<Note>
+  New in version 1.1.0. Version 1.0.0 does not have it. Everything here is optional: quests that do not use it work as before, and old saves load as they are.
+</Note>
+
+A reputation is a number with a name: what a guild, a district or a family thinks of the player. Each one is a Data Asset with **tiers** (Hostile, Neutral, Friendly, or your own). A quest can ask for a tier before it starts, and can give or take reputation when it is completed or failed.
+
+## Create a reputation
+
+<Steps>
+  <Step title="Create the asset">
+    In the Content Browser: *right-click > Miscellaneous > Data Asset*, pick **Loto Quest Reputation**. Name it, for example `DA_Rep_Market`.
+  </Step>
+  <Step title="Fill the fields">
+    | Field | What it is |
+    |---|---|
+    | **Reputation Id** | The id quests and nodes use, for example `Market`. |
+    | **Name**, **Description** | What the player reads on the Reputation page. |
+    | **Place Id** | Optional: the place this reputation belongs to (see [Places](/quest/time-and-places#quests-of-a-place)). |
+    | **Start Value** | The value of a new game. |
+    | **Min Value**, **Max Value** | The value never leaves this range. The bar of the Reputation page goes from Min to Max. |
+    | **Tiers** | Each tier has a **Tier Id**, a **Name** for the player and **From**: the lowest value of the tier. |
+  </Step>
+  <Step title="List it in the settings">
+    *Project Settings > Game > Loto Quest & Map > Quests > Reputations*: add the asset. The order of this list is the order of the Reputation page.
+  </Step>
+</Steps>
+
+A new asset starts with three tiers: `Hostile` from -100, `Neutral` from -20, `Friendly` from 30, between -100 and 100. The player is in the highest tier whose **From** is not above the value; under the lowest **From**, the lowest tier.
+
+<Tip>
+  An id with no asset works too: it is a plain number that starts at 0, with no tiers and no limits. Good for a quick counter such as "favours owed".
+</Tip>
+
+## In a quest
+
+Open the quest asset, category **Quest > Reputation**:
+
+| Field | What it does |
+|---|---|
+| **Reputation Required** | Conditions to start. Each one names a reputation and a **Min Tier** (the player must be in that tier or a higher one). For a reputation with no tiers, set **Min Value** instead. All conditions must be met. |
+| **Reputation On Completed** | Given when the quest is completed. A negative **Amount** takes reputation. |
+| **Reputation On Failed** | Applied when the quest fails (see [Deadlines](/quest/time-and-places#a-deadline)). |
+
+A quest with **Reputation Required** does not start with **Start Quest** until the condition is met. Use **Offer Quest** instead: the quest waits, and starts by itself as soon as the player has the reputation. **Next Quest** and the **Starting Quest** of the settings are offered this way.
+
+The Missions page shows the reputation a quest gives beside its score, for example "Market +10".
+
+## Blueprint nodes
+
+Get the **Loto Quest Subsystem**, then:
+
+| Node | What it does |
+|---|---|
+| **Get Reputation** | The value now. |
+| **Add Reputation** | Adds, or takes with a negative amount. Returns the value now. |
+| **Set Reputation** | Sets the value. |
+| **Get Reputation Tier**, **Get Reputation Tier Name** | The tier the player is in: its id, or its name for the player. |
+| **Has Reputation Tier** | True when the player is in this tier or a higher one. Use it in a dialogue branch or to open a door. |
+| **Is Reputation Met** | Checks one requirement, as quests do. |
+| **Get Quest Availability**, **Can Start Quest** | Whether a quest can start now, and a line for the player that says why not ("Market: Friendly needed"). |
+| **Offer Quest**, **Is Quest Waiting** | Offer a quest that starts when it can; ask whether it is still waiting. |
+| **Get Reputation Log** | Every reputation with its value, tier and bar fraction, for your own widget. |
+| **Register Reputation** | Adds a reputation asset at run time (a DLC, a mod). |
+
+Events to bind:
+
+| Event | When |
+|---|---|
+| **On Reputation Changed** | A value changed. Gives the id, the new value and the change. |
+| **On Reputation Tier Changed** | The value crossed into another tier. Gives the old and the new tier. |
+
+## The Reputation page
+
+*Project Settings > Game > Loto Quest & Map > Menu > Reputation > Enable Reputation Page* adds a **REPUTATION** page to the [player menu](/quest/player-menu), between Missions and Map. It lists every reputation with its tier, its value and a bar, and shows the current day at the top.
+
+To turn it on for one level only, call **Enable Reputation Page** on the **Loto Menu Subsystem**. To draw your own, make a Widget Blueprint child of **Loto Reputation Page Widget**, read **Get Reputations** in **On Reputations Refreshed**, and set it in **Reputation Page Widget**.
+
+The texts of the page are in *Menu Texts*: Reputation, Reputation Empty, Day.
+
+## Saving
+
+Reputation values are part of the quest state: **Export State** and **Import State** carry them, and so does [Loto Save & Menu](/quest/saving). **Reset Quests** puts every reputation back to its Start Value.
+
+## Good to know
+
+- Tiers are compared by their **From** value, so the order in the list does not matter.
+- If a quest asks for a tier the reputation does not have, the condition uses **Min Value**.
+- In a packaged game, list every reputation asset in *Reputations* (or reference it from something that is cooked). Assets found only by search may be left out of the package.

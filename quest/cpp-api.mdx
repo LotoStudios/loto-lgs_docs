@@ -1,0 +1,78 @@
+---
+title: "C++ API"
+description: "Generated from the code: every C++ class, struct and enum of the plugin."
+---
+
+| Class | Kind | Module | Blueprint | What it does |
+|---|---|---|---|---|
+| `ALotoQuestHintZone` | Actor | LotoQuest | yes | A tip shown when the player walks in: "Shift Run", "J Quest log". By default once ever (saved with the quests), like the tips of a tutorial. Drop it in the level, size its box, write the text and pick the keys. |
+| `ALotoQuestMarker` | Actor | LotoQuest | yes | A named place: "go to" objectives complete when the player walks into its area, and the compass points at it when it is the current destination. Also a point of interest for maps. |
+| `ALotoQuestSpot` | Actor | LotoQuest | yes | Something to examine or use for a quest: a letter, a grave, notches on a wall. Drop it in the level, set the quest id and the prompt on its Quest Target, and "use" objectives with that id complete when the player interacts here. |
+| `ULotoQuestMenuStyleLibrary` | Blueprint function library | LotoQuest | - |  |
+| `ULotoQuestTargetComponent` | Component | LotoQuest | add in Blueprint | Gives an actor a quest id (actor tags work too): objectives aimed at that id count what the player does with it, and the compass points at it when it is the destination. With a Prompt the player can also use it just for the quest: walk up and press the Use key ("Read the notches", "Talk"), or call U |
+| `ULotoQuestTrackerComponent` | Component | LotoQuest | add in Blueprint | Put it on the player character (or its controller): shows the quest HUD and opens the quest log with the keys in Project Settings > Game > Loto Quest & Map. The open log pauses the game and scrolls with the sticks, arrows or wheel. |
+| `ULotoQuestDefinition` | Data asset | LotoQuest | yes | A quest: name, description, score, and objectives done in order. Create one per quest in the Content Browser (Miscellaneous > Data Asset > Loto Quest Definition); no code involved. |
+| `ULotoQuestMapData` | Data asset | LotoQuest | yes | Content Browser > Data Asset > Loto Quest Map. Contains no game-specific locations. |
+| `ULotoQuestReputation` | Data asset | LotoQuest | yes | A reputation the player has with a faction or a place: a named number with named tiers. Create one per faction or place in the Content Browser (Miscellaneous > Data Asset > Loto Quest Reputation) and list it in Project Settings > Loto Quest & Map > Reputations. Quests can ask for a tier before they  |
+| `ULotoQuestSettings` | Project Settings page | LotoQuest | - | Project Settings > Game > Loto Quest & Map. |
+| `ULotoMenuSubsystem` | Subsystem | LotoQuest | - | Local player's registry, input and pause owner. No widget or polling while closed. |
+| `ULotoQuestSubsystem` | Subsystem | LotoQuest | - | Runs the quests: start them, report what the player does, and objectives advance in order. Its state is a SaveGame variable: Loto Save & Menu saves it with no setup (and calls OnNewGame and OnGameLoaded); other save systems can use ExportState and ImportState. |
+| `ULotoQuestUseSubsystem` | Subsystem | LotoQuest | - | The built-in way to use quest targets that have a prompt: the nearest one in reach shows it and the Use keys use it. Off when Project Settings > Loto Quest & Map > Built In Use is unticked (another interaction system calls Use). |
+| `ULotoMenuFrameWidget` | Widget | LotoQuest | yes | C++ fallback frame. A WBP subclass can supply its tree and override the presentation events. |
+| `ULotoMissionsPageWidget` | Widget | LotoQuest | yes | Live quest view. Bindings exist only between OnPageShown and OnPageHidden. |
+| `ULotoQuestCompassVisual` | Widget | LotoQuest | - | Texture-free ticks or marker, embedded in the code-built HUD. |
+| `ULotoQuestHUDWidget` | Widget | LotoQuest | - | Quest HUD built in code: compass with the destination's direction and distance, the current objective at the top right, a marker over the destination, announcements, one-time tips at the bottom, and the quest log. Words and colours from Project Settings > Game > Loto Quest & Map. |
+| `ULotoQuestMapPageWidget` | Widget | LotoQuest | yes | Generic optional Map page. The menu owns input and pause, this widget owns only map presentation. |
+| `ULotoQuestMenuBlade` | Widget | LotoQuest | - |  |
+| `ULotoQuestMenuKeyHint` | Widget | LotoQuest | - | Keycap + label; switches device with the menu and can be clicked. Disabled actions never broadcast. |
+| `ULotoQuestMenuPanel` | Widget | LotoQuest | - | Double frame with diamonds. Accepts one child, including a complete UMG layout. |
+| `ULotoQuestMenuRow` | Widget | LotoQuest | - | Selectable list entry with bronze gradient and a visible focus. |
+| `ULotoQuestUsePrompt` | Widget | LotoQuest | - | "E Examine" at the bottom of the screen, built in code. |
+| `ULotoReputationPageWidget` | Widget | LotoQuest | yes | The optional Reputation page of the player menu: every reputation with its tier, its value and a bar, and the day. Turn it on in Project Settings > Loto Quest & Map > Menu > Reputation. A Widget Blueprint child can draw its own: read Get Reputations in On Reputations Refreshed. |
+| `ALotoQuestDemoCharacter` | Actor | LotoQuestDemo | yes | The demo's player: the mannequin of the Loto demos with a Loto Quest Tracker, the one component a character needs for the quest HUD, the compass, the tips and the quest log (J or D-pad up). |
+| `ALotoQuestDemoDummy` | Actor | LotoQuestDemo | yes | A training dummy for a "defeat" objective: strike it (the use key) and it falls. Its Target Id is the enemy kind. |
+| `ALotoQuestDemoGameMode` | Actor | LotoQuestDemo | yes | The demo yard: every Play starts from scratch (no quest, no tip shown yet) and gives the First Quest. In a game of yours, Project Settings > Loto Quest & Map > Starting Quest does this on New Game. |
+| `ALotoQuestDemoHUD` | Actor | LotoQuestDemo | yes | The demo HUD: the score at the top right and the keys at the bottom; out of the way while the quest log is open. |
+| `ALotoQuestDemoLever` | Actor | LotoQuestDemo | yes | A lever for a "use" objective: pulling it opens the Gate (any actor: it sinks into the floor). Pulled once. |
+| `ALotoQuestDemoNpc` | Actor | LotoQuestDemo | yes | Somebody to talk to: the mannequin of the Loto demos in its own colour, standing where it is put, with a Loto Quest Target that reports Talk To. Talking turns it to the player and shows its next line. With Loto Dialogue, put a dialogue on it instead: the quest counts the talk the same way. |
+| `ALotoQuestDemoPickup` | Actor | LotoQuestDemo | yes | Something to pick up for a "collect" objective: a coin, a herb. It spins, waits until a quest asks for it (Only When Awaited, on its Quest Target) and is gone once taken. Item Id is the objective's Target Id. |
+| `ULotoQuestDemoBuildCommandlet` | Object | LotoQuestDemo | - | Writes the demo from code, editor closed: UnrealEditor-Cmd.exe &lt;Project>.uproject -run=LotoQuestDemoBuild [-Overwrite] 1. the two demo quests (/LotoQuest/Demo/Quests), always rewritten; 2. the Blueprints of everything placed in the map (/LotoQuest/Blueprints and /LotoQuest/Demo/Blueprints), made whe |
+| `ULotoQuestDemoSaveGame` | Object | LotoQuestDemo | yes | The plainest way to keep quest progress: a Save Game object with the quest state in it, written with Save Game to Slot. Export State / Import State on the Loto Quest subsystem fill and read it. Duplicate it (or make a Blueprint child) to add your own fields; loto.QuestDemo.SaveCheck uses it to prove |
+| `ALotoQuestDemoBaseBlock` | Actor | LotoQuestDemoBase | - | A piece of the demo set: an engine shape with a demo material (Material) or the body material in a colour. |
+| `ALotoQuestDemoBaseCharacter` | Actor | LotoQuestDemoBase | - | The player of every Loto demo: the UE5 mannequin in third person (camera behind the shoulder, like the Combat demo). WASD / left stick move, mouse / right stick look, Space / A jump, E / X use the thing in reach. The input is made in code: a demo adds its own keys in AddInput and binds them in BindI |
+| `ALotoQuestDemoBaseHUD` | Actor | LotoQuestDemoBase | - | The HUD of every Loto demo, like a game's: counters, a prompt, a strip of keys. A demo gives its numbers in GetCounters and its own keys in GetKeyHints. |
+| `ALotoQuestDemoBaseMarker` | Actor | LotoQuestDemoBase | - | The green circle on the floor that marks a place to try something. |
+| `ALotoQuestDemoBaseUsable` | Actor | LotoQuestDemoBase | - | Something the demo player uses with the use key when it stands near it. |
+| `ULotoQuestDemoBaseHudWidget` | Widget | LotoQuestDemoBase | - | What the demo HUD draws, as a widget built in code: the product name top left, the counters top right, and at the bottom the prompt of the thing in reach over a strip of keys (keyboard or gamepad names, whichever is in use). Text is drawn at its own size, so it stays sharp on any screen. |
+
+### Structs and enums (27)
+
+| Type | Kind | Module | What it is |
+|---|---|---|---|
+| `ELotoMissionStepState` | Enum | LotoQuest |  |
+| `ELotoObjectiveType` | Enum | LotoQuest | What an objective asks of the player. |
+| `ELotoQuestAvailability` | Enum | LotoQuest | Why a quest can or cannot start now. |
+| `ELotoQuestCompassStyle` | Enum | LotoQuest |  |
+| `ELotoQuestMapShape` | Enum | LotoQuest |  |
+| `ELotoQuestMarkerShape` | Enum | LotoQuest |  |
+| `ELotoQuestMenuVariant` | Enum | LotoQuest |  |
+| `FLotoMenuInput` | Struct | LotoQuest |  |
+| `FLotoMenuKey` | Struct | LotoQuest | A key hint. Supply both device variants; only the current device is displayed. |
+| `FLotoMenuPage` | Struct | LotoQuest | A page supplied by the plugin or by the host project. Ids are unique. |
+| `FLotoMissionEntry` | Struct | LotoQuest |  |
+| `FLotoMissionStep` | Struct | LotoQuest |  |
+| `FLotoQuestCompassAppearance` | Struct | LotoQuest | A compass and world marker look. Sizes are in viewport units. |
+| `FLotoQuestHint` | Struct | LotoQuest | A tip for the player, waiting for the HUD: a line of text after the key that does it. |
+| `FLotoQuestLogEntry` | Struct | LotoQuest | One line of the quest log. |
+| `FLotoQuestMapPlace` | Struct | LotoQuest |  |
+| `FLotoQuestMapPlanShape` | Struct | LotoQuest |  |
+| `FLotoQuestMenuStyle` | Struct | LotoQuest | Engraved bronze defaults. No font or texture assets are required. |
+| `FLotoQuestMenuTexts` | Struct | LotoQuest |  |
+| `FLotoQuestObjective` | Struct | LotoQuest | One step of a quest. |
+| `FLotoQuestProgress` | Struct | LotoQuest | Where the player stands with one quest. Saved. |
+| `FLotoQuestReputationChange` | Struct | LotoQuest | Reputation given (positive) or taken (negative). |
+| `FLotoQuestReputationEntry` | Struct | LotoQuest | One line of the reputation list, for menus. |
+| `FLotoQuestReputationRequirement` | Struct | LotoQuest | A quest starts only with this much reputation. |
+| `FLotoQuestReputationTier` | Struct | LotoQuest | A named band of a reputation: "Hostile", "Neutral", "Friendly". |
+| `FLotoQuestSaveState` | Struct | LotoQuest | Everything the quest system saves. |
+| `FLotoQuestTexts` | Struct | LotoQuest | Words of the quest HUD and log. |

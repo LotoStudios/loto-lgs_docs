@@ -1,0 +1,64 @@
+---
+title: "One-Time Tips"
+description: "Tutorial tips with the key of the device in hand, shown only the first time: on an objective, in a place, or from Blueprint."
+---
+
+Tips such as "E  Pick it up" or "J  Quest log" show low in the middle of the screen: a key cap with the key of the device in hand (keyboard or gamepad), then a line of text. By default a tip shows **only the first time ever**: the tips already given are saved with the quests.
+
+Tips wait in line, one at a time. Each stays for *Hint Seconds*.
+
+## Three ways to show a tip
+
+| Where | How |
+|---|---|
+| **On an objective** | Fill the objective's **Hint** and **Hint Keys**. The tip shows the first time the objective becomes current, and is dropped if the player is already past it. |
+| **In a place** | Drop **BP_LotoQuest_HintZone** (plugin content, `Content/Blueprints`) or a **Loto Quest Hint Zone**, size its box, write *Text* and pick *Keys*. |
+| **From Blueprint** | Call **Show Hint** on the Loto Quest Subsystem. |
+
+## The Hint Zone
+
+| Field | Default | What it does |
+|---|---|---|
+| **Text** | - | The line of the tip. |
+| **Keys** | - | Shown on a key cap before the text: the one of the device in use. Give a keyboard key and a gamepad button. |
+| **Hint Id** | The actor's name | Remembers that the tip was given. |
+| **Once** | On | Once ever. Untick to show it each time the player comes in. |
+| **Only During Quest** | None | Limits the tip to the time one quest is running. None: always. |
+
+The zone has an event, **On Player Entered**: override it in a child Blueprint to add a condition or a sound, and call the parent to show the tip.
+
+## From Blueprint
+
+On the **Loto Quest Subsystem**:
+
+| Node | Does |
+|---|---|
+| **Show Hint** (Hint Id, Text, Keys, Once) | Queues a tip. With *Once*, it is shown only the first time this id asks, ever. Returns false when it was shown before, or is already waiting, and nothing was queued. |
+| **Show Hint Now** (same inputs) | Shows a tip now, ahead of the others. The interrupted tip resumes next if it is still current. Same one-time rule. |
+| **Was Hint Shown** (Hint Id) | Whether a one-time tip was already given. |
+| **Forget Hints** | Every one-time tip can show again. |
+
+## Settings
+
+**Project Settings > Game > Loto Quest & Map**, group *Hints*:
+
+| Setting | Default | What it does |
+|---|---|---|
+| **Show Hints** | On | Turns the tips on or off: objective hints, Hint Zones and Show Hint. |
+| **Hint Seconds** | 6 | How long a tip stays on screen. It is game time: the tip waits while the game is paused. |
+
+## Testing
+
+One-time tips do not come back on the next Play if they were saved. `loto.Quest.ForgetHints` in the console makes every one-time tip show again.
+
+## Tips in a HUD of your own
+
+The built-in HUD takes the tips from a queue. A HUD of your own does the same:
+
+| Node or event | Use it to |
+|---|---|
+| **On Hint Queued** | A tip was queued: take it with **Pop Hint** and show it. |
+| **Pop Hint** | The next tip waiting, taken out of the line. Tips no longer current are skipped. |
+| **On Hint Queued Now** | A tip was queued at the front (Show Hint Now): **Pop Hint** it now, then give the interrupted tip back with **Return Hint**. |
+| **Return Hint** | Puts an interrupted tip back at the front of the line, without marking or announcing it again. |
+| **Is Hint Current** | False for an objective's tip once the player is past that objective. |

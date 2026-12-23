@@ -1,0 +1,81 @@
+---
+title: "Days, Deadlines and Places"
+description: "Quests that start from a given day, quests with a deadline, and quests grouped by place in the Missions page."
+---
+
+<Note>
+  New in version 1.1.0. Version 1.0.0 does not have it. Everything here is optional: quests that do not use it work as before, and old saves load as they are.
+</Note>
+
+## The day
+
+The quest system counts in days. It has a simple counter of its own, so it works alone; if your game has a calendar, it can read the day from there.
+
+| Node (Loto Quest Subsystem) | What it does |
+|---|---|
+| **Get Current Day** | The day quests count with. A new game starts at day 1. |
+| **Advance Days** | Moves the built-in counter forward: call it when the player sleeps. |
+| **Set Current Day** | Sets the built-in counter. |
+| **On Day Changed** | Event: the day changed. |
+
+The built-in counter is saved with the quests.
+
+### Using your game's calendar
+
+<Steps>
+  <Step title="Implement the interface">
+    In the Blueprint that owns your calendar (the Game State, a manager actor): *Class Settings > Interfaces > Add > Loto Quest Day Provider*. Implement **Get Quest Day** and return your day number.
+  </Step>
+  <Step title="Give it to the quest system">
+    At Begin Play, call **Set Day Provider** on the Loto Quest Subsystem with that object. It is not saved: set it every time the game starts.
+  </Step>
+  <Step title="Say when the day changes">
+    When your day changes, call **Notify Day Changed**. Deadlines are checked and waiting quests start at that moment.
+  </Step>
+</Steps>
+
+**Set Day Provider** with nothing goes back to the built-in counter.
+
+## A quest from a given day
+
+In the quest asset, category **Quest > Time**, set **Available From Day**. 0 means any day.
+
+Before that day **Start Quest** does not start the quest. **Offer Quest** makes it wait: it starts by itself when the day comes. **Get Quest Availability** returns *Too Early* and a line for the player ("From day 3").
+
+## A deadline
+
+Set **Days To Complete** in the same category. 0 means no deadline.
+
+The count starts on the day the quest starts. With 2 days, a quest started on day 3 can be completed on days 3, 4 and 5; when day 6 comes it **fails**.
+
+| Node | What it does |
+|---|---|
+| **Get Quest Days Left** | Days left: 0 on the last day, -1 when the quest has no deadline or is not running. |
+| **Fail Quest** | Fails a running quest yourself (the witness died, the player refused). |
+| **Is Quest Failed** | True for a failed quest. |
+| **Forget Quest** | Removes one quest from the log so it can be offered again. Score and reputation stay. |
+| **On Quest Failed** | Event: a quest failed. |
+
+A failed quest is neither active nor completed: reports no longer move it, the compass stops pointing at it, and its **Reputation On Failed** is applied. The HUD shows a "QUEST FAILED" banner; the Missions page lists it under **FAILED**, between the active and the completed quests, and shows "2 days left" or "Last day" on a running quest with a deadline.
+
+The texts are in *Texts* (Quest Failed, Failed, Available From Day, Reputation Needed) and *Menu Texts* (Failed, Days Left, Last Day).
+
+## Quests of a place
+
+Set **Place Id** in the quest asset, category **Quest > Place**: the market, the arena, a village.
+
+The Missions page then lists the active quests under the name of their place, quests with no place first. The name comes from:
+
+1. the place with the same **Place Id** in the level's [Loto Quest Map](/quest/map-page), if there is one;
+2. otherwise the quest's **Area**;
+3. otherwise the id itself.
+
+**Get Quest Place Name** returns that name, and each entry of **Get Quest Log** carries **Place Id**, **Place Name**, **Failed** and **Days Left** for your own widgets.
+
+To keep the single ACTIVE list, turn off *Project Settings > Game > Loto Quest & Map > Menu > Group Missions By Place*.
+
+## Good to know
+
+- Days only. For hours, convert in your Day Provider (for example one "day" per shift) or check the time yourself and call **Fail Quest**.
+- With a Day Provider nothing happens until **Notify Day Changed** is called.
+- A quest that waits is saved while it waits.
