@@ -31,6 +31,12 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `CanImportInto` | pure | Loto\|Dialogue\|Editor | A Data Table or a Loto Dialogue Table whose rows are dialogue lines. Other kinds of table are left alone. |
 | `ValidateTable` | callable | Loto\|Dialogue\|Editor | Checks a table without changing it. Returns true when no line starts with "Error:". |
 
+### ALotoDialoguePlacedCamera
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetShotName` | pure | Loto\|Dialogue | The name the sheet uses for it. |
+
 ### ULotoDialogueChoiceWidget
 
 | Node | Type | Category | What it does |
@@ -43,10 +49,27 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 
 | Node | Type | Category | What it does |
 |---|---|---|---|
+| `GetCharacterType` | pure | Loto\|Dialogue | The character type in use: its own, else the project's default. |
+| `GetPresentation` | pure | Loto\|Dialogue | How a conversation with this character is shown now: never Default (component, then type, then project settings). |
+| `GetHeadLocation` | pure | Loto\|Dialogue | The point over the character's head where its sign and its balloon sit. |
+| `Bark` | callable | Loto\|Dialogue | Says a row over the head for a few seconds (Bark Time), without a conversation. None = one of Barks at random. |
+| `GetBarkText` | pure | Loto\|Dialogue | The line said over the head now, empty when none. |
+| `GetTypingSpeed` | pure | Loto\|Dialogue | Letters per second of this character's lines: its own, else the project's. |
+| `GetHold` | pure | Loto\|Dialogue | Who stands still while this character talks: its own Hold, else the project's. |
 | `CanUse` | callable | Loto\|Dialogue | User may start a conversation now: the character is willing, has something to say, and no conversation is running. |
 | `Use` | callable | Loto\|Dialogue | Starts the conversation with User (usually the player's pawn). |
 | `GetUsePrompt` | pure | Loto\|Dialogue |  |
 | `GetEntryRow` | callable | Loto\|Dialogue | The row the conversation would start from now; None = nothing to say. |
+
+### ALotoDialogueStorySpot
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetSpeaker` | pure | Loto\|Story Spot | The character or object talking from this spot now, if any. |
+| `ShouldBeHere` | pure | Loto\|Story Spot | Appears When holds now. |
+| `Refresh` | callable | Loto\|Story Spot | Looks at Appears When now: the character appears or goes away. Call it after a change of story to skip the wait. |
+| `OnAppeared` | event (override in Blueprint) | Loto\|Story Spot | The character has just appeared, with its Loto Dialogue component. |
+| `OnVanishing` | event (override in Blueprint) | Loto\|Story Spot | The character is about to go away. |
 
 ### ULotoDialogueSubsystem
 
@@ -63,6 +86,8 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `SkipCutscene` | callable | Loto\|Dialogue | Ends the cutscene now and shows its line. Advance does the same while one plays. |
 | `GetCurrentLine` | pure | Loto\|Dialogue | The line on screen; empty outside conversations. |
 | `GetSpeaker` | pure | Loto\|Dialogue | The character being talked to, if any. |
+| `GetListener` | pure | Loto\|Dialogue | Who the character talks to (usually the player's pawn), if any. |
+| `GetPresentation` | pure | Loto\|Dialogue | How the running conversation is shown (never Default): the speaker's component, its type, the project settings. |
 | `FindEntryRow` | callable | Loto\|Dialogue | The row a conversation would start from: the first Entry that holds, or StartRow when there are none. None = nothing to say. |
 | `IsRowAvailable` | callable | Loto\|Dialogue | The row exists and its Condition holds. |
 | `CheckCondition` | callable | Loto\|Dialogue | Evaluates a Condition cell: entries separated by ";" must all hold, "!" in front negates one. Empty = true. A word nobody registered (a typo, a system that is not there) fails with or without "!": it never shows what it guards. |
@@ -73,6 +98,16 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `SetFlag` | callable | Loto\|Dialogue |  |
 | `HasFlag` | pure | Loto\|Dialogue |  |
 | `ResetFlags` | callable | Loto\|Dialogue |  |
+| `GetValue` | pure | Loto\|Dialogue | A number of the story; 0 when never set. Saved with the game, like the flags. |
+| `SetValue` | callable | Loto\|Dialogue |  |
+| `AddValue` | callable | Loto\|Dialogue | Adds Amount (negative takes away) and returns the new value. |
+| `FillValues` | callable | Loto\|Dialogue | Writes the numbers into a text: "&#123;Value:Gold&#125;" becomes 12. |
+| `ExpireLineTime` | callable | Loto\|Dialogue | The current line's Time ran out, or ends it now: the Default Choice is taken, or the line goes on. |
+| `GetLineTimeLeft` | pure | Loto\|Dialogue | Seconds left to answer the current line (its Time column); 0 when it has none. The clock starts once the line is typed out. |
+| `GetLineTimeFraction` | pure | Loto\|Dialogue | The same from 1 (full) to 0, for a bar. |
+| `NotifyLineReady` | callable | Loto\|Dialogue | The dialogue screen says the line is shown whole: the line's Time starts counting. A screen that never says it starts it after its typing time. |
+| `GetTypingSpeed` | pure | Loto\|Dialogue | Letters per second for the current speaker: its component's own Typing Speed, else the project's. |
+| `GetSpeakerComponent` | pure | Loto\|Dialogue | The component of the character being talked to, if it has one. |
 | `ExportState` | callable | Loto\|Dialogue | The saved state as JSON, for other save systems. |
 | `ImportState` | callable | Loto\|Dialogue | Puts back what ExportState returned. |
 | `HideGameUI` | callable | Loto\|Dialogue | Hides the widgets on this player's viewport (but the dialogue screen and the Widgets To Keep of the settings) and the HUD actor's drawing, remembering how each was. The conversation calls it when Hide HUD During Dialogue is on; call it yourself for a cutscene of your own. |
@@ -88,6 +123,39 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `SetRowOrder` | callable | Loto\|Dialogue | Remembers this order (the spreadsheet's). Names that are not rows are skipped; rows left out come last. |
 | `CaptureRowOrder` | callable | Loto\|Dialogue | Remembers the rows in the order the table holds them now: right after an import, the spreadsheet's. Saving the table in the editor does this by itself when its rows were moved, added or reimported since the order was last remembered; an order given with Set Row Order is kept as long as the table its |
 
+### ULotoDialogueTalkAnimInstance
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `SetAnimation` | callable | Loto\|Dialogue\|Talk Life | Plays this animation from its start. |
+
+### ULotoDialogueTalkLifeSettings
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `LipSyncPathFor` | pure | Loto\|Dialogue\|Talk Life | The asset path the rule above gives for a voice, or empty when the voice does not follow the rule. |
+
+### ULotoDialogueTalkLifeComponent
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `StartLooking` | callable | Loto\|Dialogue\|Talk Life | Head and eyes turn to this actor's head and follow it. |
+| `StopLooking` | callable | Loto\|Dialogue\|Talk Life | Head and eyes go back, in Blend Seconds. |
+| `StartSpeaking` | callable | Loto\|Dialogue\|Talk Life | The face follows this animation from its start (the mouth of a recorded line). None = stop. |
+| `StopSpeaking` | callable | Loto\|Dialogue\|Talk Life |  |
+| `FindFaceAnimation` | event (override in Blueprint) | Loto\|Dialogue\|Talk Life | The mouth animation of a line said by this character. By default the rule of the project settings; override it in a Blueprint for your own. |
+| `IsLooking` | pure | Loto\|Dialogue\|Talk Life |  |
+| `IsSpeaking` | pure | Loto\|Dialogue\|Talk Life |  |
+| `GetLookAmount` | pure | Loto\|Dialogue\|Talk Life | 0 to 1: how far the look has turned (it blends in and out). |
+| `GetBodyCount` | pure | Loto\|Dialogue\|Talk Life | The bodies it writes to, found when it starts looking or speaking. |
+| `GetLastCurves` | pure | Loto\|Dialogue\|Talk Life | The curves written on the last frame (the look, blinks, small movements and the mouth): for checks and debug widgets. |
+
+### ULotoDialogueTalkLifeSubsystem
+
+| Node | Type | Category | What it does |
+|---|---|---|---|
+| `GetTalkLife` | callable | Loto\|Dialogue\|Talk Life | The Talk Life of an actor; with bMake, added when it has none (the class of the project settings). |
+
 ### ULotoDialogueWidget
 
 | Node | Type | Category | What it does |
@@ -95,6 +163,11 @@ Grouped by the class they belong to. *callable* = execution node, *pure* = value
 | `ShowLine` | callable | Loto\|Dialogue | Shows a line (the dialogue subsystem calls it). |
 | `SkipTyping` | callable | Loto\|Dialogue | Shows the whole line at once. |
 | `IsTyping` | pure | Loto\|Dialogue |  |
+| `GetPresentationNow` | pure | Loto\|Dialogue | How this screen lays the conversation out: the running conversation's, else the preview's, else the project settings'. |
 | `SetCutscene` | event (override in Blueprint) | Loto\|Dialogue | A cutscene starts (true) or has ended (false): the panel steps aside and comes back, the bars stay. While it plays the Advance and Leave keys skip it. Override it in a Widget Blueprint (Set Cutscene) to animate your own layout out and in; call the parent to keep the keys' behaviour. |
 | `Close` | callable | Loto\|Dialogue | Bars out, then off the screen. |
+| `SetLineHidden` | callable | Loto\|Dialogue | The line's Hide UI column: the panel steps aside for this line, the keys still work. |
+| `PlayBlocked` | callable | Loto\|Dialogue | A key that does nothing here (a greyed-out choice, too soon to go on): the Blocked sound of the project settings. |
+| `PlayFeedback` | event (override in Blueprint) | Loto\|Dialogue | The player pressed a key of the conversation. Parent plays the sound of Project Settings > Feedback (or its built-in tone) and, on a gamepad, a short vibration. Override it in a Widget Blueprint (Play Feedback) to play your own sound, a camera shake or an animation; call the parent to keep the stand |
+| `OnLineShown` | event (override in Blueprint) | Loto\|Dialogue | A line is on screen (after Show Line): wire an animation of the panel, a portrait chosen from the Speaker, a sound. |
 | `GetStyle` | pure | Loto\|Dialogue | The colours and sizes this screen uses: its own when Use Own Style is on, else the project's. |

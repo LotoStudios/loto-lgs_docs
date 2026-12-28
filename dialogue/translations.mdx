@@ -3,6 +3,17 @@ title: "Translations"
 description: "Translate the screen's own words and the lines of your tables, and keep the translations when the writers send a new sheet."
 ---
 
+## English and Italian, included
+
+The dialogue screen's words (Talk, Continue, Choose, Confirm, Leave), the names of the gamepad keys and the whole demo come in English and Italian.
+
+| Your project | What happens |
+|---|---|
+| Your game has Italian among its languages | The plugin's Italian shows by itself with the game's |
+| Your project has no Italian (an empty project, the demo) | Type `culture=it` in the console, or call the **Set Current Culture** node with `it` |
+
+This is Unreal's own rule: at start a game offers only the languages of its own texts. To add another language, use the **Localization Dashboard** (the plugin's target is `LotoDialogue`) or write the words as below.
+
 ## The screen's words
 
 Prompt, hints and the choice format are in **Project Settings > Game > Loto Dialogue > Texts** (or in the [Styler](/dialogue/styler)). English by default. Override them in your `Config/DefaultGame.ini`:

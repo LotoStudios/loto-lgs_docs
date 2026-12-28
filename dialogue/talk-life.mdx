@@ -1,9 +1,9 @@
 ---
 title: "Talk Life and Story Spots"
-description: "Faces that look at you while you talk, mouths that follow the recorded lines, and characters that appear when the story calls for them. From version 1.0.4."
+description: "Faces that look at you while you talk, mouths that follow the recorded lines, and characters that appear when the story calls for them."
 ---
 
-Two things from version 1.0.4. **Talk Life**: whoever you talk with turns head and eyes to you, blinks and moves the face a little; a recorded line moves the mouth. **Story Spots**: a place in the level where a character of the story appears only when a condition holds, or where an object (a notice board, a crate) talks.
+**Talk Life**: whoever you talk with turns head and eyes to you, blinks and moves the face a little; a recorded line moves the mouth. **Story Spots**: a place in the level where a character of the story appears only when a condition holds, or where an object (a notice board, a crate) talks.
 
 Try both in the demo map `L_LotoDialogue_TalkLife` (also in the start menu of the demos).
 
@@ -28,6 +28,21 @@ Add these variables (names can be changed on the component):
 | `LotoFaceCurves` | Map of Name to Float | The face curves: a **Modify Curve** node, its Curve Map pin bound to this variable. |
 
 The face curves are a MetaHuman face's (`CTRL_expressions_eyeBlinkL` and the others). For another face rig, write its curve names in the Talk Life component: *Blink Curves*, *Eye Left/Right/Up/Down Curves*, *Face Moves*.
+
+### Fine tuning, on the Talk Life component
+
+| Setting | Default | |
+|---|---|---|
+| Head Socket, Eyes Above Head | `head`, 8 cm | Where the eyes are, on this character and on the one it looks at. |
+| Blend Seconds | 0.6 | Seconds to turn to the other and back. |
+| Head Share | 0.8 | How much of the look the head takes; the rest is of the eyes. |
+| Blink Every, Blink Seconds | 2 to 5.5 s, 0.16 s | How often it blinks and how long a blink lasts. |
+| Eye Dart Amount, Eye Dart Every | 0.12, 0.7 to 2.6 s | Small movements of the eyes around the other's face. |
+| Face Moves | a list | Small movements that come and go: a curve, an Amount and the Seconds it takes. |
+
+On the **Loto Dialogue Talk Anim Instance** (a child Blueprint of it): **Animation**, **Loop**, **Play Rate**, **Head Bone** (`head`), **Neck Bone** (`neck_01`), **Neck Share** (0.35), **Max Yaw** (70 degrees) and **Max Pitch** (30 degrees).
+
+The names of the three variables above are **Look Target Variable**, **Look Weight Variable** and **Face Curves Variable**.
 
 ## Mouths that follow the recorded lines
 
@@ -55,9 +70,15 @@ Drag a **Loto Dialogue Story Spot** into the level where the character should st
 | Character Class | Your character or its Blueprint. Empty = a plain Character with the Body Mesh. |
 | Body Mesh, Idle Animation | A body to put on it, and an idle to play: with an idle the body plays through the Talk Anim Instance, so its head turns to you. |
 | Gives Voice To | An object of the level talks instead (a notice board, a bed): nobody appears, the object can be used only while Appears When holds. |
+| Body Offset | Where the body sits on a plain Character (no Character Class). Set for the UE5 mannequin. |
+| Prompt | The words near it. Empty = "Talk to" and the Display Name, or the project's Talk Prompt. |
+| Talk Radius | How near the player must be: 250 cm. |
+| Invulnerable | On: it takes no damage. |
+| Check Every | Seconds between two looks at Appears When: 1. 0 = only when you call **Refresh**. |
+| Preview In Editor | On: the character is shown in the editor where it will stand. |
 | Remove Components | Components of your character class a story character does not need (a fighting brain, a health bar). |
 
-In the editor the spot shows the character standing where it will appear. Blueprint events: **On Appeared**, **On Vanishing**; call **Refresh** after a change of story to skip the one-second wait.
+In the editor the spot shows the character standing where it will appear. Blueprint events: **On Appeared**, **On Vanishing**; call **Refresh** after a change of story to skip the wait. **Should Be Here** says whether Appears When holds now, **Get Speaker** gives the character or object talking from the spot.
 
 ## The Unreal way
 

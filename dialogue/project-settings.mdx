@@ -71,8 +71,21 @@ Edit > Project Settings > Game > the page named below. Values are stored in your
 | `FeedbackVolume` | Feedback | `float` | `1.f` | How loud these sounds play (0 to 2). |
 | `bGamepadVibration` | Feedback | `bool` | `true` | A short vibration of the gamepad for Next, Move, Choose and Leave. |
 | `VibrationStrength` | Feedback | `float` | `0.3f` | How strong the vibration is (0 to 1). |
+| `SpeakerPortraits` | Speakers | `TMap<FString, TSoftObjectPtr<UTexture2D>>` | - | A portrait for each character, by the name as it is shown, for the layouts that have one. A row's Portrait column wins; a character's Character Type Portrait comes after this list. No picture = a silhouette. |
 
-The rows above from `bSubtitles` down were added on 2026-12-12, 2026-12-13 and 2026-12-15 and are not yet in the generated part of the table.
+### Loto Dialogue Talk Life (`ULotoDialogueTalkLifeSettings`)
+
+| Field | Group | Type | Default | What it does |
+|---|---|---|---|---|
+| `bAddToSpeakers` | Talk Life | `bool` | `true` | Off = nobody gets Talk Life by itself; a Talk Life component you add by hand still works. |
+| `ComponentClass` | Talk Life | `TSoftClassPtr<ULotoDialogueTalkLifeComponent>` | - | The component added to the speakers: this class or a Blueprint made from it. |
+| `LipSyncFolder` | Lip Sync | `FDirectoryPath` | `{ TEXT("/Game/Dialogue/LipSync") }` | Mouth movements of the recorded lines: a line whose Voice is &lt;Voice Prefix>Name moves the face with the animation &lt;Lip Sync Prefix>Name in this folder (for example VO_SMITH_01 -> LS_SMITH_01). A voice with no such animation is only heard. |
+| `VoicePrefix` | Lip Sync | `FString` | `TEXT("VO_")` | Empty = the whole name of the voice. |
+| `LipSyncPrefix` | Lip Sync | `FString` | `TEXT("LS_")` |  |
+| `LipSyncStrength` | Lip Sync | `float` | `1.f` | How much of the animation reaches the face (1 = as made). |
+| `LipSyncDelay` | Lip Sync | `float` | `0.f` | Seconds the mouth starts after the line appears (the voice starts with the line). |
+
+How to use them: [Talk Life and Story Spots](/dialogue/talk-life).
 
 ## Settings for one character
 

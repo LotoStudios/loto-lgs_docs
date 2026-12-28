@@ -28,7 +28,7 @@ Besides flags, the dialogue keeps **values**: numbers with a name, such as gold,
 | `Value:Gold>=3` | condition | Compares a value with a number. Comparisons: `>=`, `<=`, `>`, `<`, `=` (or `==`), `!=`. |
 | `Value:Gold>=Price` | condition | The right side can be another value's name instead of a number. |
 | `Value:Gold` | condition | Gold is more than 0 |
-| `AddValue:Gold=-3` | event | Adds to the value; a negative number takes away. |
+| `AddValue:Gold=-3` | event | Adds to the value; a negative number takes away. Always with `=`: `AddValue:Gold:-3` is refused, with its row and column, and none of the entries in that cell run. |
 | `AddValue:Meals` | event | Adds 1 |
 | `SetValue:Gold=5` | event | Sets the value. `SetValue:Gold` alone sets it to 0. |
 | `{Value:Gold}` | in the text | In Text, in a choice and in LockedText: the number now, without decimals when it is whole. |

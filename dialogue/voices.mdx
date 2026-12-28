@@ -36,10 +36,13 @@ The demo room is fully voiced so you can hear how the Voice column works. There 
 You replace them with your own recordings. Point the Voice column at your own sounds and the demo voices are no longer used. The demo's sounds are in `Content/Demo/Voices`, their source files in `Docs/Samples/Voices`; both go away with the demo room (see [Demo Room](/dialogue/demo-room#shipping-without-the-room)).
 </Note>
 
+## Going on when the voice ends
+
+By default the player advances. Write `-1` in the **Time** column and the line goes on by itself when its Voice ends: see [Timed Choices](/dialogue/timed-choices).
+
 ## Not included
 
 | Topic | Status |
 |---|---|
-| Going on by itself when the voice ends | The player advances: the line does not go on by itself |
-| Lip sync | Not supported |
+| Mouth animations | A recorded line can move the mouth, but you make the animation: see [Talk Life](/dialogue/talk-life#mouths-that-follow-the-recorded-lines) |
 | A Sound Class set from the plugin's settings | Set it on your sound assets |

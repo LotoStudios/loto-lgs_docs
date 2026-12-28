@@ -89,6 +89,7 @@
               "dialogue/timed-choices",
               "dialogue/character-types",
               "dialogue/voices",
+              "dialogue/talk-life",
               "dialogue/cutscenes",
               "dialogue/translations"
             ]

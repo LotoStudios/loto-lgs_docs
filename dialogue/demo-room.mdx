@@ -1,6 +1,6 @@
 ---
 title: "Demo Room"
-description: "A room with four stations that shows every part of the plugin working."
+description: "A room with four stations, five more demos by kind of game, and the menu that opens them."
 ---
 
 Choose **Loto > Loto Dialogue: Open Demo Map** (the **Loto** menu on the editor's menu bar; the same command is also under **Tools > Loto Studios**), or open `Plugins > Loto Dialogue Content > Demo > Maps > L_LotoDialogue_Demo` (turn on *Show Plugin Content*), then press Play.
@@ -64,7 +64,7 @@ Nothing to delete: your levels do not refer to the room, so it stays out of the 
 
 ## The demos by kind of game
 
-Besides the room, the plugin has four demos, one per kind of game, and a start menu that opens them all.
+Besides the room, the plugin has five demos and a start menu that opens them all. The scenery is made of plain blocks built by the plugin itself: no imported props.
 
 ### The menu
 
@@ -77,6 +77,7 @@ Open `Plugins > Loto Dialogue Content > Demo > Maps > L_LotoDialogue_Menu` and p
 | Top-down | `L_LotoDialogue_TopDown` | Words over the head, signs over the characters |
 | First person: a story | `L_LotoDialogue_Story` | A narrator that starts by itself, subtitles, people muttering |
 | Action arena | `L_LotoDialogue_Arena` | Timed choices, quick-time keys, camera shakes |
+| Talk Life and Story Spots | `L_LotoDialogue_TalkLife` | A head that follows you, a character that appears when the story calls |
 
 The menu lists only the maps that are in the project. To add a map of yours, add an entry (Title, Line, Map) to **Entries** of the `BP_LotoDialogue_DemoMenu` in the menu level.
 
@@ -117,6 +118,20 @@ A high, still camera (`BP_LotoDialogue_DemoTopDownCharacter`: the mouse does not
 
 The belts won are shown top right (`AddValue:Belts`).
 
+### Talk Life and Story Spots
+
+| Who | What to do | What it shows |
+|---|---|---|
+| The notice board | Read it first | An object that talks through a Story Spot (**Gives Voice To**), only until you have spoken with the elder |
+| The elder | Talk, and walk around while you do | **Talk Life**: the head follows you. His last line sets the flag `MetElder` |
+| Mira, by the well | Look by the well after the elder | A **Story Spot**: she appears because **Appears When** is `Flag:MetElder` |
+
+The lines are rows of `Docs/Samples/TalkLife.csv`. How to use both in your game: [Talk Life and Story Spots](/dialogue/talk-life).
+
+### The demos in Italian
+
+Type `culture=it` in the console during Play: the menu, the signs, the keys and every line change to Italian. `culture=en` goes back. See [Translations](/dialogue/translations).
+
 ### The demo Blueprints added
 
 | Blueprint | What it is |
@@ -125,5 +140,10 @@ The belts won are shown top right (`AddValue:Belts`).
 | `BP_LotoDialogue_DemoCamera` | A Loto Dialogue Camera placed in the level: see [Camera](/dialogue/camera#placed-cameras) |
 | `BP_LotoDialogue_DemoFirstPersonCharacter` | The player in first person |
 | `BP_LotoDialogue_DemoTopDownCharacter` | The player seen from above |
+| `BP_LotoDialogue_DemoTalker` | Somebody whose head turns to you while you talk |
+| `BP_LotoDialogue_DemoStorySpot` | A Story Spot, as placed in the Talk Life map |
+| `BP_LotoDialogue_DemoScreens` | The dialogue screens the **T** key of the room goes through: add your own here to try it |
+| `BP_LotoDialogue_DemoBlock`, `BP_LotoDialogue_DemoMarker` | A piece of the scenery, and the green circle on the floor |
+| `BP_LotoDialogue_DemoGameMode` and the Menu, Village, Story, Arena, TopDown ones | The Game Mode of each map |
 
 As with the room, these Blueprints belong to the demo's code: for your game, use the Loto Dialogue component on your own characters and place a **Loto Dialogue Camera** of your own.
